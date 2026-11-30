@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Korea Step by Step · 울산과학대 서부캠퍼스</title>
+<meta name="description" content="울산과학대 서부캠퍼스 일본인 유학생을 위한 한국 생활 가이드 — 캠퍼스 주변 병원·약국·은행 위치와 영업시간까지">
+<meta property="og:title" content="Korea Step by Step · 울산과학대 서부캠퍼스">
+<meta property="og:description" content="일본인 유학생을 위한 한국 생활 가이드 · 캠퍼스 주변 병원·은행 위치와 영업시간">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* =========================================================
+   1. 기본 색·글꼴 (디자인 토큰)
+   부드러운 '와시(和紙)' 바탕 + 벚꽃·말차·하늘·유자 색
+   ========================================================= */
+:root{
+  --bg:#FBF7F1;
+  --bg2:#F5EFE6;
+  --card:#FFFFFF;
+  --ink:#2A2F3A;
+  --sub:#6E7280;
+  --faint:#A3A6B0;
+  --line:#EDE6DA;
+  --ai:#34497A;          /* 藍色: 메인 버튼 */
+  --ai-soft:#E8ECF6;
+  --sakura:#E2738C;      /* 표현 */
+  --sakura-soft:#FCE9EE;
+  --matcha:#5E9A6C;      /* 체크리스트 */
+  --matcha-soft:#E5F1E6;
+  --sora:#4F86C6;        /* 생활 고민 */
+  --sora-soft:#E4EEF9;
+  --yuzu:#E2A13A;        /* FAQ */
+  --yuzu-soft:#FCF1DC;
+  --fuji:#8B79C2;
+  --fuji-soft:#EEEAF8;
+  --danger:#D9534F;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(60,50,30,.05),0 6px 20px rgba(60,50,30,.06);
+  --shadow-lg:0 10px 40px rgba(50,40,20,.14);
+  --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+[lang="ja"],.ja{font-family:var(--font),"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+.ja{color:var(--sub);font-size:.86em;display:block;letter-spacing:.01em}
+.ja.inline{display:inline}
+
+/* =========================================================
+   2. 상단 바 + 하단 탭
+   ========================================================= */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:rgba(251,247,241,.88);
+  backdrop-filter:saturate(1.4) blur(12px);
+  -webkit-backdrop-filter:saturate(1.4) blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color .2s;
+}
+.topbar.scrolled{border-bottom-color:var(--line)}
+.topbar-in{max-width:1080px;margin:0 auto;height:58px;display:flex;align-items:center;gap:10px;padding:0 16px}
+.back{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;transition:background .15s}
+.back:hover{background:var(--bg2)}
+.back svg{width:22px;height:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;font-size:17px}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--sakura),#F2A65A);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900;box-shadow:0 3px 10px rgba(226,115,140,.35)}
+.top-title{flex:1;min-width:0}
+.top-title b{display:block;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-title span{display:block;font-size:11.5px;color:var(--sub);margin-top:-2px}
+.pcnav{display:none}
+
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  display:grid;grid-template-columns:repeat(6,1fr);
+}
+.tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 4px;border-radius:14px;color:var(--faint);font-size:10.5px;font-weight:700;transition:color .2s,background .2s}
+.tab i{font-style:normal;font-size:20px;line-height:1.1;filter:grayscale(1);opacity:.6;transition:all .2s}
+.tab small{font-size:9px;font-weight:500;margin-top:-1px}
+.tab.on{color:var(--ink)}
+.tab.on i{filter:none;opacity:1;transform:translateY(-1px)}
+.tab:active{background:var(--bg2)}
+
+/* =========================================================
+   3. 화면(Screen) 공통
+   ========================================================= */
+main{max-width:1080px;margin:0 auto;padding:4px 16px 110px}
+.screen{display:none}
+.screen.active{display:block;animation:enter .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:26px 2px 12px}
+.sec-title h2{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.sec-title h2 .ja{display:inline;margin-left:6px;font-weight:500;font-size:12px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid rgba(237,230,218,.7)}
+.credit{text-align:center;font-size:11px;color:var(--faint);margin:34px 0 6px;letter-spacing:.02em}
+.note{font-size:12px;color:var(--sub);background:var(--bg2);border-radius:14px;padding:12px 14px;margin-top:16px;line-height:1.6}
+.note .ja{font-size:11.5px;margin-top:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:16px;font-weight:800;font-size:16px;transition:transform .12s,box-shadow .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--ai);color:#fff;box-shadow:0 8px 22px rgba(52,73,122,.28)}
+.btn-primary:hover{background:#2B3E6A;box-shadow:0 10px 26px rgba(52,73,122,.34)}
+.chip{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:700;white-space:nowrap;transition:all .18s;flex-shrink:0}
+.chip small{font-weight:500;color:var(--sub);font-size:11px}
+.chip:hover{border-color:#D9CFBF}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on small{color:rgba(255,255,255,.7)}
+
+/* =========================================================
+   4. 시작 화면
+   ========================================================= */
+#scr-start.active{display:flex}
+#scr-start{min-height:calc(100vh - 20px);flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 4px 40px}
+.start-art{width:min(300px,78vw);margin-bottom:14px}
+.start-art svg{width:100%;height:auto;display:block}
+.start-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--sakura);background:var(--sakura-soft);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.start-title{font-size:38px;font-weight:900;letter-spacing:-.04em;line-height:1.08}
+.start-title em{font-style:normal;background:linear-gradient(120deg,var(--sakura),#EE9A5B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.start-sub{margin:14px 0 28px;font-size:15.5px;color:var(--ink);font-weight:600}
+.start-sub .ja{margin-top:4px;font-size:13.5px;font-weight:500}
+.start-steps{display:flex;gap:8px;justify-content:center;margin:0 0 30px;flex-wrap:wrap}
+.start-steps span{font-size:12.5px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 11px;line-height:1.3}
+.start-steps span small{display:block;font-weight:500;color:var(--sub);font-size:10.5px}
+#scr-start .btn{min-width:240px;height:58px;font-size:17px}
+#scr-start .btn small{font-weight:500;opacity:.8;font-size:13px}
+.start-foot{margin-top:18px;font-size:12px;color:var(--faint)}
+
+/* =========================================================
+   5. 메인(홈) 화면
+   ========================================================= */
+.hello{margin:14px 2px 16px}
+.hello h1{font-size:23px;font-weight:900;letter-spacing:-.03em}
+.hello p{color:var(--sub);font-size:14px;margin-top:2px}
+.prog-card{display:flex;align-items:center;gap:16px;padding:18px;background:linear-gradient(135deg,#34497A,#4C5F96);color:#fff;border:0;width:100%;text-align:left;transition:transform .15s}
+.prog-card:active{transform:scale(.985)}
+.ring{width:78px;height:78px;flex-shrink:0;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px;font-weight:900}
+.prog-card .t1{font-size:12px;opacity:.75;font-weight:600}
+.prog-card .t2{font-size:17px;font-weight:800;margin:2px 0 8px}
+.next-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:600;max-width:100%}
+.next-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menu{position:relative;overflow:hidden;padding:16px 15px 16px;text-align:left;min-height:178px;display:flex;flex-direction:column;justify-content:flex-start;transition:transform .15s,box-shadow .2s}
+.menu:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.menu:active{transform:scale(.97)}
+.menu .ico{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:24px;margin-bottom:14px;flex-shrink:0}
+.menu .num{position:absolute;top:16px;right:16px;font-size:11px;font-weight:800;color:var(--faint)}
+.menu b{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+.menu .ja{margin-top:2px;font-size:11.5px}
+.menu p{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.45}
+.c-matcha .ico{background:var(--matcha-soft)} .c-matcha::after{background:var(--matcha)}
+.c-sakura .ico{background:var(--sakura-soft)} .c-sakura::after{background:var(--sakura)}
+.c-sora .ico{background:var(--sora-soft)}   .c-sora::after{background:var(--sora)}
+.c-yuzu .ico{background:var(--yuzu-soft)}   .c-yuzu::after{background:var(--yuzu)}
+.menu::after{content:"";position:absolute;right:-26px;bottom:-26px;width:80px;height:80px;border-radius:50%;opacity:.09}
+
+.sos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sos a{padding:12px 6px;text-align:center;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:transform .12s,border-color .2s}
+.sos a:active{transform:scale(.96)}
+.sos a:hover{border-color:#D9CFBF}
+.sos b{display:block;font-size:22px;font-weight:900;letter-spacing:-.02em}
+.sos span{display:block;font-size:11.5px;font-weight:700;margin-top:1px}
+.sos small{display:block;font-size:10px;color:var(--sub)}
+.sos a:nth-child(1) b{color:var(--sora)}
+.sos a:nth-child(2) b{color:var(--danger)}
+.sos a:nth-child(3) b{color:var(--matcha)}
+
+.today{padding:18px;display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:linear-gradient(135deg,#FFF,#FFF6F8)}
+.today .lbl{font-size:11px;font-weight:800;color:var(--sakura);letter-spacing:.04em}
+.today .ko{font-size:19px;font-weight:800;margin:3px 0 1px}
+.today .kana{font-size:12.5px;color:var(--sakura)}
+.today .go{margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--sakura-soft);display:grid;place-items:center;flex-shrink:0;color:var(--sakura);font-weight:900}
+
+/* =========================================================
+   6. 체크리스트 화면
+   ========================================================= */
+.check-head{padding:18px;margin-top:10px}
+.check-head .row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.check-head .big{font-size:30px;font-weight:900;letter-spacing:-.03em;color:var(--matcha);line-height:1}
+.check-head .big small{font-size:14px;color:var(--sub);font-weight:700;margin-left:3px}
+.bar{height:12px;border-radius:99px;background:var(--matcha-soft);overflow:hidden;margin:14px 0 10px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7DB98A,var(--matcha));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.check-head .msg{font-size:13px;font-weight:600}
+.check-head .msg .ja{font-size:11.5px;font-weight:500}
+.reset{font-size:12px;color:var(--sub);font-weight:700;padding:6px 10px;border-radius:10px;border:1px solid var(--line)}
+.reset:hover{background:var(--bg2)}
+
+.phase{margin:24px 2px 10px;display:flex;align-items:center;gap:10px}
+.phase .no{width:28px;height:28px;border-radius:9px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;flex-shrink:0}
+.phase b{font-size:15.5px;font-weight:800}
+.phase .ja{display:inline;margin-left:5px;font-size:12px}
+.phase .cnt{margin-left:auto;font-size:12px;color:var(--sub);font-weight:700}
+
+.items{display:flex;flex-direction:column;gap:8px}
+.item{overflow:hidden;transition:box-shadow .2s, background .3s}
+.item.done{background:#FAFCF9}
+.item-row{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 12px;width:100%;text-align:left}
+.cb{width:30px;height:30px;border-radius:10px;border:2px solid #D8D2C6;flex-shrink:0;display:grid;place-items:center;transition:all .22s cubic-bezier(.3,1.6,.5,1);background:#fff}
+.cb svg{width:17px;height:17px;stroke:#fff;stroke-width:3.2;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s .05s}
+.item.done .cb{background:var(--matcha);border-color:var(--matcha);transform:scale(1.04)}
+.item.done .cb svg{stroke-dashoffset:0}
+.cb:active{transform:scale(.88)}
+.item-txt{flex:1;min-width:0}
+.item-txt b{font-size:15px;font-weight:800;display:block;line-height:1.35;transition:color .2s}
+.item.done .item-txt b{color:var(--sub);text-decoration:line-through;text-decoration-color:rgba(94,154,108,.6);text-decoration-thickness:2px}
+.item-txt .ja{font-size:12px}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:#FDECEA;color:var(--danger);vertical-align:2px;margin-left:4px;text-decoration:none}
+.chev{width:24px;height:24px;flex-shrink:0;color:var(--faint);transition:transform .25s}
+.item.open .chev{transform:rotate(180deg)}
+.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.item.open .detail{grid-template-rows:1fr}
+.detail>div{overflow:hidden}
+.detail-in{padding:0 16px 16px 54px;font-size:13.5px}
+.detail-in p{line-height:1.65}
+.detail-in p.ja{font-size:12.5px;margin-top:4px}
+.kv{margin-top:12px;display:grid;gap:8px}
+.kv div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:12.5px}
+.kv div b{display:block;font-size:11px;color:var(--matcha);font-weight:800;margin-bottom:2px;letter-spacing:.02em}
+.link-btn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:800;color:var(--sora);background:var(--sora-soft);padding:8px 12px;border-radius:10px}
+.link-btn:hover{filter:brightness(.97)}
+.celebrate{display:none;text-align:center;padding:16px;margin-top:14px;background:linear-gradient(135deg,var(--matcha-soft),#FFF7E3);border-radius:18px;font-weight:800}
+.celebrate.show{display:block;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+
+/* =========================================================
+   7. 상황별 한국어 표현 화면
+   ========================================================= */
+.search{position:relative;margin-top:10px}
+.search input{width:100%;height:48px;border-radius:15px;border:1px solid var(--line);background:var(--card);padding:0 16px 0 44px;font:inherit;font-size:15px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.search input:focus{border-color:#C9BFAE;box-shadow:0 0 0 4px rgba(226,115,140,.10)}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--faint)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:12px 2px 4px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.cat-head{display:flex;align-items:center;gap:12px;padding:16px;margin:12px 0 12px;border-radius:18px}
+.cat-head .e{font-size:32px}
+.cat-head b{font-size:17px;font-weight:800}
+.cat-head p{font-size:12.5px;color:var(--sub)}
+.phrase-grid{display:grid;gap:10px}
+.phrase{position:relative;padding:15px 50px 15px 16px;text-align:left;width:100%;transition:transform .12s,box-shadow .2s}
+.phrase:hover{box-shadow:var(--shadow-lg)}
+.phrase:active{transform:scale(.98)}
+.phrase .ko{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.4}
+.phrase .kana{font-size:12.5px;color:var(--sakura);margin-top:2px;font-weight:600}
+.phrase .mean{font-size:13px;color:var(--sub);margin-top:6px;padding-top:7px;border-top:1px dashed var(--line)}
+.phrase .cat-ico{position:absolute;right:14px;top:14px;font-size:18px;opacity:.85}
+.phrase .fav-on{position:absolute;right:16px;bottom:13px;color:var(--yuzu);font-size:15px}
+.empty{text-align:center;padding:40px 10px;color:var(--sub);font-size:14px}
+.empty i{display:block;font-size:36px;font-style:normal;margin-bottom:8px}
+
+/* 표현 크게 보기(모달) */
+.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;visibility:hidden;pointer-events:none}
+.modal.show{visibility:visible;pointer-events:auto}
+.modal .dim{position:absolute;inset:0;background:rgba(30,28,24,.45);opacity:0;transition:opacity .25s}
+.modal.show .dim{opacity:1}
+.sheet{position:relative;width:100%;max-width:560px;background:var(--card);border-radius:28px 28px 0 0;padding:12px 22px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.9,.25,1);max-height:92vh;overflow:auto}
+.modal.show .sheet{transform:none}
+.grab{width:42px;height:5px;border-radius:9px;background:#E3DDD2;margin:0 auto 14px}
+.show-label{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;color:var(--sakura);background:var(--sakura-soft);border-radius:999px;padding:6px 12px;width:max-content;max-width:100%;margin:34px auto 0}
+.big-ko{font-size:34px;font-weight:900;text-align:center;letter-spacing:-.03em;line-height:1.3;margin:26px 0 10px;word-break:keep-all}
+.big-kana{text-align:center;font-size:16px;color:var(--sakura);font-weight:700}
+.big-ja{text-align:center;font-size:16px;color:var(--ink);margin-top:16px;padding:14px;background:var(--bg);border-radius:16px}
+.big-note{text-align:center;font-size:12px;color:var(--sub);margin-top:10px}
+.sheet-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.sbtn{height:50px;border-radius:15px;font-weight:800;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);transition:all .15s}
+.sbtn:active{transform:scale(.97)}
+.sbtn.speak{background:var(--ai);color:#fff;border-color:var(--ai)}
+.sbtn.fav.on{background:var(--yuzu-soft);border-color:#F1D7A6;color:#9B6A12}
+.close-x{position:absolute;right:14px;top:12px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);font-size:18px;color:var(--sub)}
+
+/* =========================================================
+   8. 생활 고민 화면
+   ========================================================= */
+.worry-intro{margin:10px 2px 14px;font-size:14px;color:var(--sub)}
+.worry-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.worry{overflow:hidden;text-align:left;transition:transform .15s,box-shadow .2s}
+.worry:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.worry:active{transform:scale(.97)}
+.worry .pic{height:92px;display:grid;place-items:center;font-size:44px;position:relative;overflow:hidden}
+.worry .pic::before,.worry .pic::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.35)}
+.worry .pic::before{width:90px;height:90px;left:-24px;top:-30px}
+.worry .pic::after{width:60px;height:60px;right:-14px;bottom:-22px}
+.worry .pic span{position:relative;z-index:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.12))}
+.worry .txt{padding:12px 14px 14px}
+.worry b{font-size:15px;font-weight:800;display:block}
+.worry .ja{font-size:11.5px}
+.g-sakura{background:linear-gradient(135deg,#FCE3E9,#F6C3CF)}
+.g-sora{background:linear-gradient(135deg,#E3EEFA,#BFD6F2)}
+.g-fuji{background:linear-gradient(135deg,#EFEAF9,#D5CBF0)}
+.g-yuzu{background:linear-gradient(135deg,#FDF2DD,#F7D9A0)}
+.g-matcha{background:linear-gradient(135deg,#E6F2E7,#BEDDC4)}
+.g-mint{background:linear-gradient(135deg,#E2F4F1,#B5E1D8)}
+.g-rose{background:linear-gradient(135deg,#FBE9E2,#F2C4B3)}
+.g-sky2{background:linear-gradient(135deg,#EAF3F5,#C3DFE6)}
+
+/* 고민 상세 */
+.wd-hero{border-radius:24px;padding:22px 20px 20px;margin-top:10px;position:relative;overflow:hidden}
+.wd-hero .e{font-size:48px;line-height:1;position:absolute;right:18px;top:18px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.12))}
+.wd-hero h1{font-size:24px;font-weight:900;letter-spacing:-.03em;padding-right:64px}
+.wd-hero h1 .ja{font-size:13px;font-weight:600;color:rgba(42,47,58,.7);margin-top:2px}
+.wd-hero p{font-size:14px;margin-top:14px;line-height:1.65;background:rgba(255,255,255,.65);border-radius:14px;padding:12px 14px}
+.wd-hero p .ja{font-size:12.5px;margin-top:5px;color:#555b68}
+.steps{position:relative;padding:4px 0 0}
+.step{display:flex;gap:14px;padding:0 0 16px;position:relative}
+.step:not(:last-child)::before{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.step .n{width:32px;height:32px;border-radius:50%;background:var(--ai);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 0 4px var(--bg)}
+.step .b{flex:1;background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);font-size:14px;font-weight:700;line-height:1.5}
+.step .b .ja{font-weight:500;font-size:12.5px;margin-top:3px}
+.tips{padding:14px 16px;display:grid;gap:10px}
+.tips div{display:flex;gap:10px;font-size:13.5px;line-height:1.55}
+.tips div::before{content:"💡";flex-shrink:0}
+.tips .ja{font-size:12px;margin-top:2px}
+.mini-ph{display:grid;gap:8px}
+.mini-ph button{display:flex;align-items:center;gap:10px;padding:12px 14px;text-align:left;width:100%}
+.mini-ph .ko{font-weight:800;font-size:15px}
+.mini-ph .kana{font-size:11.5px;color:var(--sakura)}
+.mini-ph .m{font-size:12px;color:var(--sub)}
+.mini-ph .arrow{margin-left:auto;color:var(--faint);font-weight:900}
+.contacts{display:flex;flex-wrap:wrap;gap:8px}
+.contacts a{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700}
+.contacts a b{font-size:17px;font-weight:900;color:var(--ai)}
+.contacts a small{display:block;font-size:10.5px;color:var(--sub);font-weight:500}
+.contacts a.web b{font-size:13px}
+
+/* =========================================================
+   9. FAQ 화면
+   ========================================================= */
+.faq-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.faq{overflow:hidden}
+.faq-q{display:flex;gap:12px;align-items:flex-start;padding:15px 14px 15px 16px;width:100%;text-align:left}
+.faq-q .q{width:26px;height:26px;border-radius:8px;background:var(--yuzu-soft);color:#B07714;font-weight:900;display:grid;place-items:center;font-size:13px;flex-shrink:0;margin-top:1px}
+.faq-q b{font-size:14.5px;font-weight:800;line-height:1.45;display:block}
+.faq-q .ja{font-size:12px;margin-top:2px}
+.faq-q .chev{margin-left:auto;margin-top:2px}
+.faq.open .faq-q .chev{transform:rotate(180deg)}
+.faq .detail-in{padding:0 16px 16px 54px}
+.faq.open .detail{grid-template-rows:1fr}
+.faq-cat{display:inline-block;font-size:10.5px;font-weight:800;color:var(--sub);background:var(--bg2);border-radius:6px;padding:2px 7px;margin-bottom:4px}
+.ask-more{display:flex;gap:12px;align-items:center;padding:16px;margin-top:16px;background:linear-gradient(135deg,#FFFDF7,var(--yuzu-soft))}
+.ask-more .e{font-size:30px}
+.ask-more b{font-size:14px}
+.ask-more p{font-size:12.5px;color:var(--sub)}
+
+/* 토스트 알림 */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:all .3s;z-index:90;white-space:nowrap;max-width:calc(100% - 32px);overflow:hidden;text-overflow:ellipsis;box-shadow:var(--shadow-lg)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+body.is-start .topbar,body.is-start .tabbar{display:none}
+body.is-start main{padding-bottom:20px}
+
+/* =========================================================
+   10. PC 화면 (반응형)
+   ========================================================= */
+@media (min-width:640px){
+  .phrase-grid{grid-template-columns:1fr 1fr}
+  .worry-grid{grid-template-columns:repeat(3,1fr)}
+  .modal{align-items:center}
+  .sheet{border-radius:28px;transform:translateY(30px) scale(.97);opacity:0;transition:all .3s cubic-bezier(.2,.9,.25,1)}
+  .modal.show .sheet{opacity:1;transform:none}
+  .grab{display:none}
+  .show-label{margin-top:22px}
+}
+@media (min-width:900px){
+  .tabbar{display:none}
+  main{padding:22px 28px 60px}
+  .sec-title{margin:34px 2px 14px}
+  .topbar-in{padding:0 28px;height:66px}
+  .pcnav{display:flex;gap:4px;margin-left:auto}
+  .pcnav button{padding:9px 14px;border-radius:12px;font-weight:700;font-size:14px;color:var(--sub);transition:all .15s}
+  .pcnav button:hover{background:var(--bg2);color:var(--ink)}
+  .pcnav button.on{background:var(--ink);color:#fff}
+  .home-top{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:stretch}
+  .home-top .prog-card{height:100%}
+  .hello{display:flex;flex-direction:column;justify-content:center;margin:0;padding:8px 4px}
+  .hello h1{font-size:30px}
+  .hello p{font-size:15px}
+  .menu-grid{grid-template-columns:repeat(4,1fr);gap:16px}
+  .menu{min-height:228px;padding:22px}
+  .menu .ico{width:56px;height:56px;font-size:30px;margin-bottom:22px}
+  .menu b{font-size:17.5px}
+  .menu .ja{font-size:12.5px}
+  .menu p{font-size:13px}
+  .home-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .phrase-grid{grid-template-columns:repeat(3,1fr)}
+  .worry-grid{grid-template-columns:repeat(4,1fr);gap:16px}
+  .worry .pic{height:120px;font-size:54px}
+  #scr-check>.wrap,#scr-faq>.wrap{max-width:780px;margin:0 auto}
+  .wd-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:start}
+  .wd-hero{padding:30px 28px}
+  .toast{bottom:40px}
+  #scr-start{flex-direction:row;gap:60px;text-align:left;justify-content:center;min-height:calc(100vh - 40px)}
+  .start-art{width:380px;margin:0}
+  .start-steps{justify-content:flex-start}
+  .start-title{font-size:56px}
+}
+
+/* =========================================================
+   11. 서부캠퍼스 주변 찾기
+   ========================================================= */
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt small{font-size:11px;font-weight:600;color:var(--sub);letter-spacing:0}
+.sec-title .more{font-size:13px;font-weight:700;color:var(--sub)}
+.near-home{padding:18px}
+.near-home>p{font-size:14px;line-height:1.7;word-break:keep-all}
+.near-home>p .ja{margin-top:2px}
+.near-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.near-quick button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 4px;border-radius:16px;background:var(--bg);font-size:13px;font-weight:800;transition:background .15s,transform .15s}
+.near-quick button:hover{background:var(--bg2)}
+.near-quick button:active{transform:scale(.97)}
+.near-quick .e{font-size:24px}
+.near-quick small{font-size:10.5px;font-weight:500;color:var(--sub)}
+.near-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.near-cta .link-btn{margin-top:0}
+.near-link{background:var(--matcha-soft);color:#3E7A4E}
+.chips.sub{padding-top:2px}
+.chip.sm{height:32px;padding:0 12px;font-size:12.5px}
+.near-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 2px 10px}
+.near-count{font-size:13.5px;font-weight:700;word-break:keep-all}
+.near-count .ja{display:inline;margin-left:4px;font-size:11.5px}
+.toggle{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700}
+.toggle small{font-size:11px;font-weight:500;color:var(--sub)}
+.toggle i{width:34px;height:20px;border-radius:99px;background:#DDD6CA;position:relative;transition:background .2s}
+.toggle i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.toggle.on i{background:var(--matcha)}
+.toggle.on i::after{transform:translateX(14px)}
+.toggle:focus-visible,.place:focus-visible,.near-quick button:focus-visible{outline:3px solid var(--sora);outline-offset:2px}
+.near-layout{display:grid;gap:14px}
+.near-map-wrap{position:relative}
+#nearMap{height:300px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);z-index:0;background:#EAE6DF}
+.map-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--sub);margin:8px 4px 0}
+.map-legend span{display:inline-flex;align-items:center;gap:5px}
+.lg{width:10px;height:10px;border-radius:50%;display:inline-block}
+.lg.open{background:var(--matcha)}.lg.closed{background:#B9B3A8}.lg.unknown{background:var(--yuzu)}
+.pin{transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1;background:#fff;border:3px solid var(--yuzu);box-shadow:0 2px 6px rgba(0,0,0,.25);transition:scale .15s}
+.pin-open,.pin-lunch,.pin-soon{border-color:var(--matcha)}
+.pin-closed{border-color:#B9B3A8;filter:grayscale(.7);opacity:.85}
+.pin.sel{scale:1.45;border-color:var(--sakura);box-shadow:0 0 0 4px rgba(226,115,140,.35)}
+.pin-campus{transform:translate(-50%,-50%);width:max-content;display:flex;align-items:center;gap:5px;white-space:nowrap;background:var(--ai);color:#fff;font-size:14px;padding:6px 10px 6px 8px;border-radius:999px;box-shadow:0 4px 14px rgba(52,73,122,.45);border:2px solid #fff}
+.pin-campus b{font-size:12px;font-weight:800}
+.near-list{display:grid;gap:10px;align-content:start}
+.place{display:block;width:100%;text-align:left;padding:14px 16px;transition:border-color .15s,transform .15s}
+.place:hover{border-color:#D9CFBF}
+.place.sel{border-color:var(--sakura);box-shadow:0 0 0 3px var(--sakura-soft)}
+.pl-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.pl-top b{font-size:15.5px;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+.pl-spec{font-size:12px;color:var(--sub);margin-top:2px;word-break:keep-all}
+.pl-dist{font-size:13px;margin-top:8px;word-break:keep-all}
+.pl-dist span{color:var(--sub);font-size:11.5px;margin-left:4px}
+.pl-hours{font-size:12.5px;color:var(--sub);margin-top:3px}
+.badge{flex-shrink:0;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.b-open{background:var(--matcha-soft);color:#2F6B40}
+.b-lunch,.b-soon{background:var(--yuzu-soft);color:#8A5A0C}
+.b-closed{background:#EFEBE4;color:#6E6A62}
+.b-unknown{background:#F4F1EC;color:#7A756C}
+.empty{padding:30px 16px;text-align:center;color:var(--sub);font-size:14px}
+.pl-sheet{max-height:88vh;overflow-y:auto}
+.pl-head{padding-top:6px;padding-right:36px}
+.pl-head h2{font-size:22px;font-weight:900;letter-spacing:-.03em;margin-top:10px;word-break:keep-all}
+.pl-where{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px;border-radius:16px;background:var(--ai-soft)}
+.pl-where b{display:block;font-size:15px;font-weight:800;color:var(--ai)}
+.pl-where span{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+.compass{flex-shrink:0;width:50px;height:50px;border-radius:50%;background:#fff;position:relative;box-shadow:inset 0 0 0 2px #CFD7EA}
+.compass::before{content:"N";position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:900;color:var(--sub)}
+.compass i{position:absolute;inset:0;transform:rotate(var(--deg))}
+.compass i::after{content:"";position:absolute;left:50%;top:9px;transform:translateX(-50%);border:7px solid transparent;border-bottom:18px solid var(--sakura);border-top:0}
+.pl-info{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin-top:16px;font-size:14px;line-height:1.6}
+.pl-info dt{font-weight:800;white-space:nowrap}
+.pl-info dd{word-break:keep-all}
+.pl-info a{color:var(--sora);font-weight:800;text-decoration:underline}
+.pl-week{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.pl-week th,.pl-week td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+.pl-week th{width:44px;color:var(--sub);font-weight:700}
+.pl-week tr.is-today{background:var(--yuzu-soft);font-weight:800}
+.pl-nohours{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--bg);font-size:13.5px}
+.pl-sheet .sbtn{display:flex;align-items:center;justify-content:center}
+.pl-src{font-size:11.5px;color:var(--faint);margin-top:14px;line-height:1.6}
+.pl-src a{text-decoration:underline}
+@media (min-width:640px){ #nearMap{height:380px} .near-quick{grid-template-columns:repeat(8,1fr)} }
+@media (min-width:900px){
+  .near-layout{grid-template-columns:1.25fr 1fr;align-items:start}
+  .near-map-wrap{position:sticky;top:84px}
+  #nearMap{height:calc(100vh - 230px);min-height:420px}
+  .near-list{max-height:calc(100vh - 200px);overflow-y:auto;padding:2px 4px 2px 2px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body class="is-start">
+
+<!-- =========================================================
+     상단 바 (뒤로가기 · 제목 · PC 메뉴)
+     ========================================================= -->
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <button class="back" id="backBtn" aria-label="뒤로가기" data-action="back" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="brand" id="brand" data-action="nav" data-to="home" role="button" tabindex="0">
+      <div class="brand-mark">KS</div>
+      <span class="brand-txt">Korea Step by Step<small>울산과학대 서부캠퍼스</small></span>
+    </div>
+    <div class="top-title" id="topTitle" hidden><b></b><span lang="ja"></span></div>
+    <nav class="pcnav" aria-label="메뉴">
+      <button data-action="nav" data-to="home" data-tab="home">홈 · ホーム</button>
+      <button data-action="nav" data-to="check" data-tab="check">체크리스트</button>
+      <button data-action="nav" data-to="phrase" data-tab="phrase">한국어 표현</button>
+      <button data-action="nav" data-to="worry" data-tab="worry">생활 고민</button>
+      <button data-action="nav" data-to="near" data-tab="near">📍 주변</button>
+      <button data-action="nav" data-to="faq" data-tab="faq">FAQ</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- =======================================================
+       화면 ① 시작 화면
+       ======================================================= -->
+  <section class="screen active" id="scr-start">
+    <div class="start-art" aria-hidden="true">
+      <!-- 계단 + 여행가방 일러스트 (인라인 SVG) -->
+      <svg viewBox="0 0 320 250">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9EE"/><stop offset="1" stop-color="#FFF4E2"/></linearGradient>
+          <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C5F96"/><stop offset="1" stop-color="#34497A"/></linearGradient>
+        </defs>
+        <circle cx="160" cy="122" r="112" fill="url(#sky)"/>
+        <circle cx="78" cy="96" r="18" fill="#F7C9A0" opacity=".8"/>
+        <!-- 벚꽃잎 -->
+        <g fill="#F2A3B5">
+          <ellipse cx="64" cy="64" rx="7" ry="4" transform="rotate(-30 64 64)"/>
+          <ellipse cx="96" cy="40" rx="5" ry="3" transform="rotate(20 96 40)"/>
+          <ellipse cx="270" cy="128" rx="6" ry="3.5" transform="rotate(40 270 128)"/>
+          <ellipse cx="44" cy="150" rx="5" ry="3" transform="rotate(-10 44 150)"/>
+        </g>
+        <!-- 계단 4칸 -->
+        <rect x="50"  y="182" width="64" height="44" rx="8" fill="#9AA6C6"/>
+        <rect x="104" y="150" width="64" height="76" rx="8" fill="#7A89B4"/>
+        <rect x="158" y="118" width="64" height="108" rx="8" fill="#5B6DA0"/>
+        <rect x="212" y="86"  width="64" height="140" rx="8" fill="url(#st)"/>
+        <g font-family="sans-serif" font-weight="900" font-size="18" fill="#fff" text-anchor="middle">
+          <text x="80" y="210">1</text><text x="134" y="180">2</text><text x="188" y="148">3</text><text x="242" y="116">4</text>
+        </g>
+        <!-- 체크 표시 -->
+        <g stroke="#7DD69A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M70 166l7 7 13-14"/><path d="M124 134l7 7 13-14"/>
+        </g>
+        <!-- 깃발 -->
+        <line x1="244" y1="86" x2="244" y2="34" stroke="#2A2F3A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M246 36h34l-8 10 8 10h-34z" fill="#E2738C"/>
+        <!-- 여행가방 -->
+        <g transform="translate(150 70)">
+          <rect x="4" y="-2" width="20" height="10" rx="4" fill="none" stroke="#2A2F3A" stroke-width="3"/>
+          <rect x="-6" y="6" width="40" height="40" rx="9" fill="#F2B14C"/>
+          <rect x="4" y="6" width="5" height="40" fill="#E09A2F"/><rect x="19" y="6" width="5" height="40" fill="#E09A2F"/>
+          <circle cx="2" cy="49" r="3.5" fill="#2A2F3A"/><circle cx="26" cy="49" r="3.5" fill="#2A2F3A"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="start-badge">✈️ 日本 → 울산과학대 서부캠퍼스 · 留学生生活ガイド</div>
+      <h1 class="start-title">Korea<br><em>Step by Step</em></h1>
+      <p class="start-sub">한국 생활, 무엇부터 할지 순서대로 알려 드려요.
+        <span class="ja" lang="ja">韓国生活、何から始めればいいか順番にご案内します。</span></p>
+      <div class="start-steps">
+        <span>✅ 체크리스트<small lang="ja">チェックリスト</small></span>
+        <span>💬 한국어 표현<small lang="ja">韓国語フレーズ</small></span>
+        <span>🧭 생활 고민<small lang="ja">お悩み解決</small></span>
+        <span>📍 캠퍼스 주변<small lang="ja">周辺スポット</small></span>
+      </div>
+      <button class="btn btn-primary" id="startBtn" data-action="start">시작하기 <small lang="ja">はじめる</small> →</button>
+      <p class="start-foot">V1 · 기획: 시라카미 미사키 · 기획서 프롬프트로 제작</p>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       화면 ② 메인(홈) 화면
+       ======================================================= -->
+  <section class="screen" id="scr-home">
+    <div class="home-top">
+      <div class="hello">
+        <h1>안녕하세요! 👋</h1>
+        <p>오늘은 무엇을 해 볼까요?<span class="ja" lang="ja">こんにちは！今日は何をしましょうか？</span></p>
+      </div>
+      <button class="card prog-card" data-action="nav" data-to="check">
+        <div class="ring">
+          <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="33" stroke="rgba(255,255,255,.18)" stroke-width="9" fill="none"/>
+            <circle id="ringBar" cx="40" cy="40" r="33" stroke="#9FE0AE" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="207.3" stroke-dashoffset="207.3" style="transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)"/></svg>
+          <b id="ringPct">0%</b>
+        </div>
+        <div style="min-width:0">
+          <div class="t1">나의 한국 생활 준비도 · <span lang="ja">準備度</span></div>
+          <div class="t2" id="homeCount">0 / 15 완료</div>
+          <div class="next-pill">다음 할 일 ▸ <span id="homeNext">-</span></div>
+        </div>
+      </button>
+    </div>
+
+    <div class="sec-title"><h2>무엇을 도와드릴까요?<span class="ja" lang="ja">メニュー</span></h2></div>
+    <div class="menu-grid">
+      <button class="card menu c-matcha" data-action="nav" data-to="check">
+        <div class="ico">✅</div><span class="num">01</span>
+        <b>한국 생활 체크리스트</b><span class="ja" lang="ja">韓国生活チェックリスト</span>
+        <p>도착부터 외국인등록까지 순서대로</p>
+      </button>
+      <button class="card menu c-sakura" data-action="nav" data-to="phrase">
+        <div class="ico">💬</div><span class="num">02</span>
+        <b>상황별 한국어 표현</b><span class="ja" lang="ja">場面別の韓国語フレーズ</span>
+        <p>편의점·병원·은행에서 바로 쓰기</p>
+      </button>
+      <button class="card menu c-sora" data-action="nav" data-to="worry">
+        <div class="ico">🧭</div><span class="num">03</span>
+        <b>생활 고민별 정보 찾기</b><span class="ja" lang="ja">お悩み別の情報さがし</span>
+        <p>아플 때, 집 문제, 쓰레기 분리배출…</p>
+      </button>
+      <button class="card menu c-yuzu" data-action="nav" data-to="faq">
+        <div class="ico">🙋</div><span class="num">+</span>
+        <b>자주 묻는 질문 FAQ</b><span class="ja" lang="ja">よくある質問</span>
+        <p>선배 유학생들이 많이 물어본 질문</p>
+      </button>
+    </div>
+
+    <div class="sec-title"><h2>서부캠퍼스 주변 찾기<span class="ja" lang="ja">西部キャンパス周辺</span></h2><button class="more" data-action="nav" data-to="near">전체 보기 ›</button></div>
+    <div class="card near-home">
+      <p>누르면 <b>캠퍼스에서 어느 쪽으로 몇 m</b>인지, <b>오늘 몇 시까지</b> 여는지 보여 드려요.<span class="ja" lang="ja">押すとキャンパスからの方向・距離と、今日の営業時間がわかります。</span></p>
+      <div class="near-quick" id="nearQuick"></div>
+    </div>
+
+    <div class="home-bottom">
+      <div>
+        <div class="sec-title"><h2>긴급 연락처<span class="ja" lang="ja">緊急連絡先</span></h2></div>
+        <div class="sos">
+          <a href="tel:112"><b>112</b><span>경찰</span><small lang="ja">警察</small></a>
+          <a href="tel:119"><b>119</b><span>화재·구급</span><small lang="ja">火事・救急</small></a>
+          <a href="tel:1345"><b>1345</b><span>외국인 상담</span><small lang="ja">日本語相談OK</small></a>
+        </div>
+      </div>
+      <div>
+        <div class="sec-title"><h2>오늘의 한국어<span class="ja" lang="ja">今日の韓国語</span></h2></div>
+        <button class="card today" id="todayCard" data-action="phrase-open">
+          <div style="min-width:0">
+            <div class="lbl">TODAY'S PHRASE</div>
+            <div class="ko" id="todayKo"></div>
+            <div class="kana" id="todayKana" lang="ja"></div>
+            <span class="ja" id="todayJa" lang="ja"></span>
+          </div>
+          <span class="go">›</span>
+        </button>
+      </div>
+    </div>
+    <p class="credit">V1 · 기획: 시라카미 미사키 · 기획서 프롬프트로 제작</p>
+  </section>
+
+  <!-- =======================================================
+       화면 ③-1 한국 생활 체크리스트
+       ======================================================= -->
+  <section class="screen" id="scr-check">
+    <div class="wrap">
+      <div class="card check-head">
+        <div class="row">
+          <div>
+            <div style="font-size:12px;color:var(--sub);font-weight:700">진행률 · <span lang="ja">進み具合</span></div>
+            <div class="big" id="ckPct">0%<small id="ckCount">0/15</small></div>
+          </div>
+          <button class="reset" data-action="reset">↺ 초기화 <span lang="ja">リセット</span></button>
+        </div>
+        <div class="bar"><i id="ckBar"></i></div>
+        <div class="msg" id="ckMsg"></div>
+      </div>
+      <div class="celebrate" id="celebrate">🎉 모든 준비 완료! 한국 생활을 즐기세요<span class="ja" lang="ja">すべて完了！韓国生活を楽しんでください</span></div>
+      <div id="ckList"></div>
+      <div class="note">ⓘ 제도·서류·기한은 바뀔 수 있어요. 최신 정보는 학교 국제교류팀, 하이코리아(hikorea.go.kr), 외국인종합안내센터 1345에서 꼭 확인하세요.
+        <span class="ja" lang="ja">制度・書類・期限は変わることがあります。最新情報は学校の国際交流チーム、ハイコリア、外国人総合案内センター1345で必ず確認してください。</span></div>
+      <p class="credit">V1 · 기획: 시라카미 미사키 · 기획서 프롬프트로 제작</p>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       화면 ③-2 상황별 한국어 표현
+       ======================================================= -->
+  <section class="screen" id="scr-phrase">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="phSearch" type="search" placeholder="검색 · 検索 (例: カード, 약, 봉투)" autocomplete="off">
+    </label>
+    <div class="chips" id="phChips"></div>
+    <div id="phHead"></div>
+    <div class="phrase-grid" id="phGrid"></div>
+    <div class="note">ⓘ 가타카나 발음은 비슷한 소리를 적은 것이에요. 🔊 버튼으로 실제 발음을 들어 보세요(기기에 한국어 음성이 있을 때).
+      <span class="ja" lang="ja">カタカナは近い音の目安です。🔊ボタンで実際の発音を聞いてみましょう(端末に韓国語音声がある場合)。</span></div>
+    <p class="credit">V1 · 기획: 시라카미 미사키 · 기획서 프롬프트로 제작</p>
+  </section>
+
+  <!-- =======================================================
+       화면 ③-3 생활 고민 목록
+       ======================================================= -->
+  <section class="screen" id="scr-worry">
+    <p class="worry-intro">지금 어떤 일로 곤란한가요? 항목을 누르면 해결 방법을 알려 드려요.
+      <span class="ja" lang="ja">今どんなことで困っていますか？項目を押すと解決方法が見られます。</span></p>
+    <div class="worry-grid" id="worryGrid"></div>
+    <p class="credit">V1 · 기획: 시라카미 미사키 · 기획서 프롬프트로 제작</p>
+  </section>
+
+  <!-- =======================================================
+       화면 ④ 정보 확인 화면 (고민 상세)
+       ======================================================= -->
+  <section class="screen" id="scr-worryDetail">
+    <div id="wdBody"></div>
+    <p class="credit">V1 · 기획: 시라카미 미사키 · 기획서 프롬프트로 제작</p>
+  </section>
+
+  <!-- =======================================================
+       화면 ⑤ 자주 묻는 질문 (FAQ)
+       ======================================================= -->
+  <section class="screen" id="scr-faq">
+    <div class="wrap">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="faqSearch" type="search" placeholder="질문 검색 · 質問を検索 (例: バイト, 보험)" autocomplete="off">
+      </label>
+      <div class="chips" id="faqChips"></div>
+      <div class="faq-list" id="faqList"></div>
+      <div class="card ask-more">
+        <div class="e">☎️</div>
+        <div><b>찾는 답이 없나요? · <span lang="ja">答えが見つからない？</span></b>
+          <p>외국인종합안내센터 <b>1345</b>(일본어 상담 가능) 또는 학교 국제교류팀에 물어보세요.</p>
+          <p lang="ja">外国人総合案内センター1345(日本語OK)か、学校の国際交流チームに聞いてみましょう。</p></div>
+      </div>
+      <p class="credit">V1 · 기획: 시라카미 미사키 · 기획서 프롬프트로 제작</p>
+    </div>
+  </section>
+  <section class="screen" id="scr-near">
+    <div class="chips" id="nearCats"></div>
+    <div class="chips sub" id="nearDepts" hidden></div>
+    <div class="near-bar">
+      <div class="near-count" id="nearCount"></div>
+      <button class="toggle" id="nearOpen" data-action="nopen" aria-pressed="false"><i></i>지금 여는 곳만 <small lang="ja">営業中のみ</small></button>
+    </div>
+    <div class="near-layout">
+      <div class="near-map-wrap"><div id="nearMap" role="region" aria-label="서부캠퍼스 중심 지도"></div>
+        <div class="map-legend"><span><i class="lg open"></i>영업 중</span><span><i class="lg closed"></i>닫음·휴무</span><span><i class="lg unknown"></i>시간 미확인</span><span>점선: 500m·1km·1.5km</span></div>
+      </div>
+      <div class="near-list" id="nearList"></div>
+    </div>
+    <div class="note">ⓘ 병원·약국 정보는 건강보험심사평가원 신고 자료(2026-09 기준, 고투메디 정리)예요. 은행은 창구 공통 영업시간이고, 공휴일·명절에는 달라질 수 있어요. 가기 전에 꼭 전화로 확인하세요. 거리는 서부캠퍼스 중심에서 잰 직선거리예요.
+      <span class="ja" lang="ja">病院・薬局は健康保険審査評価院の届出データ(2026年9月)です。銀行は窓口の一般的な営業時間です。祝日は変わることがあるので、行く前に電話で確認してください。距離はキャンパス中心からの直線距離です。</span></div>
+  </section>
+</main>
+
+<!-- 하단 탭 (모바일) -->
+<nav class="tabbar" id="tabbar" aria-label="하단 메뉴">
+  <button class="tab" data-action="nav" data-to="home" data-tab="home"><i>🏠</i>홈<small lang="ja">ホーム</small></button>
+  <button class="tab" data-action="nav" data-to="check" data-tab="check"><i>✅</i>체크<small lang="ja">チェック</small></button>
+  <button class="tab" data-action="nav" data-to="phrase" data-tab="phrase"><i>💬</i>표현<small lang="ja">フレーズ</small></button>
+  <button class="tab" data-action="nav" data-to="worry" data-tab="worry"><i>🧭</i>고민<small lang="ja">お悩み</small></button>
+  <button class="tab" data-action="nav" data-to="near" data-tab="near"><i>📍</i>주변<small lang="ja">周辺</small></button>
+  <button class="tab" data-action="nav" data-to="faq" data-tab="faq"><i>🙋</i>FAQ<small lang="ja">質問</small></button>
+</nav>
+
+<!-- 표현 크게 보기 (바텀시트) -->
+<div class="modal" id="phModal" aria-hidden="true">
+  <div class="dim" data-action="close-modal"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="표현 크게 보기">
+    <div class="grab"></div>
+    <button class="close-x" data-action="close-modal" aria-label="닫기">✕</button>
+    <div class="show-label">📱 이 화면을 보여 주세요 · <span lang="ja">この画面を見せてください</span></div>
+    <div class="big-ko" id="mKo"></div>
+    <div class="big-kana" id="mKana" lang="ja"></div>
+    <div class="big-ja" id="mJa" lang="ja"></div>
+    <div class="big-note" id="mCat"></div>
+    <div class="sheet-btns">
+      <button class="sbtn speak" data-action="speak">🔊 듣기 <span lang="ja">聞く</span></button>
+      <button class="sbtn fav" id="mFav" data-action="fav">☆ 저장 <span lang="ja">保存</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="plModal" aria-hidden="true">
+  <div class="dim" data-action="close-place"></div>
+  <div class="sheet pl-sheet" role="dialog" aria-modal="true" aria-label="장소 자세히 보기">
+    <div class="grab"></div>
+    <button class="close-x" data-action="close-place" aria-label="닫기">✕</button>
+    <div id="plBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const { renderNear, nearAction, closePlace, nearCount, NEAR_CATS } = (() => {
+// 생성: 고투메디(건강보험심사평가원 2026-09 신고 기준) facility.json / pharmacy.json
+// hours: [월,화,수,목,금,토,일] 각 [열기,닫기] 또는 null(휴진). hours 자체가 null 이면 미신고.
+const MED = [{"cat":"hosp","dept":["im","ent","derm","ortho"],"name":"영남의원","type":"의원","spec":"내과·외과·정형외과·이비인후과·피부과·비뇨의학과·재활의학과","addr":"대학로33번길 17","lat":35.5397003,"lon":129.2544214,"tel":"052-277-5074","hours":[["09:00","18:30"],["09:00","18:30"],["09:00","18:30"],["09:00","18:30"],["09:00","18:30"],["09:00","13:00"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/yeongnamuiwon-ulsannam-50000"},{"cat":"pharm","name":"한창약국","addr":"대학로33번길 17","lat":35.5397003,"lon":129.2544214,"tel":"052-247-6498","hours":null,"src":"https://gotomedi.com/p/hanchangyakguk-ulsannam-20028"},{"cat":"hosp","dept":["dental"],"name":"하이치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·치과교정과·소아치과·치주과·치과보존과·영상치의학과","addr":"대학로 58, 2층","lat":35.5404479,"lon":129.2581925,"tel":"052-223-2804","hours":null,"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/haichigwauiwon-ulsannam-74318"},{"cat":"pharm","name":"울대정문약국","addr":"대학로94번길 6, 1층 전면우측호","lat":35.5430671,"lon":129.2604951,"tel":"052-222-8418","hours":null,"src":"https://gotomedi.com/p/uldaejeongmunyakguk-ulsannam-20512"},{"cat":"hosp","dept":["korean"],"name":"유창한의원","type":"한의원","spec":"한방내과·한방부인과·한방소아과·한방안·이비인후·피부과·한방신경정신과·침구과·한방재활의학과·사상체질과","addr":"옥현로 43-17, 1층","lat":35.540756,"lon":129.2605884,"tel":"052-249-8600","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/yuchanghanuiwon-ulsannam-55772"},{"cat":"hosp","dept":["dental"],"name":"보람치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·소아치과·치주과·치과보존과·구강내과·영상치의학과·예방치과·통합치의학과","addr":"대학로 110","lat":35.5445645,"lon":129.2608533,"tel":"052-247-2812","hours":[["10:00","18:30"],["10:00","18:30"],["10:00","18:30"],["10:00","18:30"],["10:00","18:30"],["10:00","14:00"],null],"lunch":["13:00","14:00"],"er":false,"src":"https://gotomedi.com/h/boramchigwauiwon-ulsannam-27259"},{"cat":"pharm","name":"무거현대약국","addr":"신복로71번길 7, 2동 202호","lat":35.5488596,"lon":129.2550342,"tel":"052-247-5428","hours":null,"src":"https://gotomedi.com/p/mugeohyeondaeyakguk-ulsannam-19980"},{"cat":"hosp","dept":["im","ent","derm","peds"],"name":"새신화의원","type":"의원","spec":"내과·소아청소년과·이비인후과·피부과","addr":"옥현로58번길 4, 3층","lat":35.5411528,"lon":129.2618519,"tel":"052-249-2300","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/saesinhwauiwon-ulsannam-31922"},{"cat":"pharm","name":"옥산약국","addr":"옥현로58번길 4","lat":35.5411528,"lon":129.2618519,"tel":"052-222-0180","hours":null,"src":"https://gotomedi.com/p/oksanyakguk-ulsannam-20522"},{"cat":"hosp","dept":["dental"],"name":"이아름다운치과의원","type":"치과의원","spec":"통합치의학과","addr":"대학로 126, 4층","lat":35.5457891,"lon":129.2614703,"tel":"052-222-2816","hours":[["09:30","19:00"],["09:30","19:00"],["09:30","19:00"],["09:30","19:00"],["09:30","19:00"],["09:00","13:00"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/iareumdaunchigwauiwon-ulsannam-58830"},{"cat":"hosp","dept":["korean"],"name":"동의한의원","type":"한의원","spec":"한방내과·한방부인과·한방소아과·한방안·이비인후·피부과·한방신경정신과·침구과·한방재활의학과·사상체질과","addr":"신복로 25","lat":35.5483065,"lon":129.2591484,"tel":"052-247-7221","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/donguihanuiwon-ulsannam-17024"},{"cat":"hosp","dept":["dental"],"name":"제밀치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·소아치과·치주과·치과보존과·구강내과·예방치과·통합치의학과","addr":"대학로 128, 401호","lat":35.5459722,"lon":129.261577,"tel":"052-249-2822","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/jemilchigwauiwon-ulsannam-63932"},{"cat":"hosp","dept":["im"],"name":"서울아침의원","type":"의원","spec":"내과","addr":"대학로 128, 3층","lat":35.5459722,"lon":129.261577,"tel":"052-277-0868","hours":[["09:00","18:20"],["09:00","18:20"],null,["09:00","18:20"],["09:00","18:20"],["09:00","12:50"],null],"lunch":["13:00","14:00"],"er":false,"src":"https://gotomedi.com/h/seoulachimuiwon-ulsannam-34459"},{"cat":"pharm","name":"메디팜행복약국","addr":"대학로 128, 1층","lat":35.5459722,"lon":129.261577,"tel":"052-249-6966","hours":null,"src":"https://gotomedi.com/p/medipamhaengbokyakguk-ulsannam-20714"},{"cat":"hosp","dept":["ortho","peds"],"name":"서울척재활의학과의원","type":"의원","spec":"정형외과·신경외과·마취통증의학과·소아청소년과·재활의학과","addr":"대학로131번길 4, 울산대 유파티오 131 3층","lat":35.5467683,"lon":129.2612526,"tel":"052-224-8885","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/seoulcheokjaehwaluihakgwauiwon-ulsannam-35533"},{"cat":"hosp","dept":["dental"],"name":"램브란트치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·치과교정과·소아치과·치주과·치과보존과·구강내과·영상치의학과·구강병리과·예방치과·통합치의학과","addr":"대학로 130, 4층","lat":35.5461451,"lon":129.2617207,"tel":"052-277-7585","hours":[["09:30","19:00"],["09:30","19:00"],["09:30","19:00"],["14:00","19:00"],["09:30","19:00"],["09:30","12:30"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/raembeuranteuchigwauiwon-ulsannam-18385"},{"cat":"pharm","name":"무거튼튼약국","addr":"대학로131번길 4, 울산대 유파티오 131 지하 1층 B106호","lat":35.5467798,"lon":129.2612571,"tel":"052-225-1329","hours":null,"src":"https://gotomedi.com/p/mugeoteunteunyakguk-ulsannam-5907"},{"cat":"hosp","dept":["dental"],"name":"김종환치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·치과교정과·소아치과·치주과·치과보존과·구강내과·영상치의학과·구강병리과·예방치과·통합치의학과","addr":"대학로 134, 4층","lat":35.5463827,"lon":129.2618564,"tel":"052-247-3575","hours":[["09:30","19:00"],["09:30","19:00"],["09:30","19:00"],["14:00","19:00"],["09:30","19:00"],["09:30","15:00"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/gimjonghwanchigwauiwon-ulsannam-9896"},{"cat":"hosp","dept":["korean"],"name":"맑은숲예인한의원","type":"한의원","spec":"한방내과·한방부인과·한방소아과·한방안·이비인후·피부과·한방신경정신과·침구과·한방재활의학과·사상체질과","addr":"대학로 134, 삼흥메디어스 2층","lat":35.5463827,"lon":129.2618564,"tel":"052-247-5336","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/makeunsupyeinhanuiwon-ulsannam-20230"},{"cat":"hosp","dept":["eye"],"name":"박안과의원","type":"의원","spec":"안과","addr":"대학로 136, 3층","lat":35.5465859,"lon":129.2620076,"tel":"052-223-4311","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/bakangwauiwon-ulsannam-25076"},{"cat":"hosp","dept":["dental"],"name":"더블유치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·치주과·치과보존과","addr":"대학로 136, 6층","lat":35.5465859,"lon":129.2620076,"tel":"052-221-1441","hours":[["09:30","18:00"],["09:30","19:30"],null,["09:30","18:00"],["09:30","18:00"],["09:00","12:00"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/deobeulyuchigwauiwon-ulsannam-15228"},{"cat":"hosp","dept":["im","peds"],"name":"건강한내과의원","type":"의원","spec":"내과·소아청소년과·영상의학과·병리과","addr":"대학로 136, 4층","lat":35.5465859,"lon":129.2620076,"tel":"052-247-6813","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/geonganghannaegwauiwon-ulsannam-2906"},{"cat":"hosp","dept":["etc"],"name":"행복한비뇨기과의원","type":"의원","spec":"비뇨의학과","addr":"대학로 136","lat":35.5465859,"lon":129.2620076,"tel":"052-222-0007","hours":[["09:30","18:30"],["09:30","18:30"],["09:30","18:30"],["09:30","18:30"],["09:30","18:30"],["09:30","13:00"],null],"lunch":["13:00","14:00"],"er":false,"src":"https://gotomedi.com/h/haengbokhanbinyogigwauiwon-ulsannam-76908"},{"cat":"hosp","dept":["im","ortho"],"name":"수마취통증의학과의원","type":"의원","spec":"내과·정형외과·신경외과·마취통증의학과·재활의학과","addr":"대학로 136, 3층","lat":35.5465859,"lon":129.2620076,"tel":"052-222-4688","hours":[["09:30","19:00"],["09:30","19:00"],["09:30","13:00"],["09:30","19:00"],["09:30","19:00"],["09:30","13:00"],null],"lunch":["13:00","14:00"],"er":false,"src":"https://gotomedi.com/h/sumachwitongjeunguihakgwauiwon-ulsannam-40249"},{"cat":"pharm","name":"대학약국","addr":"대학로 136, 1층","lat":35.5465859,"lon":129.2620076,"tel":"052-247-0247","hours":null,"src":"https://gotomedi.com/p/daehakyakguk-ulsannam-20770"},{"cat":"hosp","dept":["korean"],"name":"이덕기한의원","type":"한의원","spec":"한방내과","addr":"신복로 12-1, 2층","lat":35.547873,"lon":129.2608926,"tel":"052-275-6969","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/ideokgihanuiwon-ulsannam-57877"},{"cat":"hosp","dept":["ortho"],"name":"김창환마취통증의학과의원","type":"의원","spec":"마취통증의학과","addr":"대학로 138, 3층","lat":35.5467773,"lon":129.2621294,"tel":"052-277-8888","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/gimchanghwanmachwitongjeunguihakgwauiwon-ulsannam-10075"},{"cat":"hosp","dept":["korean"],"name":"문수한의원","type":"한의원","spec":"한방내과","addr":"대학로 138, 7층","lat":35.5467773,"lon":129.2621294,"tel":"052-223-7575","hours":[["09:30","19:00"],["09:30","19:00"],["09:30","19:00"],["09:30","13:00"],["09:30","19:00"],["09:30","14:00"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/munsuhanuiwon-ulsannam-22018"},{"cat":"hosp","dept":["dental"],"name":"상아치과의원","type":"치과의원","spec":"통합치의학과","addr":"대학로 138, 4층","lat":35.5467773,"lon":129.2621294,"tel":"052-277-5417","hours":null,"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/sangachigwauiwon-ulsannam-31422"},{"cat":"hosp","dept":["derm"],"name":"울산베스트피부과의원","type":"의원","spec":"피부과","addr":"대학로 138, 2층","lat":35.5467773,"lon":129.2621294,"tel":"052-225-1750","hours":[["09:30","19:00"],["09:30","20:30"],["09:30","19:00"],["09:30","19:00"],["09:30","20:30"],["09:30","16:00"],null],"lunch":null,"er":false,"src":"https://gotomedi.com/h/ulsanbeseuteupibugwauiwon-ulsannam-54075"},{"cat":"hosp","dept":["im","ent","derm","eye","peds","mind"],"name":"우리이비인후과의원","type":"의원","spec":"내과·신경과·소아청소년과·안과·이비인후과·피부과","addr":"대학로 138, 8층","lat":35.5467773,"lon":129.2621294,"tel":"052-249-2600","hours":null,"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/uriibiinhugwauiwon-ulsannam-53530"},{"cat":"hosp","dept":["obgyn"],"name":"윤혜정산부인과의원","type":"의원","spec":"산부인과","addr":"대학로 138, 6층","lat":35.5467773,"lon":129.2621294,"tel":"052-277-9595","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/yunhyejeongsanbuingwauiwon-ulsannam-56204"},{"cat":"pharm","name":"오렌지약국","addr":"대학로 138, 3층","lat":35.5467773,"lon":129.2621294,"tel":"052-277-7900","hours":null,"src":"https://gotomedi.com/p/orenjiyakguk-ulsannam-23487"},{"cat":"hosp","dept":["im"],"name":"강문수내과의원","type":"의원","spec":"내과","addr":"대학로 141","lat":35.5473566,"lon":129.2617451,"tel":"052-249-0645","hours":[["09:00","18:30"],["09:00","18:30"],["09:00","18:30"],["13:30","18:30"],["09:00","18:30"],["09:00","12:30"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/gangmunsunaegwauiwon-ulsannam-2145"},{"cat":"hosp","dept":["dental"],"name":"강남웰치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·치과교정과·소아치과·치주과·치과보존과·구강내과·예방치과·통합치의학과","addr":"대학로 141, 4층","lat":35.5473566,"lon":129.2617451,"tel":"052-223-2875","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/gangnamwelchigwauiwon-ulsannam-1833"},{"cat":"hosp","dept":["im","ent","derm","eye","peds"],"name":"윤이비인후과의원","type":"의원","spec":"내과·소아청소년과·안과·이비인후과·피부과","addr":"대학로 141, 2층","lat":35.5473566,"lon":129.2617451,"tel":"052-223-8787","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/yunibiinhugwauiwon-ulsannam-56078"},{"cat":"pharm","name":"문성온누리약국","addr":"대학로 141","lat":35.5473566,"lon":129.2617451,"tel":"052-249-0372","hours":null,"src":"https://gotomedi.com/p/munseongonnuriyakguk-ulsannam-20064"},{"cat":"hosp","dept":["dental"],"name":"화이트치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·소아치과·치주과·치과보존과·구강내과·영상치의학과·구강병리과·예방치과·통합치의학과","addr":"옥현로 117, 4층","lat":35.5471469,"lon":129.2624383,"tel":"052-249-3040","hours":[["10:00","19:00"],["10:00","19:00"],["10:00","19:00"],["10:00","19:00"],["10:00","19:00"],["10:00","16:00"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/hwaiteuchigwauiwon-ulsannam-78802"},{"cat":"hosp","dept":["ortho"],"name":"페밀리신경외과의원","type":"의원","spec":"신경외과","addr":"대학로 144, 2,3,8층","lat":35.547406,"lon":129.2625417,"tel":"052-249-4100","hours":[["09:00","18:30"],["09:00","18:30"],["09:00","18:30"],["14:00","18:30"],["09:00","18:30"],["09:00","13:00"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/pemillisingyeongoegwauiwon-ulsannam-72086"},{"cat":"hosp","dept":["derm"],"name":"뷰티온의원","type":"의원","spec":"피부과","addr":"대학로 146, 5층","lat":35.5475718,"lon":129.2626203,"tel":"052-716-7085","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/byutionuiwon-ulsannam-28924"},{"cat":"hosp","dept":["im","ortho","mind"],"name":"울산연세병원","type":"병원","spec":"내과·신경과·정형외과·신경외과·마취통증의학과·영상의학과·재활의학과·가정의학과","addr":"대학로 152, 2~8층, 9층일부, 10층 울산연세병원","lat":35.5479648,"lon":129.2628244,"tel":"1544-5525","hours":[["09:00","18:00"],["09:00","18:00"],["09:00","18:00"],["09:00","18:00"],["09:00","18:00"],["09:00","13:00"],null],"lunch":["13:00","14:00"],"er":false,"src":"https://gotomedi.com/h/ulsanyeonsebyeongwon-ulsannam-54091"},{"cat":"pharm","name":"신복온누리약국","addr":"대학로 152, 1층","lat":35.5479648,"lon":129.2628244,"tel":"052-246-1220","hours":null,"src":"https://gotomedi.com/p/sinbokonnuriyakguk-ulsannam-9785"},{"cat":"hosp","dept":["dental"],"name":"뉴욕치과의원","type":"치과의원","spec":"통합치의학과","addr":"대학로 157, 4층","lat":35.5486949,"lon":129.2624386,"tel":"052-232-2875","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/nyuyokchigwauiwon-ulsannam-12274"},{"cat":"hosp","dept":["korean"],"name":"천일한의원","type":"한의원","spec":"한방내과","addr":"남부순환도로 37","lat":35.5461887,"lon":129.2644202,"tel":"052-277-3460","hours":[null,null,["09:30","18:00"],["09:30","18:00"],["09:30","18:00"],["09:30","15:00"],null],"lunch":null,"er":false,"src":"https://gotomedi.com/h/cheonilhanuiwon-ulsannam-68079"},{"cat":"hosp","dept":["dental"],"name":"굿모닝문수치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·치과교정과·소아치과·치주과·치과보존과·구강내과·예방치과·통합치의학과","addr":"대학로 159, 2층","lat":35.5488814,"lon":129.2625511,"tel":"052-222-2875","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/gutmoningmunsuchigwauiwon-ulsannam-7050"},{"cat":"hosp","dept":["korean"],"name":"민 한의원","type":"한의원","spec":"한방내과·한방부인과·한방소아과·한방안·이비인후·피부과·한방신경정신과·침구과·한방재활의학과·사상체질과","addr":"대학로 159, 2층","lat":35.5488814,"lon":129.2625511,"tel":"052-222-1300","hours":[["09:00","19:30"],["09:00","19:30"],["09:00","19:30"],["09:00","19:30"],["09:00","19:30"],["09:00","15:30"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/minhanuiwon-ulsannam-23606"},{"cat":"hosp","dept":["im"],"name":"서울의원","type":"의원","spec":"내과","addr":"신복로72번길 28-14, 2층","lat":35.5521912,"lon":129.2551348,"tel":"052-277-2775","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/seouluiwon-ulsannam-35103"},{"cat":"pharm","name":"늘푸른약국","addr":"신복로72번길 28-14","lat":35.5521912,"lon":129.2551348,"tel":"052-249-0211","hours":null,"src":"https://gotomedi.com/p/neulpureunyakguk-ulsannam-9790"},{"cat":"hosp","dept":["korean"],"name":"명제한의원","type":"한의원","spec":"한방내과·한방부인과·한방소아과·한방안·이비인후·피부과·한방신경정신과·침구과·한방재활의학과·사상체질과","addr":"대학로 161, 2층","lat":35.5490851,"lon":129.2626708,"tel":"052-249-8485","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/myeongjehanuiwon-ulsannam-21248"},{"cat":"hosp","dept":["korean"],"name":"본디올종로한의원","type":"한의원","spec":"한방내과","addr":"대학로 164","lat":35.5486155,"lon":129.2636078,"tel":"052-224-3384","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/bondioljongrohanuiwon-ulsannam-27623"},{"cat":"hosp","dept":["dental"],"name":"웰츠치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·소아치과·치주과·치과보존과","addr":"대학로 164, 203호","lat":35.5486155,"lon":129.2636078,"tel":"052-277-4639","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/welcheuchigwauiwon-ulsannam-54748"},{"cat":"pharm","name":"두산약국","addr":"장검1길 21-62","lat":35.552087,"lon":129.2582825,"tel":"052-249-0673","hours":null,"src":"https://gotomedi.com/p/dusanyakguk-ulsannam-23466"},{"cat":"hosp","dept":["im","ent","derm","ortho","obgyn","peds","mind"],"name":"현대연합의원","type":"의원","spec":"내과·신경과·외과·정형외과·신경외과·마취통증의학과·산부인과·소아청소년과·이비인후과·피부과·비뇨의학과","addr":"대학로147번길 41-42, 2층","lat":35.5520437,"lon":129.2587451,"tel":"052-223-5130","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/hyeondaeyeonhapuiwon-ulsannam-77456"},{"cat":"hosp","dept":["korean"],"name":"새봄한의원","type":"한의원","spec":"한방내과·한방부인과·한방소아과·한방안·이비인후·피부과·한방신경정신과·침구과·한방재활의학과·사상체질과","addr":"장검1길 21-50","lat":35.5524589,"lon":129.2576433,"tel":"052-247-1075","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/saebomhanuiwon-ulsannam-31818"},{"cat":"hosp","dept":["korean"],"name":"고려일침한의원","type":"한의원","spec":"한방내과·한방부인과·한방소아과·한방안·이비인후·피부과·한방신경정신과·침구과·한방재활의학과·사상체질과","addr":"대학로147번길 62, 고려한의원 101호","lat":35.5524808,"lon":129.2589123,"tel":"052-256-1779","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/goryeoilchimhanuiwon-ulsannam-4868"},{"cat":"hosp","dept":["dental"],"name":"유디무거치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·소아치과·치주과·치과보존과·구강내과·예방치과","addr":"북부순환도로 1, 1층일부,2층일부","lat":35.5508175,"lon":129.2640433,"tel":"052-222-6226","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/yudimugeochigwauiwon-ulsannam-55213"},{"cat":"pharm","name":"무거우리들약국","addr":"북부순환도로 5, 1층 101호","lat":35.5510249,"lon":129.2645551,"tel":"052-273-3888","hours":null,"src":"https://gotomedi.com/p/mugeourideulyakguk-ulsannam-21557"},{"cat":"hosp","dept":["im","derm","obgyn","peds"],"name":"순풍산부인과의원","type":"의원","spec":"내과·산부인과·소아청소년과·피부과","addr":"북부순환도로 10","lat":35.5508471,"lon":129.2652355,"tel":"052-222-8833","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/sunpungsanbuingwauiwon-ulsannam-41025"},{"cat":"hosp","dept":["dental"],"name":"강경남치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·소아치과·치주과·치과보존과·구강내과·영상치의학과·예방치과·통합치의학과","addr":"굴화4길 31","lat":35.5520032,"lon":129.2639055,"tel":"052-247-7528","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/ganggyeongnamchigwauiwon-ulsannam-1513"},{"cat":"hosp","dept":["korean"],"name":"백한의원","type":"한의원","spec":"한방내과·한방부인과·한방소아과·한방안·이비인후·피부과·한방신경정신과·침구과·한방재활의학과·사상체질과","addr":"북부순환도로 11, 지하1층 및2층","lat":35.5512704,"lon":129.2649564,"tel":"052-247-8343","hours":[["09:00","18:00"],["09:00","18:00"],["09:00","18:00"],["14:00","18:00"],["09:00","18:00"],["09:00","15:00"],null],"lunch":["13:00","14:00"],"er":false,"src":"https://gotomedi.com/h/baekhanuiwon-ulsannam-26580"},{"cat":"hosp","dept":["derm"],"name":"남종진다모의원","type":"의원","spec":"외과·피부과","addr":"북부순환도로 11, 4층","lat":35.5512704,"lon":129.2649564,"tel":"052-224-0085","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/namjongjindamouiwon-ulsannam-11358"},{"cat":"hosp","dept":["korean"],"name":"라임한의원","type":"한의원","spec":"한방내과·한방부인과·한방소아과·한방안·이비인후·피부과·한방신경정신과·침구과·한방재활의학과·사상체질과","addr":"북부순환도로 11, 3층","lat":35.5512704,"lon":129.2649564,"tel":"052-972-7582","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/raimhanuiwon-ulsannam-18296"},{"cat":"hosp","dept":["derm"],"name":"라임의원","type":"의원","spec":"피부과","addr":"북부순환도로 11, 3층","lat":35.5512704,"lon":129.2649564,"tel":"052-972-7582","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/raimuiwon-ulsannam-18279"},{"cat":"hosp","dept":["dental"],"name":"세방치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·소아치과·치주과·치과보존과·예방치과·통합치의학과","addr":"북부순환도로 12, 2층","lat":35.5510174,"lon":129.2654725,"tel":"052-222-2879","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/sebangchigwauiwon-ulsannam-38169"},{"cat":"hosp","dept":["im"],"name":"김호철내과의원","type":"의원","spec":"내과","addr":"북부순환도로 13, 3층","lat":35.5514655,"lon":129.2651563,"tel":"052-247-5936","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/gimhocheolnaegwauiwon-ulsannam-10516"},{"cat":"hosp","dept":["etc"],"name":"김형규학문외과의원","type":"의원","spec":"외과","addr":"북부순환도로 13, 5층","lat":35.5514655,"lon":129.2651563,"tel":"052-224-0717","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/gimhyeonggyuhakmunoegwauiwon-ulsannam-10468"},{"cat":"hosp","dept":["eye"],"name":"정안과의원","type":"의원","spec":"안과","addr":"북부순환도로 13, 2층","lat":35.5514655,"lon":129.2651563,"tel":"052-247-8275","hours":[["09:00","19:00"],["09:00","19:00"],["09:00","19:00"],["09:00","19:00"],["09:00","19:00"],["09:00","17:00"],null],"lunch":["13:00","14:00"],"er":false,"src":"https://gotomedi.com/h/jeongangwauiwon-ulsannam-63302"},{"cat":"hosp","dept":["dental"],"name":"서울치과의원","type":"치과의원","spec":"치과보철과·치주과·치과보존과·예방치과·통합치의학과","addr":"북부순환도로 13, 6층","lat":35.5514655,"lon":129.2651563,"tel":"052-249-2275","hours":[["09:30","18:30"],["09:30","18:30"],["09:30","18:30"],["09:30","18:30"],["09:30","18:30"],["09:30","13:00"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/seoulchigwauiwon-ulsannam-35655"},{"cat":"pharm","name":"보령약국","addr":"북부순환도로 13","lat":35.5514655,"lon":129.2651563,"tel":"052-247-3388","hours":null,"src":"https://gotomedi.com/p/boryeongyakguk-ulsannam-20531"},{"cat":"pharm","name":"굿모닝약국","addr":"북부순환도로 14","lat":35.5512173,"lon":129.2656919,"tel":"052-249-9095","hours":null,"src":"https://gotomedi.com/p/gutmoningyakguk-ulsannam-10618"},{"cat":"hosp","dept":["ent"],"name":"변준영이비인후과의원","type":"의원","spec":"이비인후과","addr":"북부순환도로 16","lat":35.5512985,"lon":129.2658231,"tel":"052-224-7482","hours":null,"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/byeonjunyeongibiinhugwauiwon-ulsannam-27048"},{"cat":"hosp","dept":["dental"],"name":"제이앤디(J&D)복이치과의원","type":"치과의원","spec":"치과보철과·치과교정과·소아치과·치주과·치과보존과·구강내과·예방치과","addr":"북부순환도로 17, 1511~1512호","lat":35.5517129,"lon":129.2653641,"tel":"052-246-2828","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/jeiaendibokichigwauiwon-ulsannam-64034"},{"cat":"hosp","dept":["korean"],"name":"사대한의원","type":"한의원","spec":"한방내과·한방부인과·한방소아과·한방안·이비인후·피부과·한방신경정신과·침구과·사상체질과","addr":"북부순환도로 16","lat":35.5512985,"lon":129.2658231,"tel":"052-223-6475","hours":[null,null,null,null,null,["09:30","12:30"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/sadaehanuiwon-ulsannam-29585"},{"cat":"hosp","dept":["derm"],"name":"엄피부과의원","type":"의원","spec":"피부과","addr":"북부순환도로 24, 4층","lat":35.5515264,"lon":129.2664428,"tel":"052-249-5255","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/eompibugwauiwon-ulsannam-45695"},{"cat":"hosp","dept":["im","ent","ortho"],"name":"편한제통의원","type":"의원","spec":"내과·마취통증의학과·이비인후과","addr":"북부순환도로 24, 2층","lat":35.5515264,"lon":129.2664428,"tel":"052-225-1555","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/pyeonhanjetonguiwon-ulsannam-72216"},{"cat":"hosp","dept":["mind"],"name":"원정신건강의학과의원","type":"의원","spec":"신경과·정신건강의학과","addr":"북부순환도로 24","lat":35.5515264,"lon":129.2664428,"tel":"052-249-8070","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/wonjeongsingeonganguihakgwauiwon-ulsannam-54418"},{"cat":"pharm","name":"무지개약국","addr":"북부순환도로 24, 1층","lat":35.5515264,"lon":129.2664428,"tel":"052-277-3314","hours":null,"src":"https://gotomedi.com/p/mujigaeyakguk-ulsannam-25191"},{"cat":"hosp","dept":["ent"],"name":"미래이비인후과의원","type":"의원","spec":"이비인후과","addr":"북부순환도로 23","lat":35.5520628,"lon":129.2663093,"tel":"052-221-2653","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/miraeibiinhugwauiwon-ulsannam-22544"},{"cat":"hosp","dept":["dental"],"name":"무거리틀원소아치과치과의원","type":"치과의원","spec":"소아치과","addr":"북부순환도로 23, 3층","lat":35.5520628,"lon":129.2663093,"tel":"052-277-8200","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/mugeoriteulwonsoachigwachigwauiwon-ulsannam-21799"},{"cat":"pharm","name":"건강한약국","addr":"북부순환도로 23, 1층","lat":35.5520628,"lon":129.2663093,"tel":"052-223-8415","hours":null,"src":"https://gotomedi.com/p/geonganghanyakguk-ulsannam-20055"},{"cat":"hosp","dept":["im","derm","peds"],"name":"서울아동병원","type":"병원","spec":"내과·소아청소년과·피부과·가정의학과","addr":"북부순환도로 25, 지하1,2~6층","lat":35.5524703,"lon":129.2661807,"tel":"052-922-1100","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/seouladongbyeongwon-ulsannam-34335"},{"cat":"pharm","name":"기린약국","addr":"북부순환도로 25, 1층","lat":35.5524703,"lon":129.2661807,"tel":"052-277-8272","hours":null,"src":"https://gotomedi.com/p/girinyakguk-ulsannam-24357"},{"cat":"hosp","dept":["korean"],"name":"천지인한의원","type":"한의원","spec":"한방내과","addr":"북부순환도로 29, 1층 5호","lat":35.5522047,"lon":129.2668304,"tel":"052-277-1187","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/cheonjiinhanuiwon-ulsannam-68100"},{"cat":"hosp","dept":["ortho"],"name":"윤영민정형외과의원","type":"의원","spec":"정형외과","addr":"굴화3길 5-3, 지하1~5층","lat":35.5552018,"lon":129.263317,"tel":"052-249-9200","hours":[["09:00","18:30"],["09:00","18:30"],["09:00","18:30"],["14:00","18:30"],["09:00","18:30"],["09:00","13:00"],null],"lunch":["13:00","14:00"],"er":false,"src":"https://gotomedi.com/h/yunyeongminjeonghyeongoegwauiwon-ulsannam-56040"},{"cat":"pharm","name":"두레약국","addr":"굴화3길 5-3","lat":35.5552018,"lon":129.263317,"tel":"052-223-6163","hours":null,"src":"https://gotomedi.com/p/dureyakguk-ulsannam-20619"},{"cat":"hosp","dept":["korean"],"name":"미소랑한의원","type":"한의원","spec":"한방내과·한방부인과·한방소아과·한방안·이비인후·피부과·한방신경정신과·침구과·한방재활의학과","addr":"삼호로55번길 5, 2층","lat":35.5498181,"lon":129.2696531,"tel":"052-223-7582","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/misoranghanuiwon-ulsannam-22913"},{"cat":"hosp","dept":["dental"],"name":"훈치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·소아치과·치주과·치과보존과·구강내과·영상치의학과·예방치과","addr":"울밀로 2882, 2층","lat":35.5557482,"lon":129.2627367,"tel":"052-277-7561","hours":[["09:30","19:00"],["09:30","19:00"],["09:30","19:00"],["09:30","19:00"],["09:30","19:00"],["09:30","14:30"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/hunchigwauiwon-ulsannam-79468"},{"cat":"hosp","dept":["ortho"],"name":"바른몸재활의학과의원","type":"의원","spec":"마취통증의학과·재활의학과","addr":"울밀로 2906, 한솔애플타워 6~7층 601, 702호","lat":35.554623,"lon":129.2648839,"tel":"052-225-8875","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/bareunmomjaehwaluihakgwauiwon-ulsannam-24164"},{"cat":"hosp","dept":["etc"],"name":"임윤섭성형외과의원","type":"의원","spec":"성형외과","addr":"울밀로 2906, 한솔애플타워 3층 302호","lat":35.554623,"lon":129.2648839,"tel":"052-223-7900","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/imyunseopseonghyeongoegwauiwon-ulsannam-61176"},{"cat":"hosp","dept":["dental"],"name":"문상원치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·치주과·치과보존과·통합치의학과","addr":"울밀로 2906, 4층 402호","lat":35.554623,"lon":129.2648839,"tel":"052-222-7528","hours":[["10:00","19:00"],["10:00","19:00"],["10:00","19:00"],["10:00","19:00"],["10:00","19:00"],["10:00","13:00"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/munsangwonchigwauiwon-ulsannam-21982"},{"cat":"hosp","dept":["im","derm"],"name":"센텀쁘띠의원","type":"의원","spec":"외과·성형외과·피부과·가정의학과","addr":"울밀로 2906, 5층 502호","lat":35.554623,"lon":129.2648839,"tel":"052-277-3008","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/senteomppeuttiuiwon-ulsannam-38650"},{"cat":"pharm","name":"애플온누리약국","addr":"울밀로 2906","lat":35.554623,"lon":129.2648839,"tel":"052-222-7582","hours":null,"src":"https://gotomedi.com/p/aepeulonnuriyakguk-ulsannam-15412"},{"cat":"hosp","dept":["korean"],"name":"현수한의원","type":"한의원","spec":"한방내과·한방부인과·한방소아과·한방안·이비인후·피부과·한방신경정신과·침구과·한방재활의학과·사상체질과","addr":"울밀로 2896","lat":35.5550739,"lon":129.2642374,"tel":"052-224-0513","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/hyeonsuhanuiwon-ulsannam-77750"},{"cat":"hosp","dept":["im","ortho"],"name":"서울정형외과의원","type":"의원","spec":"내과·정형외과·신경외과·영상의학과·재활의학과","addr":"굴화4길 1, 2층","lat":35.5544287,"lon":129.2654539,"tel":"052-224-2157","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/seouljeonghyeongoegwauiwon-ulsannam-35366"},{"cat":"pharm","name":"e조은약국","addr":"북부순환도로 45, 1층","lat":35.5526423,"lon":129.2684883,"tel":"052-277-9881","hours":null,"src":"https://gotomedi.com/p/ejoeunyakguk-ulsannam-15765"},{"cat":"hosp","dept":["mind"],"name":"시민건강의원","type":"의원","spec":"신경과","addr":"북부순환도로 48, 4,7층","lat":35.552258,"lon":129.2689621,"tel":"052-221-0675","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/simingeonganguiwon-ulsannam-41556"},{"cat":"pharm","name":"온누리큰사랑약국","addr":"북부순환도로 48","lat":35.552258,"lon":129.2689621,"tel":"052-277-8803","hours":null,"src":"https://gotomedi.com/p/onnurikeunsarangyakguk-ulsannam-21363"},{"cat":"hosp","dept":["dental"],"name":"튼튼한치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·치과교정과·소아치과·치주과·치과보존과·구강내과·영상치의학과·구강병리과·예방치과","addr":"북부순환도로 52, 2층","lat":35.5522406,"lon":129.2693038,"tel":"052-265-2244","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/teunteunhanchigwauiwon-ulsannam-71691"},{"cat":"pharm","name":"삼호약국","addr":"북부순환도로 47","lat":35.552758,"lon":129.268838,"tel":"052-223-1181","hours":null,"src":"https://gotomedi.com/p/samhoyakguk-ulsannam-19994"},{"cat":"hosp","dept":["er"],"name":"좋은삼정병원","type":"종합병원","spec":"내과·신경과·외과·정형외과·신경외과·마취통증의학과·소아청소년과·비뇨의학과·영상의학과·진단검사의학과·가정의학과·응급의학과·예방치과","addr":"북부순환도로 51","lat":35.5528955,"lon":129.2688242,"tel":"052-220-7500","hours":null,"lunch":null,"er":true,"src":"https://gotomedi.com/h/joteunsamjeongbyeongwon-ulsannam-56869"},{"cat":"pharm","name":"더나은약국","addr":"북부순환도로 64","lat":35.552417,"lon":129.2705495,"tel":"052-223-0922","hours":null,"src":"https://gotomedi.com/p/deonaeunyakguk-ulsannam-25163"},{"cat":"hosp","dept":["im","obgyn","peds"],"name":"울산미즈병원","type":"병원","spec":"내과·산부인과·소아청소년과·영상의학과·가정의학과","addr":"남산로 2","lat":35.5523152,"lon":129.270908,"tel":"052-220-0100","hours":[["09:00","19:00"],["09:00","19:00"],["09:00","19:00"],["09:00","19:00"],["09:00","19:00"],["09:00","16:00"],null],"lunch":["13:00","14:00"],"er":false,"src":"https://gotomedi.com/h/ulsanmijeubyeongwon-ulsannam-54071"},{"cat":"hosp","dept":["im"],"name":"고려의원","type":"의원","spec":"내과","addr":"삼호로 79","lat":35.5494567,"lon":129.273177,"tel":"052-247-5163","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/goryeouiwon-ulsannam-4858"},{"cat":"hosp","dept":["dental"],"name":"이창식치과의원","type":"치과의원","spec":"구강악안면외과·치과보철과·치과교정과·소아치과·치주과·치과보존과·구강내과·영상치의학과·구강병리과·예방치과·통합치의학과","addr":"삼호로 79","lat":35.5494567,"lon":129.273177,"tel":"052-247-2888","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/ichangsikchigwauiwon-ulsannam-59765"},{"cat":"pharm","name":"새천년약국","addr":"어은로 4","lat":35.5495912,"lon":129.2732241,"tel":"052-247-7381","hours":null,"src":"https://gotomedi.com/p/saecheonnyeonyakguk-ulsannam-19628"},{"cat":"hosp","dept":["korean"],"name":"수암한의원","type":"한의원","spec":"한방내과","addr":"삼호로 109","lat":35.5486743,"lon":129.2762125,"tel":"052-277-1727","hours":null,"lunch":null,"er":false,"src":"https://gotomedi.com/h/suamhanuiwon-ulsannam-40455"},{"cat":"hosp","dept":["korean"],"name":"소나무한의원","type":"한의원","spec":"한방내과·한방부인과·한방소아과·한방안·이비인후·피부과·한방신경정신과·침구과·한방재활의학과·사상체질과","addr":"삼호로 143","lat":35.5473234,"lon":129.2796882,"tel":"052-272-0016","hours":[["09:30","18:00"],["09:30","18:00"],["09:30","18:00"],["09:30","18:00"],["09:30","18:00"],["09:30","13:00"],null],"lunch":["12:30","14:00"],"er":false,"src":"https://gotomedi.com/h/sonamuhanuiwon-ulsannam-38907"}];
+
+const { CAMPUS, OTHER } = (() => {
+// 병원·약국 말고 나머지 장소. 출처는 각 항목의 src, 좌표는 출처 또는 같은 건물 번지의 심평원 좌표.
+// hours: [월,화,수,목,금,토,일] 각 [열기,닫기] 또는 null. hours 가 null 이면 확인된 시간이 없음.
+const WD = (o, c) => [[o, c], [o, c], [o, c], [o, c], [o, c], null, null];
+const OSM = "https://www.openstreetmap.org";
+
+const CAMPUS = {
+  name: "울산과학대학교 서부캠퍼스", ja: "蔚山科学大学 西部キャンパス",
+  addr: "울산광역시 남구 대학로 57", tel: "052-279-3300", lat: 35.5426168, lon: 129.2535359,
+};
+
+const OTHER = [
+  // 은행 — 은행 창구 공통 영업시간(평일 09:00~16:00). KB 무거동 09:00~16:00 은 kslms.or.kr/3216 표기.
+  { cat: "bank", name: "KB국민은행 무거동지점", addr: "북부순환도로 17 (남운프라자)", tel: "1599-9999",
+    lat: 35.5516, lon: 129.2655, hours: WD("09:00", "16:00"), note: "은행 창구 기준 · ATM은 더 오래 열어요",
+    src: "https://www.kslms.or.kr/3216" },
+  { cat: "bank", name: "신한은행 무거동지점", addr: "대학로 138", tel: "",
+    lat: 35.5467773, lon: 129.2621294, hours: WD("09:00", "16:00"), note: "은행 공통 영업시간 · 방문 전 확인",
+    src: "https://katakal.kwd.kr/blog/%EC%9A%B8%EC%82%B0-%EB%AC%B4%EA%B1%B0%EB%8F%99-%EC%B6%94%EC%B2%9C-%EC%B0%BD%EC%97%85%ED%88%AC%EC%9E%90%EC%A0%84%EB%8B%B9%ED%8F%AC%EC%9D%80%ED%96%89%EB%8C%80%EC%B6%9C%ED%88%AC%EC%9E%90%EC%BB%A8%EC%84%A4%ED%8C%85-%EC%9C%84%EC%B9%98/" },
+  { cat: "bank", name: "하나은행 무거동지점", addr: "대학로 146", tel: "",
+    lat: 35.5475718, lon: 129.2626203, hours: WD("09:00", "16:00"), note: "은행 공통 영업시간 · 방문 전 확인",
+    src: "https://katakal.kwd.kr/blog/%EC%9A%B8%EC%82%B0-%EB%AC%B4%EA%B1%B0%EB%8F%99-%EC%B6%94%EC%B2%9C-%EC%B0%BD%EC%97%85%ED%88%AC%EC%9E%90%EC%A0%84%EB%8B%B9%ED%8F%AC%EC%9D%80%ED%96%89%EB%8C%80%EC%B6%9C%ED%88%AC%EC%9E%90%EC%BB%A8%EC%84%A4%ED%8C%85-%EC%9C%84%EC%B9%98/" },
+  { cat: "bank", name: "NH농협은행 문수지점", addr: "대학로 130 성진빌딩 1층", tel: "",
+    lat: 35.5462, lon: 129.2618, hours: WD("09:00", "16:00"), note: "은행 공통 영업시간 · 방문 전 확인",
+    src: "https://katakal.kwd.kr/blog/%EC%9A%B8%EC%82%B0-%EB%AC%B4%EA%B1%B0%EB%8F%99-%EC%B6%94%EC%B2%9C-%EC%B0%BD%EC%97%85%ED%88%AC%EC%9E%90%EC%A0%84%EB%8B%B9%ED%8F%AC%EC%9D%80%ED%96%89%EB%8C%80%EC%B6%9C%ED%88%AC%EC%9E%90%EC%BB%A8%EC%84%A4%ED%8C%85-%EC%9C%84%EC%B9%98/" },
+  { cat: "bank", name: "IBK기업은행 울산무거동지점", addr: "북부순환도로변 (지도 위치 참고)", tel: "",
+    lat: 35.5526198, lon: 129.2685242, hours: WD("09:00", "16:00"), note: "은행 공통 영업시간 · 방문 전 확인",
+    src: OSM + "/#map=19/35.55262/129.26852" },
+
+  // 우체국 — statnorth.kr 우체국 창구 시간(2026-11-03 기준)
+  { cat: "post", name: "울산무거2동우체국", addr: "옥현로58번길 19", tel: "052-277-7801",
+    lat: 35.5406733, lon: 129.2635354, hours: WD("09:00", "18:00"), note: "국제우편(EMS)·택배·환전 창구",
+    src: "https://statnorth.kr/post-offices/%EC%9A%B8%EC%82%B0/%EB%82%A8%EA%B5%AC" },
+  { cat: "post", name: "울산무거동우체국", addr: "삼호로 71", tel: "052-224-2005",
+    lat: 35.5496789, lon: 129.2721151, hours: WD("09:00", "18:00"), note: "국제우편(EMS)·택배 창구",
+    src: "https://statnorth.kr/post-offices/%EC%9A%B8%EC%82%B0/%EB%82%A8%EA%B5%AC" },
+
+  // 관공서·학교
+  { cat: "gov", name: "울산과학대 국제교류원", ja: "国際交流院", addr: "대학로 57 서부캠퍼스 안",
+    tel: "052-279-3326", lat: 35.5426168, lon: 129.2535359, hours: null,
+    note: "유학생 등록·생활 지원 담당 052-279-3326 · 평일 근무시간에 전화 후 방문",
+    src: "https://uc.ac.kr/int/c/030" },
+  { cat: "gov", name: "무거동 행정복지센터", ja: "住民センター", addr: "대학로147번길 38", tel: "052-226-2799",
+    lat: 35.5509835, lon: 129.2607334, hours: WD("09:00", "18:00"), lunch: ["12:00", "14:00"],
+    note: "점심시간은 교대 근무 · 전입·체류지 변경 신고, 증명서 발급",
+    src: "https://www.ulsannamgu.go.kr/dong/mugeo/" },
+  { cat: "gov", name: "울산출입국·외국인사무소", ja: "出入国・外国人事務所", addr: "중구 종가로 405-1 (성안동)",
+    tel: "1345", lat: 35.5669145, lon: 129.3175892, hours: WD("09:00", "18:00"),
+    note: "외국인등록·체류 연장은 하이코리아 방문 예약 필수 · 버스 207·257·431·847·5005 '안전보건공단 동서발전' 하차 도보 5분",
+    src: "https://www.immigration.go.kr/immigration/1621/subview.do" },
+
+  // 편의점 — 위치는 OpenStreetMap. 영업시간은 매장마다 달라 미확인.
+  ...[
+    ["CU", 35.5430122, 129.2599743], ["GS25", 35.5429906, 129.2606573], ["CU", 35.5408818, 129.2592541],
+    ["이마트24", 35.5413987, 129.2598911], ["CU", 35.5400466, 129.2595089], ["세븐일레븐", 35.5402909, 129.2640246],
+    ["세븐일레븐", 35.5465922, 129.2610518], ["CU", 35.5478586, 129.260335], ["GS25", 35.5488722, 129.2631228],
+    ["세븐일레븐", 35.5488589, 129.2626254],
+  ].map(([name, lat, lon]) => ({ cat: "conv", name, addr: "지도 위치 참고", tel: "", lat, lon, hours: null,
+    note: "24시간 여는 곳이 많지만 매장마다 달라요 · 교통카드 충전, 택배, 상비약",
+    src: `${OSM}/#map=19/${lat}/${lon}` })),
+  { cat: "conv", name: "E 마트", addr: "지도 위치 참고", tel: "", lat: 35.5475559, lon: 129.2565853, hours: null,
+    note: "마트 · 영업시간은 지도 앱에서 확인", src: `${OSM}/#map=19/35.54756/129.25659` },
+
+  // 버스
+  { cat: "bus", name: "신복시외버스정류소", addr: "신복로터리", tel: "", lat: 35.5512554, lon: 129.2625767, hours: null,
+    note: "부산·경주·서울 방면 시외·고속버스 · 시간표는 예매 앱에서 확인",
+    src: `${OSM}/#map=18/35.55126/129.26258` },
+];
+
+return { CAMPUS, OTHER };
+})();
+
+/* =========================================================
+   서부캠퍼스 주변 장소 — 지도 + 목록 + 상세
+   ========================================================= */
+const NEAR_CATS = [
+  { id: "hosp",  e: "🏥", ko: "병원",     ja: "病院" },
+  { id: "pharm", e: "💊", ko: "약국",     ja: "薬局" },
+  { id: "er",    e: "🚑", ko: "응급실",   ja: "救急" },
+  { id: "bank",  e: "🏦", ko: "은행",     ja: "銀行" },
+  { id: "post",  e: "📮", ko: "우체국",   ja: "郵便局" },
+  { id: "gov",   e: "🏛️", ko: "관공서·학교", ja: "役所・学校" },
+  { id: "conv",  e: "🏪", ko: "편의점·마트", ja: "コンビニ" },
+  { id: "bus",   e: "🚌", ko: "버스",     ja: "バス" },
+];
+const DEPTS = [
+  { id: "all", ko: "전체", ja: "すべて" },
+  { id: "im", ko: "내과", ja: "内科" }, { id: "ent", ko: "이비인후과", ja: "耳鼻科" },
+  { id: "dental", ko: "치과", ja: "歯科" }, { id: "derm", ko: "피부과", ja: "皮膚科" },
+  { id: "ortho", ko: "정형외과·통증", ja: "整形外科" }, { id: "eye", ko: "안과", ja: "眼科" },
+  { id: "obgyn", ko: "산부인과", ja: "婦人科" }, { id: "peds", ko: "소아과", ja: "小児科" },
+  { id: "mind", ko: "정신건강·신경과", ja: "心療内科" }, { id: "korean", ko: "한의원", ja: "韓方" },
+  { id: "etc", ko: "기타", ja: "その他" },
+];
+const DAY_KO = ["월", "화", "수", "목", "금", "토", "일"];
+const DIRS = [["북", "北"], ["북동", "北東"], ["동", "東"], ["남동", "南東"], ["남", "南"], ["남서", "南西"], ["서", "西"], ["북서", "北西"]];
+
+const ALL = [...MED, ...OTHER].map((p, i) => {
+  const R = 6371000, r = Math.PI / 180;
+  const dLat = (p.lat - CAMPUS.lat) * r, dLon = (p.lon - CAMPUS.lon) * r;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(CAMPUS.lat * r) * Math.cos(p.lat * r) * Math.sin(dLon / 2) ** 2;
+  const d = Math.round(2 * R * Math.asin(Math.sqrt(a)));
+  const y = Math.sin(dLon) * Math.cos(p.lat * r);
+  const x = Math.cos(CAMPUS.lat * r) * Math.sin(p.lat * r) - Math.sin(CAMPUS.lat * r) * Math.cos(p.lat * r) * Math.cos(dLon);
+  const brg = (Math.atan2(y, x) / r + 360) % 360;
+  return { ...p, id: "p" + i, d, dir: DIRS[Math.round(brg / 45) % 8] };
+}).sort((a, b) => a.d - b.d);
+
+const inCat = (p, cat) =>
+  cat === "er" ? p.er : cat === "hosp" ? p.cat === "hosp" && !p.er : p.cat === cat;
+
+/* ---------- 시간 계산 (한국 시간 기준) ---------- */
+function nowKST() {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Seoul", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  const get = (t) => parts.find((x) => x.type === t).value;
+  const day = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(get("weekday"));
+  return { day, min: Number(get("hour")) * 60 + Number(get("minute")) };
+}
+const toMin = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+
+function statusOf(p) {
+  if (p.er) return { k: "open", ko: "24시간 응급실", ja: "24時間救急" };
+  if (!p.hours) return { k: "unknown", ko: "시간 미확인", ja: "時間未確認" };
+  const { day, min } = nowKST();
+  const t = p.hours[day];
+  if (!t) return { k: "closed", ko: "오늘 휴무", ja: "本日休み" };
+  const o = toMin(t[0]), c = toMin(t[1]);
+  if (p.lunch && day < 5) {
+    const ls = toMin(p.lunch[0]), le = toMin(p.lunch[1]);
+    if (min >= ls && min < le && min >= o && min < c) return { k: "lunch", ko: `점심시간 · ${p.lunch[1]} 다시 열어요`, ja: "昼休み" };
+  }
+  if (min < o) return { k: "soon", ko: `${t[0]}에 열어요`, ja: `${t[0]}から` };
+  if (min >= c) return { k: "closed", ko: "오늘 영업 끝", ja: "本日終了" };
+  return { k: "open", ko: `영업 중 · ${t[1]}까지`, ja: `営業中 〜${t[1]}` };
+}
+function todayText(p) {
+  if (p.er) return "응급실 24시간 · 외래 진료는 전화 확인";
+  if (!p.hours) return p.cat === "hosp" || p.cat === "pharm" ? "진료·영업시간 공공데이터 미신고 — 전화로 확인" : "영업시간은 지도 앱에서 확인";
+  const t = p.hours[nowKST().day];
+  return t ? `오늘 ${DAY_KO[nowKST().day]}요일 ${t[0]}~${t[1]}` : `오늘(${DAY_KO[nowKST().day]}) 휴무`;
+}
+const shortSpec = (t) => { const a = t.split("·"); return a.length > 4 ? a.slice(0, 4).join("·") + ` 외 ${a.length - 4}과` : t; };
+const walk = (d) => Math.max(1, Math.round((d * 1.3) / 70));
+const km = (d) => (d < 1000 ? `${d}m` : `${(d / 1000).toFixed(1)}km`);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+/* ---------- 화면 상태 ---------- */
+const st = { cat: "hosp", dept: "all", openOnly: false, sel: null };
+let map, layer, campusMarker;
+const markers = new Map();
+
+function list() {
+  return ALL.filter((p) => inCat(p, st.cat))
+    .filter((p) => st.cat !== "hosp" || st.dept === "all" || p.dept?.includes(st.dept))
+    .filter((p) => !st.openOnly || statusOf(p).k === "open" || statusOf(p).k === "lunch");
+}
+
+function ensureMap() {
+  if (map) { setTimeout(() => map.invalidateSize(), 50); return; }
+  map = L.map("nearMap", { zoomControl: true, attributionControl: true, scrollWheelZoom: false })
+    .setView([CAMPUS.lat, CAMPUS.lon], 15);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }).addTo(map);
+  [500, 1000, 1500].forEach((r) =>
+    L.circle([CAMPUS.lat, CAMPUS.lon], { radius: r, color: "#34497A", weight: 1, opacity: 0.35, fill: false, dashArray: "4 6", interactive: false }).addTo(map));
+  campusMarker = L.marker([CAMPUS.lat, CAMPUS.lon], {
+    icon: L.divIcon({ className: "", html: '<div class="pin-campus">🎓<b>서부캠퍼스</b></div>', iconSize: [0, 0] }),
+    zIndexOffset: 1000, keyboard: false,
+  }).addTo(map);
+  layer = L.layerGroup().addTo(map);
+  setTimeout(() => map.invalidateSize(), 50);
+}
+
+function drawMarkers(items) {
+  layer.clearLayers(); markers.clear();
+  const cat = NEAR_CATS.find((c) => c.id === st.cat);
+  items.forEach((p) => {
+    const k = statusOf(p).k;
+    const m = L.marker([p.lat, p.lon], {
+      icon: L.divIcon({ className: "", html: `<div class="pin pin-${k}${st.sel === p.id ? " sel" : ""}">${cat.e}</div>`, iconSize: [0, 0] }),
+      title: p.name,
+    }).on("click", () => openPlace(p.id, true));
+    m.addTo(layer); markers.set(p.id, m);
+  });
+  const pts = items.map((p) => [p.lat, p.lon]);
+  if (pts.length) map.fitBounds(L.latLngBounds([...pts, [CAMPUS.lat, CAMPUS.lon]]).pad(0.12), { maxZoom: 16 });
+}
+
+function renderNear(cat) {
+  if (cat && NEAR_CATS.some((c) => c.id === cat)) { if (st.cat !== cat) st.dept = "all"; st.cat = cat; }
+  const $ = (s) => document.querySelector(s);
+  $("#nearCats").innerHTML = NEAR_CATS.map((c) =>
+    `<button class="chip${st.cat === c.id ? " on" : ""}" data-action="ncat" data-id="${c.id}">${c.e} ${c.ko} <small lang="ja">${c.ja}</small></button>`).join("");
+  $("#nearCats .chip.on")?.scrollIntoView({ inline: "center", block: "nearest" });
+  $("#nearDepts").hidden = st.cat !== "hosp";
+  $("#nearDepts").innerHTML = DEPTS.map((d) =>
+    `<button class="chip sm${st.dept === d.id ? " on" : ""}" data-action="ndept" data-id="${d.id}">${d.ko} <small lang="ja">${d.ja}</small></button>`).join("");
+  $("#nearOpen").classList.toggle("on", st.openOnly);
+  $("#nearOpen").setAttribute("aria-pressed", String(st.openOnly));
+
+  const items = list();
+  const c = NEAR_CATS.find((x) => x.id === st.cat);
+  $("#nearCount").innerHTML = `${c.e} ${c.ko} <b>${items.length}</b>곳 · 서부캠퍼스에서 가까운 순 <span class="ja" lang="ja">キャンパスから近い順</span>`;
+  $("#nearList").innerHTML = items.length ? items.map((p) => {
+    const s = statusOf(p);
+    return `<button class="card place${st.sel === p.id ? " sel" : ""}" data-action="place" data-id="${p.id}">
+      <div class="pl-top"><b>${esc(p.name)}</b><span class="badge b-${s.k}">${s.ko}</span></div>
+      ${p.spec ? `<div class="pl-spec">${esc(shortSpec(p.spec))}</div>` : p.ja ? `<div class="pl-spec" lang="ja">${p.ja}</div>` : ""}
+      <div class="pl-dist">🧭 캠퍼스에서 <b>${p.dir[0]}쪽 ${km(p.d)}</b> · 걸어서 약 ${walk(p.d)}분 <span lang="ja">${p.dir[1]} ${km(p.d)}</span></div>
+      <div class="pl-hours">🕘 ${todayText(p)}</div>
+    </button>`;
+  }).join("") : `<div class="empty">조건에 맞는 곳이 없어요. '지금 여는 곳만'을 꺼 보세요.<span class="ja" lang="ja">該当なし。「今開いている所」をオフにしてみてください。</span></div>`;
+
+  ensureMap();
+  drawMarkers(items);
+}
+
+/* ---------- 상세 시트 ---------- */
+function openPlace(id, fromMap) {
+  const p = ALL.find((x) => x.id === id);
+  if (!p) return;
+  st.sel = id;
+  const s = statusOf(p);
+  const today = nowKST().day;
+  const rows = p.hours
+    ? DAY_KO.map((d, i) => `<tr class="${i === today ? "is-today" : ""}"><th>${d}</th><td>${p.hours[i] ? `${p.hours[i][0]} ~ ${p.hours[i][1]}` : "휴무"}</td></tr>`).join("")
+    : "";
+  const from = `${CAMPUS.name},${CAMPUS.lat},${CAMPUS.lon}`;
+  const to = `${p.name},${p.lat},${p.lon}`;
+  const kakao = `https://map.kakao.com/link/from/${encodeURIComponent(from)}/to/${encodeURIComponent(to)}`;
+  const naver = `https://map.naver.com/p/search/${encodeURIComponent((p.cat === "conv" ? "무거동 " : "") + p.name)}`;
+  const srcHost = p.src ? new URL(p.src).hostname.replace(/^www\./, "") : "";
+  document.querySelector("#plBody").innerHTML = `
+    <div class="pl-head">
+      <span class="badge b-${s.k}">${s.ko}</span>
+      <h2>${esc(p.name)}</h2>
+      ${p.spec ? `<p class="pl-spec">${esc(p.spec)}</p>` : ""}
+    </div>
+    <div class="pl-where">
+      <div class="compass" style="--deg:${["북","북동","동","남동","남","남서","서","북서"].indexOf(p.dir[0]) * 45}deg"><i></i></div>
+      <div><b>서부캠퍼스에서 ${p.dir[0]}쪽으로 ${km(p.d)}</b>
+        <span>걸어서 약 ${walk(p.d)}분 (직선거리 기준)</span>
+        <span class="ja" lang="ja">キャンパスから${p.dir[1]}へ${km(p.d)}・徒歩約${walk(p.d)}分</span></div>
+    </div>
+    <dl class="pl-info">
+      <dt>📍 주소</dt><dd>울산 남구 ${esc(p.addr)}</dd>
+      ${p.tel ? `<dt>☎ 전화</dt><dd><a href="tel:${p.tel}">${p.tel}</a></dd>` : ""}
+      ${p.lunch ? `<dt>🍱 점심</dt><dd>${p.lunch[0]} ~ ${p.lunch[1]}</dd>` : ""}
+      ${p.note ? `<dt>ⓘ 참고</dt><dd>${esc(p.note)}</dd>` : ""}
+    </dl>
+    ${rows ? `<table class="pl-week" aria-label="요일별 영업시간"><tbody>${rows}</tbody></table>`
+      : `<p class="pl-nohours">${todayText(p)}<span class="ja" lang="ja">営業時間は電話か地図アプリで確認してください</span></p>`}
+    <div class="sheet-btns">
+      <a class="sbtn speak" href="${kakao}" target="_blank" rel="noopener">🗺️ 캠퍼스에서 길찾기</a>
+      <a class="sbtn fav" href="${naver}" target="_blank" rel="noopener">🔎 네이버 지도</a>
+    </div>
+    <p class="pl-src">출처: ${srcHost ? `<a href="${p.src}" target="_blank" rel="noopener">${srcHost}</a>` : "-"}${p.cat === "hosp" || p.cat === "pharm" ? " (건강보험심사평가원 2026-09 신고 기준)" : ""} · 시간은 바뀔 수 있으니 방문 전 확인하세요.</p>`;
+  const modal = document.querySelector("#plModal");
+  modal.classList.add("show"); modal.setAttribute("aria-hidden", "false");
+  document.querySelectorAll("#nearList .place").forEach((el) => el.classList.toggle("sel", el.dataset.id === id));
+  markers.forEach((m, mid) => m.getElement()?.firstElementChild?.classList.toggle("sel", mid === id));
+  if (map && !fromMap) map.panTo([p.lat, p.lon]);
+}
+function closePlace() {
+  const modal = document.querySelector("#plModal");
+  modal.classList.remove("show"); modal.setAttribute("aria-hidden", "true");
+}
+
+function nearAction(act, id) {
+  if (act === "ncat") { renderNear(id); window.scrollTo({ top: 0 }); }
+  if (act === "ndept") { st.dept = id; renderNear(); }
+  if (act === "nopen") { st.openOnly = !st.openOnly; renderNear(); }
+  if (act === "place") openPlace(id);
+  if (act === "close-place") closePlace();
+}
+const nearCount = (cat) => ALL.filter((p) => inCat(p, cat)).length;
+
+return { renderNear, nearAction, closePlace, nearCount, NEAR_CATS };
+})();
+
+
+/* =========================================================
+   [1] 데이터 — 체크리스트
+   phase: 단계 / ko·ja: 제목 / d: 설명 / where: 장소 / bring: 준비물 / tip / worry: 관련 고민
+   ========================================================= */
+const PHASES = [
+  { no:1, ko:"도착하면 바로", ja:"到着したらすぐ" },
+  { no:2, ko:"학기 시작 무렵", ja:"学期のはじめ" },
+  { no:3, ko:"외국인등록 후", ja:"外国人登録のあと" },
+  { no:4, ko:"필요할 때", ja:"必要なとき" }
+];
+
+const CHECKLIST = [
+  { id:"addr", phase:1, ko:"숙소 주소 한국어로 저장하기", ja:"住所を韓国語でスマホに保存",
+    d:"기숙사·원룸 주소를 한국어로 휴대폰에 저장해 두세요. 택시, 택배, 각종 서류에 계속 필요해요.",
+    dj:"寮や部屋の住所を韓国語で保存しましょう。タクシー・宅配・書類で何度も使います。",
+    tip:"도로명 주소 + 건물 이름 + 호수까지 적어 두기 / 道路名住所・建物名・部屋番号まで" },
+  { id:"sos", phase:1, ko:"긴급 연락처 저장하기", ja:"緊急連絡先を登録",
+    d:"112 경찰, 119 화재·구급, 1345 외국인종합안내센터(일본어 등 다국어 상담)를 휴대폰에 저장하세요.",
+    dj:"112 警察、119 火事・救急、1345 外国人総合案内センター(日本語など多言語相談)を登録しましょう。",
+    tip:"학교 국제교류원 연락처도 함께 / 学校の国際交流院の連絡先も一緒に" },
+  { id:"phone", phase:1, ko:"휴대폰 개통 (유심·eSIM)", ja:"スマホを開通(USIM・eSIM)",
+    d:"한국 번호가 있어야 은행, 배달 앱, 본인인증을 쓸 수 있어요. 처음에는 여권으로 선불 유심을 쓰고, 외국인등록증이 나온 뒤 후불 요금제로 바꾸는 경우가 많아요.",
+    dj:"韓国の番号がないと銀行・デリバリーアプリ・本人認証が使えません。最初はパスポートでプリペイドUSIMを使い、登録証が出てから後払いプランに変える人が多いです。",
+    where:"공항 통신사 카운터, 통신사 매장 / 空港の通信会社カウンター、携帯ショップ", bring:"여권 / パスポート", worry:"phone" },
+  { id:"tmoney", phase:1, ko:"교통카드(티머니 등) 만들기", ja:"交通カード(T-moneyなど)を買う",
+    d:"편의점에서 사고 충전할 수 있어요. 버스·지하철을 탈 때와 내릴 때 모두 카드를 찍어야 환승 할인을 받을 수 있어요.",
+    dj:"コンビニで買ってチャージできます。乗る時も降りる時もタッチすると乗り換え割引が受けられます。",
+    where:"편의점, 지하철역 충전기 / コンビニ、駅のチャージ機", tip:"충전은 현금만 되는 곳이 많아요 / チャージは現金のみの所が多いです", worry:"transport" },
+
+  { id:"office", phase:2, ko:"국제교류원 방문·오리엔테이션", ja:"国際交流院へ・オリエンテーション",
+    d:"유학생 담당 부서에서 비자, 기숙사, 보험, 수강신청 안내를 받을 수 있어요. 모르는 것은 여기서 먼저 물어보세요.",
+    dj:"留学生担当の部署でビザ・寮・保険・履修登録の案内が受けられます。わからないことはまずここで聞きましょう。",
+    where:"울산과학대 국제교류원(서부캠퍼스) ☎ 052-279-3326 / 蔚山科学大学 国際交流院" },
+  { id:"course", phase:2, ko:"등록금 납부·수강신청 확인", ja:"学費納付・履修登録の確認",
+    d:"학교 포털에 로그인해서 등록 기간, 수강신청 기간과 방법을 확인하세요. 기간을 놓치지 않도록 알림을 설정해 두면 좋아요.",
+    dj:"学校のポータルにログインして、登録期間・履修登録の期間と方法を確認しましょう。通知を設定しておくと安心です。",
+    where:"학교 포털 / 学校ポータルサイト" },
+  { id:"card", phase:2, ko:"학생증 발급", ja:"学生証の発行",
+    d:"도서관, 건물 출입, 학생 할인 등에 필요해요. 발급 방법은 학교마다 달라요.",
+    dj:"図書館・建物の出入り・学割などに必要です。発行方法は学校によって違います。",
+    where:"학교 안내에 따라 / 学校の案内に従って" },
+  { id:"arc", phase:2, ko:"외국인등록 신청", ja:"外国人登録の申請", important:true,
+    d:"한국에 90일 넘게 머무르는 외국인은 입국일로부터 90일 이내에 외국인등록을 해야 해요. 하이코리아(HiKorea)에서 방문 예약을 하고 관할 출입국·외국인청(사무소)에 가요. 학교가 단체 신청을 도와주는 경우도 있어요.",
+    dj:"韓国に90日を超えて滞在する外国人は、入国日から90日以内に外国人登録が必要です。ハイコリアで訪問予約をして、管轄の出入国・外国人庁(事務所)へ行きます。学校がまとめて申請を手伝ってくれる場合もあります。",
+    where:"울산출입국·외국인사무소 (중구 종가로 405-1) — 하이코리아에서 예약 / 蔚山出入国・外国人事務所(ハイコリアで予約)",
+    bring:"여권, 증명사진, 신청서, 재학 관련 서류, 수수료 등 — 정확한 목록은 하이코리아·학교에서 확인 / パスポート・証明写真・申請書・在学関連書類・手数料など(正確な一覧はハイコリア・学校で確認)", worry:"visa" },
+
+  { id:"arcget", phase:3, ko:"외국인등록증 받기", ja:"外国人登録証を受け取る",
+    d:"발급까지 시간이 걸려요. 받으면 앞뒤를 사진으로 찍어 두세요. 외출할 때는 여권이나 외국인등록증을 가지고 다녀야 해요.",
+    dj:"発行まで時間がかかります。受け取ったら両面を写真に撮っておきましょう。外出時はパスポートか登録証を持ち歩く必要があります。",
+    worry:"visa" },
+  { id:"bank", phase:3, ko:"은행 계좌 개설", ja:"銀行口座を作る",
+    d:"외국인등록증이 필요한 경우가 많아요. 학교 안이나 근처 은행이 유학생 업무에 익숙해요. 처음에는 이체 한도가 낮게 설정될 수 있어요.",
+    dj:"外国人登録証が必要な場合が多いです。学内や近くの銀行は留学生の手続きに慣れています。最初は振込限度額が低く設定されることがあります。",
+    where:"서부캠퍼스 근처 대학로·신복로터리 은행 / キャンパス近くの銀行", bring:"외국인등록증(또는 여권), 한국 휴대폰 번호, 재학증명서 등 — 은행마다 다름 / 登録証(またはパスポート)・韓国の電話番号・在学証明書など(銀行ごとに異なる)", worry:"money" },
+  { id:"nhis", phase:3, ko:"국민건강보험 확인", ja:"国民健康保険の確認",
+    d:"유학생(D-2)은 외국인등록을 하면 국민건강보험에 지역가입자로 자동 가입돼요. 고지서나 앱으로 보험료를 확인하고 납부하세요. 병원에서 외국인등록증을 보여 주면 보험이 적용돼요.",
+    dj:"留学生(D-2)は外国人登録をすると国民健康保険に自動加入(地域加入者)になります。通知書やアプリで保険料を確認して支払いましょう。病院で登録証を見せると保険が使えます。",
+    tip:"보험료·납부 방법은 국민건강보험공단·학교 안내를 확인 / 保険料・支払い方法は国民健康保険公団と学校の案内を確認", worry:"sick" },
+  { id:"trash", phase:3, ko:"쓰레기 분리배출 규칙 확인", ja:"ゴミ出しのルールを確認",
+    d:"종량제 봉투, 음식물 쓰레기, 재활용을 나눠서 버려요. 버리는 장소와 요일은 건물·지역마다 달라요.",
+    dj:"指定ゴミ袋・生ゴミ・リサイクルに分けて出します。場所や曜日は建物・地域によって違います。", worry:"trash" },
+  { id:"clinic", phase:3, ko:"가까운 병원·약국 알아 두기", ja:"近くの病院・薬局を調べておく",
+    d:"아프기 전에 집 근처 내과, 이비인후과, 약국 위치를 지도 앱에 저장해 두면 안심이에요.",
+    dj:"体調を崩す前に、家の近くの内科・耳鼻咽喉科・薬局を地図アプリに保存しておくと安心です。", worry:"sick" },
+
+  { id:"move", phase:4, ko:"이사하면 체류지 변경 신고", ja:"引っ越したら居住地の変更届",
+    d:"주소가 바뀌면 이사한 날부터 15일 이내에 신고해야 해요. 주민센터(행정복지센터)나 하이코리아에서 할 수 있어요.",
+    dj:"住所が変わったら、引っ越した日から15日以内に届け出が必要です。住民センター(行政福祉センター)かハイコリアでできます。",
+    worry:"house" },
+  { id:"job", phase:4, ko:"아르바이트 전 시간제 취업 허가", ja:"アルバイト前に時間制就業の許可",
+    d:"유학생은 아르바이트를 시작하기 전에 허가를 받아야 해요. 학교 유학생 담당자에게 먼저 조건을 확인하세요.",
+    dj:"留学生はアルバイトを始める前に許可を受ける必要があります。まず学校の留学生担当者に条件を確認しましょう。",
+    worry:"visa" }
+];
+
+/* =========================================================
+   [2] 데이터 — 상황별 한국어 표현
+   ========================================================= */
+const PHRASE_CATS = [
+  { id:"conv",  e:"🏪", ko:"편의점",   ja:"コンビニ",   bg:"var(--yuzu-soft)",   desc:"계산·봉투·충전할 때" },
+  { id:"food",  e:"🍚", ko:"식당",     ja:"食堂",       bg:"var(--sakura-soft)", desc:"주문·포장·계산할 때" },
+  { id:"cafe",  e:"☕", ko:"카페",     ja:"カフェ",     bg:"#F3ECE4",            desc:"음료 주문할 때" },
+  { id:"hosp",  e:"🏥", ko:"병원·약국", ja:"病院・薬局", bg:"var(--sora-soft)",   desc:"증상을 말할 때" },
+  { id:"bank",  e:"🏦", ko:"은행",     ja:"銀行",       bg:"var(--matcha-soft)", desc:"계좌·환전·송금" },
+  { id:"move",  e:"🚌", ko:"택시·버스", ja:"タクシー・バス", bg:"#E2F4F1",        desc:"길 묻기·목적지 말하기" },
+  { id:"school",e:"🏫", ko:"학교",     ja:"学校",       bg:"var(--fuji-soft)",   desc:"수업·사무실에서" },
+  { id:"home",  e:"🏠", ko:"집",       ja:"住まい",     bg:"#FBE9E2",            desc:"고장·관리인에게" },
+  { id:"sos",   e:"🚨", ko:"긴급",     ja:"緊急",       bg:"#FDECEA",            desc:"도움이 필요할 때" }
+];
+
+const PHRASES = [
+  // 편의점
+  { id:"cv1", cat:"conv", ko:"봉투 필요 없어요.", kana:"ポントゥ ピリョ オプソヨ", ja:"袋はいりません。" },
+  { id:"cv2", cat:"conv", ko:"봉투 하나 주세요.", kana:"ポントゥ ハナ ジュセヨ", ja:"袋を一つください。" },
+  { id:"cv3", cat:"conv", ko:"카드로 계산할게요.", kana:"カドゥロ ケサナルケヨ", ja:"カードで払います。" },
+  { id:"cv4", cat:"conv", ko:"이거 데워 주세요.", kana:"イゴ テウォ ジュセヨ", ja:"これを温めてください。" },
+  { id:"cv5", cat:"conv", ko:"교통카드 충전해 주세요.", kana:"キョトンカドゥ チュンジョネ ジュセヨ", ja:"交通カードをチャージしてください。" },
+  { id:"cv6", cat:"conv", ko:"영수증 주세요.", kana:"ヨンスジュン ジュセヨ", ja:"レシートをください。" },
+  // 식당
+  { id:"fd1", cat:"food", ko:"두 명이에요.", kana:"トゥ ミョンイエヨ", ja:"2人です。" },
+  { id:"fd2", cat:"food", ko:"여기요!", kana:"ヨギヨ", ja:"すみません！(店員さんを呼ぶとき)" },
+  { id:"fd3", cat:"food", ko:"이거 하나 주세요.", kana:"イゴ ハナ ジュセヨ", ja:"これを一つください。" },
+  { id:"fd4", cat:"food", ko:"안 맵게 해 주세요.", kana:"アン メプケ ヘ ジュセヨ", ja:"辛くしないでください。" },
+  { id:"fd5", cat:"food", ko:"포장해 주세요.", kana:"ポジャンヘ ジュセヨ", ja:"持ち帰りにしてください。" },
+  { id:"fd6", cat:"food", ko:"계산해 주세요.", kana:"ケサネ ジュセヨ", ja:"お会計をお願いします。" },
+  // 카페
+  { id:"cf1", cat:"cafe", ko:"아이스 아메리카노 한 잔 주세요.", kana:"アイス アメリカノ ハン ジャン ジュセヨ", ja:"アイスアメリカーノを1杯ください。" },
+  { id:"cf2", cat:"cafe", ko:"따뜻한 걸로 주세요.", kana:"ッタットゥタン ゴルロ ジュセヨ", ja:"ホットでお願いします。" },
+  { id:"cf3", cat:"cafe", ko:"먹고 갈게요.", kana:"モッコ カルケヨ", ja:"店内で飲みます(食べます)。" },
+  { id:"cf4", cat:"cafe", ko:"가져갈게요.", kana:"カジョガルケヨ", ja:"持ち帰ります。" },
+  { id:"cf5", cat:"cafe", ko:"와이파이 비밀번호가 뭐예요?", kana:"ワイパイ ピミルボノガ ムォエヨ", ja:"Wi-Fiのパスワードは何ですか？" },
+  // 병원·약국
+  { id:"hp1", cat:"hosp", ko:"진료 받고 싶어요.", kana:"チルリョ パッコ シポヨ", ja:"診察を受けたいです。" },
+  { id:"hp2", cat:"hosp", ko:"열이 나요.", kana:"ヨリ ナヨ", ja:"熱があります。" },
+  { id:"hp3", cat:"hosp", ko:"머리가 아파요.", kana:"モリガ アパヨ", ja:"頭が痛いです。" },
+  { id:"hp4", cat:"hosp", ko:"배가 아파요.", kana:"ペガ アパヨ", ja:"お腹が痛いです。" },
+  { id:"hp5", cat:"hosp", ko:"기침이 나요.", kana:"キチミ ナヨ", ja:"咳が出ます。" },
+  { id:"hp6", cat:"hosp", ko:"감기약 주세요.", kana:"カムギヤク ジュセヨ", ja:"風邪薬をください。" },
+  { id:"hp7", cat:"hosp", ko:"알레르기가 있어요.", kana:"アルレルギガ イッソヨ", ja:"アレルギーがあります。" },
+  // 은행
+  { id:"bk1", cat:"bank", ko:"통장을 만들고 싶어요.", kana:"トンジャンウル マンドゥルゴ シポヨ", ja:"口座を作りたいです。" },
+  { id:"bk2", cat:"bank", ko:"체크카드도 만들 수 있어요?", kana:"チェックカドゥド マンドゥル ス イッソヨ", ja:"デビットカードも作れますか？" },
+  { id:"bk3", cat:"bank", ko:"환전하고 싶어요.", kana:"ファンジョナゴ シポヨ", ja:"両替したいです。" },
+  { id:"bk4", cat:"bank", ko:"해외 송금하고 싶어요.", kana:"ヘウェ ソングマゴ シポヨ", ja:"海外送金をしたいです。" },
+  { id:"bk5", cat:"bank", ko:"카드를 잃어버렸어요.", kana:"カドゥルル イロボリョッソヨ", ja:"カードをなくしました。" },
+  // 택시·버스
+  { id:"mv1", cat:"move", ko:"여기로 가 주세요.", kana:"ヨギロ カ ジュセヨ", ja:"ここへ行ってください。(住所を見せながら)" },
+  { id:"mv2", cat:"move", ko:"여기서 세워 주세요.", kana:"ヨギソ セウォ ジュセヨ", ja:"ここで止めてください。" },
+  { id:"mv3", cat:"move", ko:"카드 돼요?", kana:"カドゥ ドェヨ", ja:"カードは使えますか？" },
+  { id:"mv4", cat:"move", ko:"이 버스 시청 가요?", kana:"イ ボス シチョン ガヨ", ja:"このバスは市役所に行きますか？" },
+  { id:"mv5", cat:"move", ko:"내릴게요!", kana:"ネリルケヨ", ja:"降ります！" },
+  // 학교
+  { id:"sc1", cat:"school", ko:"국제교류원이 어디예요?", kana:"クッチェギョリュティミ オディエヨ", ja:"国際交流院はどこですか？" },
+  { id:"sc2", cat:"school", ko:"다시 한번 말씀해 주세요.", kana:"タシ ハンボン マルスメ ジュセヨ", ja:"もう一度おっしゃってください。" },
+  { id:"sc3", cat:"school", ko:"천천히 말해 주세요.", kana:"チョンチョニ マレ ジュセヨ", ja:"ゆっくり話してください。" },
+  { id:"sc4", cat:"school", ko:"과제 마감이 언제예요?", kana:"クァジェ マガミ オンジェエヨ", ja:"課題の締め切りはいつですか？" },
+  { id:"sc5", cat:"school", ko:"수강신청은 어떻게 해요?", kana:"スガンシンチョンウン オットッケ ヘヨ", ja:"履修登録はどうやってしますか？" },
+  // 집
+  { id:"hm1", cat:"home", ko:"보일러가 고장 났어요.", kana:"ポイルロガ コジャン ナッソヨ", ja:"ボイラー(暖房・お湯)が故障しました。" },
+  { id:"hm2", cat:"home", ko:"물이 안 나와요.", kana:"ムリ アン ナワヨ", ja:"水が出ません。" },
+  { id:"hm3", cat:"home", ko:"언제 고쳐 주실 수 있어요?", kana:"オンジェ コチョ ジュシル ス イッソヨ", ja:"いつ直していただけますか？" },
+  { id:"hm4", cat:"home", ko:"쓰레기는 언제 버려요?", kana:"ッスレギヌン オンジェ ボリョヨ", ja:"ゴミはいつ出しますか？" },
+  { id:"hm5", cat:"home", ko:"월세는 언제 내요?", kana:"ウォルセヌン オンジェ ネヨ", ja:"家賃はいつ払いますか？" },
+  // 긴급
+  { id:"ss1", cat:"sos", ko:"도와주세요!", kana:"トワジュセヨ", ja:"助けてください！" },
+  { id:"ss2", cat:"sos", ko:"구급차 불러 주세요.", kana:"クグプチャ プルロ ジュセヨ", ja:"救急車を呼んでください。" },
+  { id:"ss3", cat:"sos", ko:"경찰 불러 주세요.", kana:"キョンチャル プルロ ジュセヨ", ja:"警察を呼んでください。" },
+  { id:"ss4", cat:"sos", ko:"지갑을 잃어버렸어요.", kana:"チガブル イロボリョッソヨ", ja:"財布をなくしました。" },
+  { id:"ss5", cat:"sos", ko:"길을 잃었어요.", kana:"キルル イロッソヨ", ja:"道に迷いました。" },
+  { id:"ss6", cat:"sos", ko:"일본어 통역이 필요해요.", kana:"イルボノ トンヨギ ピリョヘヨ", ja:"日本語の通訳が必要です。" }
+];
+
+/* =========================================================
+   [3] 데이터 — 생활 고민별 정보 (정보 확인 화면)
+   ========================================================= */
+const WORRIES = [
+  { id:"sick", e:"🤒", ko:"아플 때", ja:"体調が悪いとき", g:"g-sakura",
+    sum:"가벼운 감기나 배탈은 동네 '의원'에서 예약 없이 진료받을 수 있는 곳이 많아요. 외국인등록 후에는 건강보험이 적용돼요.",
+    sumj:"軽い風邪や腹痛なら、近所の「의원(クリニック)」で予約なしで診てもらえる所が多いです。外国人登録の後は健康保険が使えます。",
+    steps:[
+      ["증상에 맞는 진료과 고르기 — 감기·배탈은 내과, 목·코·귀는 이비인후과, 피부는 피부과","症状に合う診療科を選ぶ — 風邪・腹痛は内科、のど・鼻・耳は耳鼻咽喉科、皮膚は皮膚科"],
+      ["지도 앱에서 '내과', '이비인후과'를 검색해 가까운 곳 찾기","地図アプリで「내과」「이비인후과」と検索して近くを探す"],
+      ["접수할 때 외국인등록증(없으면 여권) 보여 주기","受付で外国人登録証(なければパスポート)を見せる"],
+      ["진료 후 받은 처방전을 가지고 약국에 가기","診察後にもらった処方箋を持って薬局へ"],
+      ["밤·주말에 많이 아프거나 위급하면 응급실 또는 119","夜間・週末にひどい時や緊急時は救急外来か119へ"]],
+    tips:[["편의점에서도 해열진통제·감기약·소화제 같은 상비약을 살 수 있어요.","コンビニでも解熱鎮痛剤・風邪薬・胃腸薬などの常備薬が買えます。"],
+          ["증상을 말하기 어려우면 아래 표현을 눌러 화면을 보여 주세요.","症状を言いにくい時は、下のフレーズを押して画面を見せましょう。"]],
+    phrases:["hp1","hp2","hp4","hp6"], contacts:[["119","구급","救急"],["1345","외국인 상담","日本語相談"]], check:"clinic" },
+
+  { id:"house", e:"🏠", ko:"집 문제", ja:"住まいのトラブル", g:"g-sora",
+    sum:"집을 구할 때는 계약 내용을 꼼꼼히 확인하고, 살면서 고장이 나면 집주인이나 관리인에게 바로 연락하는 것이 중요해요.",
+    sumj:"部屋を借りる時は契約内容をしっかり確認し、住んでから故障があればすぐ大家さんか管理人に連絡することが大切です。",
+    steps:[
+      ["계약 전: 집을 직접 보고 보증금·월세·관리비·계약 기간 확인","契約前:実際に部屋を見て、保証金・家賃・管理費・契約期間を確認"],
+      ["이해가 안 되는 계약서에는 서명하지 않기 — 국제교류원이나 1345에 먼저 물어보기","わからない契約書にはサインしない — まず国際交流院か1345に相談"],
+      ["고장(보일러·물·전기)이 나면 사진을 찍고 집주인·관리인에게 연락","故障(ボイラー・水・電気)は写真を撮って大家さん・管理人に連絡"],
+      ["수리 날짜와 내용은 문자로 남겨 두기","修理の日にちと内容はメッセージで残しておく"],
+      ["이사하면 15일 이내에 체류지 변경 신고","引っ越したら15日以内に居住地の変更届"]],
+    tips:[["기숙사 문제는 기숙사 행정실(사감실)에 먼저 문의하세요.","寮の問題は、まず寮の事務室に問い合わせましょう。"]],
+    phrases:["hm1","hm2","hm3"], contacts:[["052-279-3326","울산과학대 국제교류원","国際交流院"],["1345","외국인 상담","日本語相談"]], check:"move" },
+
+  { id:"phone", e:"📱", ko:"휴대폰", ja:"スマホ", g:"g-fuji",
+    sum:"한국 번호는 은행·배달·본인인증에 꼭 필요해요. 잃어버렸을 때는 바로 분실 신고를 하세요.",
+    sumj:"韓国の番号は銀行・デリバリー・本人認証に欠かせません。なくした時はすぐに紛失届を出しましょう。",
+    steps:[
+      ["처음: 여권으로 선불 유심·eSIM 개통","最初:パスポートでプリペイドUSIM・eSIMを開通"],
+      ["외국인등록증이 나오면 필요에 따라 본인 명의 후불 요금제로 변경","登録証が出たら、必要に応じて本人名義の後払いプランへ"],
+      ["분실하면: 통신사 고객센터에 분실 신고(회선 정지)","なくしたら:通信会社のカスタマーセンターに紛失届(回線停止)"],
+      ["경찰청 유실물 포털 'LOST112' 확인 또는 가까운 경찰서·지구대에 신고","警察の遺失物ポータル「LOST112」を確認、または近くの交番へ"],
+      ["은행·간편결제 앱 비밀번호 변경","銀行・決済アプリのパスワードを変更"]],
+    tips:[["본인인증이 안 되는 서비스는 외국인등록 후 다시 시도해 보세요.","本人認証ができないサービスは、外国人登録の後にもう一度試してみましょう。"]],
+    phrases:["ss4","ss3"], contacts:[["112","경찰","警察"],["lost112.go.kr","유실물 포털","遺失物ポータル",true]], check:"phone" },
+
+  { id:"money", e:"💳", ko:"돈·은행", ja:"お金・銀行", g:"g-yuzu",
+    sum:"계좌를 만들면 아르바이트 급여, 월세, 생활비 관리가 편해져요. 처음에는 서류와 한도를 미리 확인하세요.",
+    sumj:"口座があるとバイト代・家賃・生活費の管理が楽になります。最初に必要書類と限度額を確認しましょう。",
+    steps:[
+      ["외국인등록증·여권·휴대폰 번호 준비 (필요 서류는 은행마다 달라요)","登録証・パスポート・電話番号を準備(必要書類は銀行ごとに違います)"],
+      ["학교 안이나 근처 은행에서 계좌와 체크카드 만들기","学内か近くの銀行で口座とデビットカードを作る"],
+      ["은행 앱 설치 — 처음에는 이체 한도가 낮을 수 있어요","銀行アプリを入れる — 最初は振込限度額が低いことがあります"],
+      ["환전·해외 송금은 은행 창구나 앱에서 수수료를 비교해서 이용","両替・海外送金は窓口やアプリで手数料を比べて利用"],
+      ["카드를 잃어버리면 바로 카드사·은행 고객센터나 앱에서 분실 신고","カードをなくしたらすぐカード会社・銀行のセンターかアプリで紛失届"]],
+    tips:[["교통카드 충전이나 작은 가게를 위해 현금도 조금 가지고 다니면 좋아요.","交通カードのチャージや小さなお店のために、現金も少し持っておくと便利です。"]],
+    phrases:["bk1","bk2","bk3","bk5"], contacts:[["1345","외국인 상담","日本語相談"]], check:"bank" },
+
+  { id:"transport", e:"🚌", ko:"교통", ja:"交通", g:"g-mint",
+    sum:"교통카드 하나로 버스와 지하철을 탈 수 있어요. 길찾기는 한국 지도 앱이 편해요.",
+    sumj:"交通カード1枚でバスも地下鉄も乗れます。道案内は韓国の地図アプリが便利です。",
+    steps:[
+      ["편의점에서 교통카드(티머니 등)를 사서 충전","コンビニで交通カード(T-moneyなど)を買ってチャージ"],
+      ["버스는 앞문으로 타며 카드 찍기, 내릴 때도 찍기 (환승 할인)","バスは前のドアから乗ってタッチ、降りる時もタッチ(乗り換え割引)"],
+      ["길찾기는 네이버 지도·카카오맵 — 버스 도착 시간도 볼 수 있어요","道案内はNAVER地図・カカオマップ — バスの到着時間も見られます"],
+      ["택시는 목적지 주소를 한국어로 보여 주면 편해요","タクシーは行き先の住所を韓国語で見せるとスムーズ"],
+      ["물건을 두고 내렸으면 LOST112나 버스·택시 회사에 문의","忘れ物をしたらLOST112かバス・タクシー会社に問い合わせ"]],
+    tips:[["구글 지도는 한국에서 길찾기 기능이 제한적이에요.","Googleマップは韓国では経路案内の機能が限られています。"]],
+    phrases:["mv1","mv2","mv4","mv5"], contacts:[["1345","외국인 상담","日本語相談"]], check:"tmoney" },
+
+  { id:"trash", e:"♻️", ko:"쓰레기 분리배출", ja:"ゴミの分別", g:"g-matcha",
+    sum:"한국도 일본처럼 쓰레기를 나눠서 버려요. 다만 봉투와 요일 규칙이 지역·건물마다 달라요.",
+    sumj:"韓国も日本と同じく分別してゴミを出します。ただし袋や曜日のルールは地域・建物ごとに違います。",
+    steps:[
+      ["일반 쓰레기: 지역 전용 '종량제 봉투'에 — 편의점·마트에서 구입","燃えるゴミ等:地域指定の「종량제 봉투(指定袋)」へ — コンビニ・スーパーで購入"],
+      ["음식물 쓰레기: 물기를 빼고 전용 봉투나 수거함에 따로","生ゴミ:水気を切って専用袋か回収ボックスへ"],
+      ["재활용: 플라스틱·캔·유리병·종이·비닐을 나눠서, 내용물은 비우고 헹구기","資源ゴミ:プラ・缶・びん・紙・ビニールに分け、中身を空にしてすすぐ"],
+      ["큰 가구·가전은 그냥 버리면 안 돼요 — 주민센터·구청에 '대형 폐기물' 신고","大きい家具・家電はそのまま捨てられません — 住民センター・区役所に「大型廃棄物」申告"],
+      ["버리는 장소·요일·시간은 건물 관리인이나 이웃에게 확인","出す場所・曜日・時間は管理人さんかご近所に確認"]],
+    tips:[["종량제 봉투는 내가 사는 지역(구·군)의 것을 써야 해요.","指定袋は自分が住んでいる地域(区・郡)のものを使います。"]],
+    phrases:["hm4","cv2"], contacts:[["1345","외국인 상담","日本語相談"]], check:"trash" },
+
+  { id:"visa", e:"📄", ko:"비자·체류", ja:"ビザ・在留", g:"g-rose",
+    sum:"외국인등록, 주소 변경, 체류 기간 연장에는 기한이 있어요. 늦지 않게 미리 준비해요.",
+    sumj:"外国人登録・住所変更・在留期間の延長には期限があります。遅れないよう早めに準備しましょう。",
+    steps:[
+      ["입국 후 90일 이내 외국인등록 — 하이코리아에서 방문 예약","入国後90日以内に外国人登録 — ハイコリアで訪問予約"],
+      ["이사하면 15일 이내 체류지 변경 신고","引っ越したら15日以内に居住地の変更届"],
+      ["체류 기간이 끝나기 전에 연장 신청 — 학교 담당자와 서류 확인","在留期間が切れる前に延長申請 — 学校の担当者と書類を確認"],
+      ["아르바이트 전에 시간제 취업 허가 받기","アルバイトの前に時間制就業の許可を受ける"],
+      ["외출할 때는 여권이나 외국인등록증 가지고 다니기","外出時はパスポートか外国人登録証を持ち歩く"]],
+    tips:[["제도는 바뀔 수 있어요. 하이코리아·1345·학교에서 최신 정보를 확인하세요.","制度は変わることがあります。ハイコリア・1345・学校で最新情報を確認しましょう。"]],
+    phrases:["sc1","ss6"], contacts:[["052-279-3326","울산과학대 국제교류원","国際交流院"],["1345","외국인 상담","日本語相談"],["hikorea.go.kr","하이코리아","ハイコリア",true]], check:"arc" },
+
+  { id:"life", e:"🌱", ko:"외로움·학교생활", ja:"さびしい・学校生活", g:"g-sky2",
+    sum:"처음에는 누구나 힘들어요. 혼자 고민하지 말고 학교 안의 도움을 이용해 보세요.",
+    sumj:"はじめは誰でも大変です。一人で悩まず、学校のサポートを使ってみましょう。",
+    steps:[
+      ["국제교류원에 유학생 행사나 버디(멘토) 프로그램이 있는지 물어보기","国際交流院に留学生イベントやバディ(メンター)制度があるか聞く"],
+      ["동아리에 들어가 한국 친구 만들기","サークル(동아리)に入って韓国の友達を作る"],
+      ["수업이 어려우면 교수님 면담 시간이나 이메일로 질문하기","授業が難しければ、教授の面談時間やメールで質問する"],
+      ["마음이 힘들면 학교 학생상담센터에 상담 예약","心がつらい時は学校の学生相談センターに予約"],
+      ["같은 일본인 유학생 모임도 큰 힘이 돼요","日本人留学生同士のつながりも大きな支えになります"]],
+    tips:[["프로그램 이름과 운영 방식은 학교마다 달라요.","プログラムの名前や内容は学校によって違います。"]],
+    phrases:["sc2","sc3"], contacts:[["052-279-3326","울산과학대 국제교류원","国際交流院"],["1345","외국인 상담","日本語相談"]], check:"office" }
+];
+
+/* =========================================================
+   [4] 데이터 — 자주 묻는 질문 (FAQ)
+   ========================================================= */
+const FAQ_CATS = [ {id:"all",ko:"전체",ja:"すべて"}, {id:"stay",ko:"체류",ja:"在留"}, {id:"life",ko:"생활",ja:"生活"}, {id:"money",ko:"돈",ja:"お金"}, {id:"school",ko:"학교",ja:"学校"} ];
+const FAQS = [
+  { cat:"stay", q:"외국인등록은 언제까지 해야 하나요?", qj:"外国人登録はいつまでにすればいいですか？",
+    a:"한국에 90일 넘게 머무르면 입국일로부터 90일 이내에 해야 해요. 하이코리아에서 방문 예약을 하고, 학교가 단체 신청을 도와주는 경우도 있으니 국제교류원에 먼저 물어보세요.",
+    aj:"90日を超えて滞在する場合、入国日から90日以内です。ハイコリアで予約しますが、学校がまとめて申請する場合もあるので、まず国際交流院に聞きましょう。" },
+  { cat:"life", q:"외국인등록증이 없어도 휴대폰을 만들 수 있나요?", qj:"登録証がなくてもスマホを契約できますか？",
+    a:"여권으로 선불 유심을 개통할 수 있는 경우가 많아요. 후불 요금제는 외국인등록증이 필요한 경우가 많아서, 등록증을 받은 뒤 바꾸는 유학생이 많아요.",
+    aj:"パスポートでプリペイドUSIMを開通できる場合が多いです。後払いプランは登録証が必要なことが多いので、受け取った後に変える留学生が多いです。" },
+  { cat:"stay", q:"건강보험은 꼭 가입해야 하나요?", qj:"健康保険には必ず入らないといけませんか？",
+    a:"유학생(D-2)은 외국인등록을 하면 국민건강보험에 지역가입자로 자동 가입돼요. 보험료와 납부 방법은 국민건강보험공단 안내와 학교 공지를 확인하세요.",
+    aj:"留学生(D-2)は外国人登録をすると国民健康保険に自動加入になります。保険料や支払い方法は国民健康保険公団と学校のお知らせを確認しましょう。" },
+  { cat:"stay", q:"아르바이트를 해도 되나요?", qj:"アルバイトをしてもいいですか？",
+    a:"유학생은 일을 시작하기 전에 '시간제 취업 허가'를 받아야 해요. 허가 없이 일하면 불이익이 있을 수 있어요. 가능한 조건은 학교 유학생 담당자에게 먼저 확인하세요.",
+    aj:"留学生は働き始める前に「時間制就業許可」が必要です。許可なしで働くと不利益を受けることがあります。条件はまず学校の留学生担当者に確認しましょう。" },
+  { cat:"life", q:"일본어로 상담할 수 있는 곳이 있나요?", qj:"日本語で相談できるところはありますか？",
+    a:"외국인종합안내센터(☎1345)는 일본어를 포함한 여러 언어로 생활·체류 상담을 해 줘요. 학교 국제교류원도 먼저 찾아가 보세요.",
+    aj:"外国人総合案内センター(☎1345)では日本語を含む多言語で生活・在留の相談ができます。学校の国際交流院にも相談してみましょう。" },
+  { cat:"money", q:"일본에서 가져온 카드를 쓸 수 있나요?", qj:"日本のカードは使えますか？",
+    a:"해외 결제가 되는 카드는 많은 가게에서 쓸 수 있지만 수수료가 붙을 수 있어요. 교통카드 충전은 현금만 되는 곳이 많으니 현금도 조금 준비하세요.",
+    aj:"海外決済できるカードは多くのお店で使えますが、手数料がかかることがあります。交通カードのチャージは現金のみの所が多いので、現金も少し用意しましょう。" },
+  { cat:"money", q:"은행 앱에서 송금 한도가 너무 낮아요.", qj:"銀行アプリの送金限度額が低すぎます。",
+    a:"새로 만든 계좌는 처음에 이체 한도가 낮게 설정될 수 있어요. 한도를 올리는 조건과 방법은 은행마다 다르니 계좌를 만든 은행에 문의하세요.",
+    aj:"新しい口座は最初、振込限度額が低く設定されることがあります。引き上げの条件と方法は銀行ごとに違うので、口座を作った銀行に問い合わせましょう。" },
+  { cat:"life", q:"한국에서는 어떤 지도 앱을 쓰나요?", qj:"韓国ではどの地図アプリを使いますか？",
+    a:"네이버 지도나 카카오맵이 길찾기와 버스 도착 시간 확인에 편해요. 구글 지도는 한국에서 길찾기 기능이 제한적이에요.",
+    aj:"NAVER地図やカカオマップが道案内・バスの到着時間の確認に便利です。Googleマップは韓国では経路案内が限られています。" },
+  { cat:"life", q:"쓰레기 버리는 요일이 정해져 있나요?", qj:"ゴミを出す曜日は決まっていますか？",
+    a:"지역과 건물마다 달라요. 건물 관리인, 이웃, 주민센터에 확인하세요. 일반 쓰레기는 지역 전용 종량제 봉투에 넣어야 해요.",
+    aj:"地域や建物によって違います。管理人さん、ご近所、住民センターに確認しましょう。一般ゴミは地域指定の袋に入れます。" },
+  { cat:"stay", q:"이사하면 무엇을 해야 하나요?", qj:"引っ越したら何をすればいいですか？",
+    a:"이사한 날부터 15일 이내에 체류지 변경 신고를 해야 해요(주민센터 또는 하이코리아). 학교·은행·통신사에 등록된 주소도 함께 바꿔 주세요.",
+    aj:"引っ越した日から15日以内に居住地の変更届が必要です(住民センターかハイコリア)。学校・銀行・通信会社の住所も一緒に変更しましょう。" },
+  { cat:"stay", q:"외국인등록증을 잃어버렸어요.", qj:"外国人登録証をなくしました。",
+    a:"가능한 한 빨리 하이코리아에서 예약하고 출입국·외국인청(사무소)에 재발급을 신청하세요. 필요한 서류는 하이코리아에서 확인할 수 있어요.",
+    aj:"できるだけ早くハイコリアで予約し、出入国・外国人庁(事務所)で再発行を申請しましょう。必要書類はハイコリアで確認できます。" },
+  { cat:"school", q:"수업을 한국어로 따라가기 어려워요.", qj:"韓国語の授業についていくのが大変です。",
+    a:"교수님께 면담이나 이메일로 질문해 보세요. 학교에 따라 튜터링·한국어 지원 프로그램이 있으니 국제교류원에 물어보세요.",
+    aj:"教授に面談やメールで質問してみましょう。学校によってはチューター制度や韓国語サポートがあるので、国際交流院に聞いてみましょう。" }
+];
+
+/* =========================================================
+   [5] 상태 변수
+   ========================================================= */
+const STORE_KEY = "ksbs_v1";
+let state = { done:{}, favs:{} };        // 체크 완료·즐겨찾기 (localStorage에 저장)
+let phraseCat = "all";                    // 현재 선택한 표현 카테고리
+let faqCat = "all";                       // 현재 선택한 FAQ 카테고리
+let openItem = null;                      // 펼친 체크리스트 항목
+let currentPhrase = null;                 // 모달에 보이는 표현
+let todayPhrase = PHRASES[new Date().getDate() % PHRASES.length];
+
+/* =========================================================
+   [6] 저장/불러오기 (실패해도 앱은 동작)
+   ========================================================= */
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(raw){ const s = JSON.parse(raw); state.done = s.done || {}; state.favs = s.favs || {}; }
+  }catch(e){ /* 저장소를 쓸 수 없어도 무시 */ }
+}
+function saveState(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+/* =========================================================
+   [7] 작은 도우미 함수
+   ========================================================= */
+const $ = (sel) => document.querySelector(sel);
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+const CHECK_SVG = '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+let toastTimer;
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+function doneCount(){ return CHECKLIST.filter(c => state.done[c.id]).length; }
+function nextTodo(){ return CHECKLIST.find(c => !state.done[c.id]); }
+function catOf(id){ return PHRASE_CATS.find(c => c.id === id); }
+
+/* =========================================================
+   [8] 화면 이동 (주소 #해시 사용 → 브라우저 뒤로가기도 동작)
+   ========================================================= */
+const TITLES = {
+  check:["한국 생활 체크리스트","韓国生活チェックリスト"],
+  phrase:["상황별 한국어 표현","場面別の韓国語フレーズ"],
+  worry:["생활 고민별 정보 찾기","お悩み別の情報さがし"],
+  faq:["자주 묻는 질문","よくある質問"],
+  near:["서부캠퍼스 주변 찾기","西部キャンパス周辺さがし"]
+};
+
+function go(route){ location.hash = route; }
+
+/* 서부캠퍼스 주변 찾기로 가는 버튼 */
+const NEAR_OF_CHECK = { sos:"er", phone:"conv", tmoney:"conv", office:"gov", arc:"gov", bank:"bank", nhis:"hosp", clinic:"hosp", trash:"gov", move:"gov", job:"gov" };
+const NEAR_OF_PHRASE = { conv:"conv", hosp:"hosp", bank:"bank", move:"bus", school:"gov", sos:"er" };
+const NEAR_OF_WORRY = { sick:["hosp","pharm","er"], money:["bank","post"], visa:["gov"], phone:["conv"], transport:["bus"], trash:["gov","conv"], house:["gov"], life:["gov"] };
+function nearBtn(cat){
+  const c = NEAR_CATS.find(x => x.id === cat);
+  return `<button class="link-btn near-link" data-action="nav" data-to="near/${c.id}">📍 서부캠퍼스 주변 ${c.ko} ${nearCount(c.id)}곳 · 위치·영업시간 ›</button>`;
+}
+
+function router(){
+  const hash = location.hash.replace("#","") || "start";
+  const [page, param] = hash.split("/");
+  let screen = page;
+  if(page === "worry" && param) screen = "worryDetail";
+  if(!document.getElementById("scr-" + screen)) { go("home"); return; }
+
+  // 화면 전환
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("scr-" + screen).classList.add("active");
+  document.body.classList.toggle("is-start", screen === "start");
+
+  // 각 화면 그리기
+  if(screen === "home") renderHome();
+  if(screen === "check") renderChecklist();
+  if(screen === "phrase") renderPhrases();
+  if(screen === "worry") renderWorryList();
+  if(screen === "worryDetail") renderWorryDetail(param);
+  if(screen === "faq") renderFaq();
+  if(screen === "near") renderNear(param);
+
+  // 상단 바 · 탭 상태
+  const isHome = screen === "home";
+  $("#backBtn").hidden = isHome;
+  $("#brand").style.display = isHome ? "" : "none";
+  $("#topTitle").hidden = isHome;
+  if(!isHome){
+    const w = screen === "worryDetail" ? WORRIES.find(x => x.id === param) : null;
+    const t = w ? [w.ko, w.ja] : (TITLES[page] || ["",""]);
+    $("#topTitle b").textContent = t[0];
+    $("#topTitle span").textContent = t[1];
+  }
+  document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === page));
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   [9] 화면 그리기 — 홈
+   ========================================================= */
+function renderHome(){
+  $("#nearQuick").innerHTML = NEAR_CATS.map(c =>
+    `<button data-action="nav" data-to="near/${c.id}"><span class="e">${c.e}</span>${c.ko}<small>${nearCount(c.id)}곳</small></button>`).join("");
+  const n = doneCount(), total = CHECKLIST.length;
+  const pct = Math.round(n / total * 100);
+  $("#ringPct").textContent = pct + "%";
+  $("#ringBar").style.strokeDashoffset = 207.3 * (1 - n / total);
+  $("#homeCount").textContent = `${n} / ${total} 완료`;
+  const nx = nextTodo();
+  $("#homeNext").textContent = nx ? nx.ko : "모두 완료! 🎉";
+  $("#todayKo").textContent = todayPhrase.ko;
+  $("#todayKana").textContent = todayPhrase.kana;
+  $("#todayJa").textContent = todayPhrase.ja;
+}
+
+/* =========================================================
+   [10] 화면 그리기 — 체크리스트
+   ========================================================= */
+function renderChecklist(){
+  let html = "";
+  PHASES.forEach(ph => {
+    const list = CHECKLIST.filter(c => c.phase === ph.no);
+    const d = list.filter(c => state.done[c.id]).length;
+    html += `<div class="phase"><span class="no">${ph.no}</span><b>${ph.ko}<span class="ja" lang="ja">${ph.ja}</span></b><span class="cnt">${d}/${list.length}</span></div><div class="items">`;
+    list.forEach(c => {
+      const done = state.done[c.id] ? " done" : "";
+      const open = openItem === c.id ? " open" : "";
+      let kv = "";
+      if(c.where) kv += `<div><b>📍 어디서 · どこで</b>${c.where}</div>`;
+      if(c.bring) kv += `<div><b>🎒 준비물 · 持ち物</b>${c.bring}</div>`;
+      if(c.tip)   kv += `<div><b>💡 팁 · ヒント</b>${c.tip}</div>`;
+      const w = c.worry ? WORRIES.find(x => x.id === c.worry) : null;
+      const nc = NEAR_OF_CHECK[c.id] ? NEAR_CATS.find(x => x.id === NEAR_OF_CHECK[c.id]) : null;
+      html += `
+      <div class="card item${done}${open}" data-id="${c.id}">
+        <div class="item-row">
+          <button class="cb" data-action="toggle" data-id="${c.id}" role="checkbox" aria-checked="${!!state.done[c.id]}" aria-label="${c.ko} 완료">${CHECK_SVG}</button>
+          <button class="item-txt" data-action="expand" data-id="${c.id}" style="text-align:left">
+            <b>${c.ko}${c.important ? '<span class="tag">중요 · 重要</span>' : ""}</b>
+            <span class="ja" lang="ja">${c.ja}</span>
+          </button>
+          <button data-action="expand" data-id="${c.id}" aria-label="자세히">${CHEV}</button>
+        </div>
+        <div class="detail"><div><div class="detail-in">
+          <p>${c.d}</p><p class="ja" lang="ja">${c.dj}</p>
+          ${kv ? `<div class="kv">${kv}</div>` : ""}
+          ${w ? `<button class="link-btn" data-action="nav" data-to="worry/${w.id}">${w.e} '${w.ko}' 해결 방법 보기 ›</button>` : ""}
+          ${nc ? nearBtn(nc.id) : ""}
+        </div></div></div>
+      </div>`;
+    });
+    html += "</div>";
+  });
+  $("#ckList").innerHTML = html;
+  updateProgress();
+}
+
+function updateProgress(){
+  const n = doneCount(), total = CHECKLIST.length, pct = Math.round(n / total * 100);
+  $("#ckPct").innerHTML = `${pct}%<small>${n}/${total}</small>`;
+  $("#ckBar").style.width = pct + "%";
+  const nx = nextTodo();
+  $("#ckMsg").innerHTML = nx
+    ? `다음 할 일: <b>${nx.ko}</b><span class="ja" lang="ja">次にやること:${nx.ja}</span>`
+    : `모든 항목을 완료했어요!<span class="ja" lang="ja">すべての項目が完了しました！</span>`;
+  $("#celebrate").classList.toggle("show", n === total);
+  // 단계별 개수 다시 계산
+  document.querySelectorAll("#ckList .phase").forEach((el, i) => {
+    const list = CHECKLIST.filter(c => c.phase === PHASES[i].no);
+    el.querySelector(".cnt").textContent = `${list.filter(c => state.done[c.id]).length}/${list.length}`;
+  });
+}
+
+function toggleCheck(id){
+  state.done[id] = !state.done[id];
+  if(!state.done[id]) delete state.done[id];
+  saveState();
+  const el = document.querySelector(`.item[data-id="${id}"]`);
+  if(el){
+    el.classList.toggle("done", !!state.done[id]);
+    el.querySelector(".cb").setAttribute("aria-checked", !!state.done[id]);
+  }
+  updateProgress();
+  if(state.done[id]) toast("✓ 완료! よくできました");
+}
+
+/* =========================================================
+   [11] 화면 그리기 — 상황별 한국어 표현
+   ========================================================= */
+function renderPhraseChips(){
+  const chips = [{id:"all",e:"✨",ko:"전체",ja:"すべて"}, {id:"fav",e:"⭐",ko:"저장",ja:"保存"}, ...PHRASE_CATS];
+  $("#phChips").innerHTML = chips.map(c =>
+    `<button class="chip${phraseCat === c.id ? " on" : ""}" data-action="pcat" data-id="${c.id}">${c.e} ${c.ko} <small lang="ja">${c.ja}</small></button>`).join("");
+}
+
+function renderPhrases(){
+  renderPhraseChips();
+  const q = $("#phSearch").value.trim().toLowerCase();
+  let list = PHRASES;
+  if(q){
+    // 검색할 때는 모든 카테고리에서 찾기
+    list = list.filter(p => (p.ko + p.ja + p.kana + catOf(p.cat).ko + catOf(p.cat).ja).toLowerCase().includes(q));
+    document.querySelectorAll("#phChips .chip").forEach(c => c.classList.remove("on"));
+  }
+  else if(phraseCat === "fav") list = list.filter(p => state.favs[p.id]);
+  else if(phraseCat !== "all") list = list.filter(p => p.cat === phraseCat);
+
+  // 카테고리 안내 카드
+  const cat = catOf(phraseCat);
+  $("#phHead").innerHTML = cat && !q
+    ? `<div class="cat-head" style="background:${cat.bg}"><span class="e">${cat.e}</span><div><b>${cat.ko} <span class="ja inline" lang="ja">${cat.ja}</span></b><p>${cat.desc} · 카드를 누르면 크게 보여요</p>${NEAR_OF_PHRASE[cat.id] ? nearBtn(NEAR_OF_PHRASE[cat.id]) : ""}</div></div>`
+    : `<div style="height:10px"></div>`;
+
+  if(!list.length){
+    const favEmpty = !q && phraseCat === "fav";
+    $("#phGrid").innerHTML = `<div class="empty" style="grid-column:1/-1"><i>${favEmpty ? "☆" : "🔍"}</i>${favEmpty ? "저장한 표현이 없어요. 카드를 열고 ☆를 눌러 보세요." : "검색 결과가 없어요."}<span class="ja" lang="ja">${favEmpty ? "保存したフレーズはありません。" : "見つかりませんでした。"}</span></div>`;
+    return;
+  }
+  $("#phGrid").innerHTML = list.map(p => `
+    <button class="card phrase" data-action="phrase-open" data-id="${p.id}">
+      <span class="cat-ico">${catOf(p.cat).e}</span>
+      <div class="ko">${p.ko}</div>
+      <div class="kana" lang="ja">${p.kana}</div>
+      <div class="mean" lang="ja">${p.ja}</div>
+      ${state.favs[p.id] ? '<span class="fav-on">★</span>' : ""}
+    </button>`).join("");
+}
+
+function openPhrase(id){
+  const p = PHRASES.find(x => x.id === id);
+  if(!p) return;
+  currentPhrase = p;
+  const cat = catOf(p.cat);
+  $("#mKo").textContent = p.ko;
+  $("#mKana").textContent = p.kana;
+  $("#mJa").textContent = p.ja;
+  $("#mCat").textContent = `${cat.e} ${cat.ko} · ${cat.ja}`;
+  updateFavBtn();
+  $("#phModal").classList.add("show");
+  $("#phModal").setAttribute("aria-hidden", "false");
+}
+function closeModal(){
+  $("#phModal").classList.remove("show");
+  $("#phModal").setAttribute("aria-hidden", "true");
+  try{ window.speechSynthesis && speechSynthesis.cancel(); }catch(e){}
+}
+function updateFavBtn(){
+  const on = currentPhrase && state.favs[currentPhrase.id];
+  const b = $("#mFav");
+  b.classList.toggle("on", !!on);
+  b.innerHTML = on ? '★ 저장됨 <span lang="ja">保存済み</span>' : '☆ 저장 <span lang="ja">保存</span>';
+}
+function toggleFav(){
+  if(!currentPhrase) return;
+  const id = currentPhrase.id;
+  if(state.favs[id]) delete state.favs[id]; else state.favs[id] = true;
+  saveState();
+  updateFavBtn();
+  toast(state.favs[id] ? "⭐ 저장했어요 · 保存しました" : "저장을 취소했어요 · 解除しました");
+  if($("#scr-phrase").classList.contains("active")) renderPhrases();
+}
+// 브라우저 내장 음성으로 한국어 읽기 (외부 API 없음)
+function speak(){
+  if(!currentPhrase) return;
+  try{
+    if(!("speechSynthesis" in window)) { toast("이 브라우저는 음성을 지원하지 않아요"); return; }
+    const voices = speechSynthesis.getVoices();
+    if(voices.length && !voices.some(v => v.lang && v.lang.toLowerCase().startsWith("ko"))){
+      toast("한국어 음성이 없어요 · 韓国語音声がありません"); return;
+    }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(currentPhrase.ko);
+    u.lang = "ko-KR"; u.rate = 0.85;
+    const ko = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ko"));
+    if(ko) u.voice = ko;
+    speechSynthesis.speak(u);
+    toast("🔊 " + currentPhrase.ko);
+  }catch(e){ toast("음성을 재생할 수 없어요"); }
+}
+
+/* =========================================================
+   [12] 화면 그리기 — 생활 고민 목록 / 상세(정보 확인 화면)
+   ========================================================= */
+function renderWorryList(){
+  $("#worryGrid").innerHTML = WORRIES.map(w => `
+    <button class="card worry" data-action="nav" data-to="worry/${w.id}">
+      <div class="pic ${w.g}"><span>${w.e}</span></div>
+      <div class="txt"><b>${w.ko}</b><span class="ja" lang="ja">${w.ja}</span></div>
+    </button>`).join("");
+}
+
+function renderWorryDetail(id){
+  const w = WORRIES.find(x => x.id === id);
+  if(!w){ go("worry"); return; }
+  const ck = CHECKLIST.find(c => c.id === w.check);
+  const steps = w.steps.map((s, i) => `<div class="step"><span class="n">${i + 1}</span><div class="b">${s[0]}<span class="ja" lang="ja">${s[1]}</span></div></div>`).join("");
+  const tips = w.tips.map(t => `<div><span>${t[0]}<span class="ja" lang="ja">${t[1]}</span></span></div>`).join("");
+  const phrases = w.phrases.map(pid => {
+    const p = PHRASES.find(x => x.id === pid);
+    return `<button class="card" data-action="phrase-open" data-id="${p.id}"><div><div class="ko">${p.ko}</div><div class="kana" lang="ja">${p.kana}</div><div class="m" lang="ja">${p.ja}</div></div><span class="arrow">›</span></button>`;
+  }).join("");
+  const contacts = w.contacts.map(c => c[3]
+    ? `<a class="web" href="https://www.${c[0]}" target="_blank" rel="noopener"><b>🌐 ${c[0]}</b><span>${c[1]}<small lang="ja">${c[2]}</small></span></a>`
+    : `<a href="tel:${c[0]}"><b>☎ ${c[0]}</b><span>${c[1]}<small lang="ja">${c[2]}</small></span></a>`).join("");
+
+  $("#wdBody").innerHTML = `
+    <div class="wd-hero ${w.g}">
+      <span class="e">${w.e}</span>
+      <h1>${w.ko}<span class="ja" lang="ja">${w.ja}</span></h1>
+      <p>${w.sum}<span class="ja" lang="ja">${w.sumj}</span></p>
+    </div>
+    <div class="wd-wrap">
+      <div>
+        ${NEAR_OF_WORRY[w.id] ? `<div class="near-cta">${NEAR_OF_WORRY[w.id].map(nearBtn).join("")}</div>` : ""}
+        <div class="sec-title"><h2>해결 방법<span class="ja" lang="ja">解決ステップ</span></h2></div>
+        <div class="steps">${steps}</div>
+      </div>
+      <div>
+        <div class="sec-title"><h2>알아 두면 좋아요<span class="ja" lang="ja">ポイント</span></h2></div>
+        <div class="card tips">${tips}</div>
+        <div class="sec-title"><h2>바로 쓰는 한국어<span class="ja" lang="ja">すぐ使えるフレーズ</span></h2></div>
+        <div class="mini-ph">${phrases}</div>
+        <div class="sec-title"><h2>도움 받을 곳<span class="ja" lang="ja">相談先</span></h2></div>
+        <div class="contacts">${contacts}</div>
+        ${ck ? `<button class="link-btn" style="margin-top:16px" data-action="nav" data-to="check" data-open="${ck.id}">✅ 체크리스트: ${ck.ko} ${state.done[ck.id] ? "(완료)" : ""} ›</button>` : ""}
+      </div>
+    </div>`;
+}
+
+/* =========================================================
+   [13] 화면 그리기 — FAQ
+   ========================================================= */
+let openFaq = -1;
+function renderFaq(){
+  $("#faqChips").innerHTML = FAQ_CATS.map(c =>
+    `<button class="chip${faqCat === c.id ? " on" : ""}" data-action="fcat" data-id="${c.id}">${c.ko} <small lang="ja">${c.ja}</small></button>`).join("");
+  const q = $("#faqSearch").value.trim().toLowerCase();
+  const list = FAQS.map((f, i) => ({...f, i}))
+    .filter(f => faqCat === "all" || f.cat === faqCat)
+    .filter(f => !q || (f.q + f.qj + f.a + f.aj).toLowerCase().includes(q));
+  if(!list.length){
+    $("#faqList").innerHTML = `<div class="empty"><i>🔍</i>검색 결과가 없어요.<span class="ja" lang="ja">見つかりませんでした。</span></div>`;
+    return;
+  }
+  $("#faqList").innerHTML = list.map(f => {
+    const cat = FAQ_CATS.find(c => c.id === f.cat);
+    return `
+    <div class="card faq${openFaq === f.i ? " open" : ""}">
+      <button class="faq-q" data-action="faq" data-id="${f.i}">
+        <span class="q">Q</span>
+        <div><span class="faq-cat">${cat.ko} · ${cat.ja}</span><b>${f.q}</b><span class="ja" lang="ja">${f.qj}</span></div>
+        ${CHEV}
+      </button>
+      <div class="detail"><div><div class="detail-in">
+        <p>${f.a}</p><p class="ja" lang="ja">${f.aj}</p>
+      </div></div></div>
+    </div>`;
+  }).join("");
+}
+
+/* =========================================================
+   [14] 이벤트 연결 (클릭 한 곳에서 모두 처리)
+   ========================================================= */
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-action]");
+  if(!el) return;
+  const act = el.dataset.action, id = el.dataset.id;
+
+  if(["ncat","ndept","nopen","place","close-place"].includes(act)) nearAction(act, id);
+  if(act === "start") go("home");
+  if(act === "nav"){
+    if(el.dataset.open) openItem = el.dataset.open;   // 체크리스트 특정 항목 펼치기
+    go(el.dataset.to);
+  }
+  if(act === "back"){
+    const h = location.hash;
+    if(h.startsWith("#worry/")) go("worry"); else go("home");
+  }
+  if(act === "toggle") toggleCheck(id);
+  if(act === "expand"){
+    openItem = openItem === id ? null : id;
+    document.querySelectorAll("#ckList .item").forEach(it => it.classList.toggle("open", it.dataset.id === openItem));
+  }
+  if(act === "reset"){
+    if(confirm("체크를 모두 지울까요?\nチェックをすべてリセットしますか？")){
+      state.done = {}; saveState(); renderChecklist(); toast("초기화했어요 · リセットしました");
+    }
+  }
+  if(act === "pcat"){ phraseCat = id; $("#phSearch").value = ""; renderPhrases(); }
+  if(act === "phrase-open") openPhrase(id || todayPhrase.id);
+  if(act === "close-modal") closeModal();
+  if(act === "speak") speak();
+  if(act === "fav") toggleFav();
+  if(act === "fcat"){ faqCat = id; renderFaq(); }
+  if(act === "faq"){
+    const n = Number(id);
+    openFaq = openFaq === n ? -1 : n;
+    document.querySelectorAll("#faqList .faq").forEach(f => {
+      const b = f.querySelector(".faq-q");
+      f.classList.toggle("open", Number(b.dataset.id) === openFaq);
+    });
+  }
+});
+
+$("#brand").addEventListener("keydown", e => { if(e.key === "Enter") go("home"); });
+$("#phSearch").addEventListener("input", renderPhrases);
+$("#faqSearch").addEventListener("input", renderFaq);
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ closeModal(); closePlace(); } });
+window.addEventListener("hashchange", router);
+window.addEventListener("scroll", () => $("#topbar").classList.toggle("scrolled", window.scrollY > 4), { passive:true });
+
+// 앱 시작
+loadState();
+router();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>KOREAN EASY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1d2433;--mut:#6b7385;--pri:#2b3a67;--acc:#e4572e;--ok:#2e9e6b;--bad:#d6423f;--line:#e6dfd0;--sh:0 6px 24px rgba(43,58,103,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12151d;--card:#1b2030;--ink:#eee9dd;--mut:#9aa2b5;--pri:#9db1ff;--acc:#ff7a50;--line:#2b3247;--sh:0 6px 24px rgba(0,0,0,.35)}}
+:root[data-theme=dark]{--bg:#12151d;--card:#1b2030;--ink:#eee9dd;--mut:#9aa2b5;--pri:#9db1ff;--acc:#ff7a50;--line:#2b3247;--sh:0 6px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;transition:background .3s,color .3s}
+button{font:inherit;color:inherit;cursor:pointer}h2{margin:6px 0 14px;font-family:"Noto Serif KR",serif}h4.sec{margin:12px 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+#app{display:flex;min-height:100vh}
+nav{width:216px;padding:20px 12px;position:sticky;top:0;align-self:flex-start;height:100vh;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line)}
+.n{display:flex;gap:10px;align-items:center;padding:11px 14px;border:0;background:none;border-radius:12px;text-align:left;color:var(--mut);font-weight:500;transition:.2s}.n:hover{background:var(--card)}.n.on{background:var(--pri);color:var(--bg)}
+.logo{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--acc);color:#fff;font:700 18px "Noto Serif KR",serif}
+.brand-d,.mb{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em}.brand-d{margin:0 8px 18px}.mb{display:none;margin-bottom:14px}
+main{flex:1;min-width:0;max-width:880px;margin:0 auto;padding:22px 16px 110px}
+.an{animation:up .35s ease}@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 14px;box-shadow:var(--sh)}
+.hero{background:linear-gradient(135deg,#2b3a67,#4a5d9c);color:#fff;border:0}.hero h1{margin:0 0 4px;font:700 24px "Noto Serif KR",serif}.hero p{margin:0 0 12px;opacity:.85}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.ctr{text-align:center}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.g .c{margin:0}
+.b{border:1px solid var(--line);background:var(--card);padding:10px 16px;border-radius:12px;font-weight:500;transition:.2s}.b:hover{transform:translateY(-1px)}.b.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.ch{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:99px;margin:0 6px 8px 0;font-size:14px;transition:.2s}.ch.on{background:var(--pri);color:var(--bg);border-color:var(--pri)}
+.ib{border:0;background:var(--bg);width:36px;height:36px;border-radius:10px;font-size:16px;margin-left:4px}.ib.on{color:#f2a900}.ib.ok{color:var(--ok);background:rgba(46,158,107,.15)}
+.ko{font:700 22px "Noto Serif KR",serif}.big{font:700 44px "Noto Serif KR",serif}.mu{color:var(--mut);font-size:14px}.mn{font-weight:500;margin:4px 0}
+.tag{font-size:11px;background:var(--bg);padding:2px 8px;border-radius:99px;margin-left:8px;color:var(--mut)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#f2a900);border-radius:9px;transition:width .5s}
+.inp{width:100%;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;margin:8px 0 12px}
+.opt{display:block;width:100%;text-align:left;padding:13px 16px;margin:8px 0;border:1.5px solid var(--line);background:var(--card);border-radius:14px;transition:.2s}.opt:hover:not(:disabled){border-color:var(--pri)}.opt.ok{border-color:var(--ok);background:rgba(46,158,107,.14)}.opt.no{border-color:var(--bad);background:rgba(214,66,63,.12)}
+.ex{background:var(--bg);border-radius:12px;padding:12px;margin:10px 0;font-size:14px}
+.pass{background:var(--bg);border-left:4px solid var(--acc);padding:12px;border-radius:8px;margin-bottom:12px;font-size:17px}
+.fc{perspective:900px;margin:14px 0;cursor:pointer}.fi{position:relative;height:260px;transition:transform .5s;transform-style:preserve-3d}.fi.f{transform:rotateY(180deg)}
+.fa{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center}.fb{transform:rotateY(180deg)}
+.st b{display:block;font:700 28px "Noto Serif KR",serif}
+.days{display:flex;align-items:flex-end;gap:8px;height:110px}.dc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}.dc i{width:100%;background:var(--acc);border-radius:6px 6px 0 0;min-height:4px;transition:height .5s}.dc small{font-size:11px;color:var(--mut)}
+@media(max-width:760px){nav{position:fixed;bottom:0;left:0;right:0;top:auto;width:auto;height:auto;flex-direction:row;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);border-right:0;z-index:9;align-self:auto}.n{flex-direction:column;gap:0;font-size:11px;padding:6px 6px}.brand-d{display:none}.mb{display:flex}}
+</style></head><body>
+<div id="app"><nav id="nav"></nav><main id="main"></main></div>
+<script>
+const $=s=>document.querySelector(s);
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const td=()=>ds(new Date());
+const def=()=>({lang:'vi',theme:'auto',goal:10,lv:0,rom:true,fav:[],lw:[],lg:[],hist:[],wrong:[],day:{},streak:0,last:'',dq:'',ca:0,ta:0,ver:2,srs:{},ty:{},tm:0});
+let S=def();try{const o=JSON.parse(localStorage.getItem('ke1')||'{}');if(o&&typeof o=='object')for(const k in S)if(k in o&&typeof o[k]==typeof S[k]&&Array.isArray(o[k])==Array.isArray(S[k]))S[k]=o[k]}catch(e){}S.ver=2;
+const save=()=>{try{localStorage.setItem('ke1',JSON.stringify(S))}catch(e){}};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pk=a=>a[Math.random()*a.length|0];
+const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const T={};`hi|Xin chào! Hôm nay học gì nào?|Hello! What shall we learn today?|안녕하세요! 오늘은 무엇을 공부할까요?
+sub|Học tiếng Hàn từ TOPIK 1 đến TOPIK 4|Learn Korean from TOPIK 1 to TOPIK 4|TOPIK 1부터 4까지 한국어 학습
+home|Trang chủ|Home|홈
+vocab|Từ vựng|Vocabulary|어휘
+gram|Ngữ pháp|Grammar|문법
+prac|Luyện thi|Practice|연습
+dash|Tiến độ|Progress|학습현황
+set|Cài đặt|Settings|설정
+wod|Từ của ngày|Word of the day|오늘의 단어
+god|Ngữ pháp của ngày|Grammar of the day|오늘의 문법
+dq|Mini quiz hôm nay|Daily mini quiz|오늘의 미니 퀴즈
+start|Bắt đầu|Start|시작
+open|Xem|Open|보기
+search|Tìm từ (Hàn / Việt / Anh)...|Search (Korean / Vietnamese / English)...|검색 (한국어/베트남어/영어)...
+all|Tất cả|All|전체
+favs|★ Yêu thích|★ Favorites|★ 즐겨찾기
+flash|Flashcard|Flashcards|플래시카드
+back|Quay lại|Back|뒤로
+kn|Đã nhớ|Known|암기
+nk|Chưa nhớ|Not yet|미암기
+flip|Chạm để lật thẻ|Tap to flip|눌러서 뒤집기
+done|Hoàn thành!|Completed!|완료!
+empty|Không có kết quả|No results|결과 없음
+rule|Cách dùng|Usage|사용법
+exer|Bài tập nhỏ|Mini exercise|연습 문제
+mv|Từ vựng|Vocabulary|어휘
+mg|Ngữ pháp|Grammar|문법
+mr|Đọc hiểu|Reading|읽기
+ml|Nghe|Listening|듣기
+mm|Tổng hợp|Mixed|종합
+mode|Dạng bài|Type|유형
+lvl|Cấp độ|Level|급수
+nq|Số câu|Questions|문항 수
+qm|Nghĩa của từ này là gì?|What does this word mean?|이 단어의 뜻은?
+qk|Từ nào có nghĩa là|Which word means|다음 뜻의 단어는
+qg|Chọn đáp án điền vào chỗ trống:|Fill in the blank:|빈칸에 알맞은 것을 고르세요:
+ql|Nghe câu và chọn nghĩa đúng:|Listen and choose the meaning:|듣고 알맞은 뜻을 고르세요:
+play|Nghe|Play|재생
+nosp|Trình duyệt này chưa hỗ trợ giọng đọc.|This browser has no speech support.|이 브라우저는 음성을 지원하지 않습니다.
+next|Câu tiếp|Next|다음
+result|Xem kết quả|See result|결과 보기
+score|Điểm|Score|점수
+expl|Giải thích|Explanation|해설
+review|Ôn câu sai|Review mistakes|오답 복습
+redo|Luyện lại|Practice again|다시 풀기
+clear|Xóa|Clear|삭제
+nowr|Chưa có câu sai. Tuyệt vời!|No mistakes yet. Great!|틀린 문제가 없습니다!
+g1|Xuất sắc!|Excellent!|훌륭해요!
+g2|Khá tốt!|Good job!|잘했어요!
+g3|Cố gắng thêm nhé!|Keep going!|조금만 더 힘내요!
+streak|Chuỗi ngày học|Day streak|연속 학습일
+days|ngày|days|일
+acc|Độ chính xác|Accuracy|정확도
+quizzes|Bài đã làm|Quizzes taken|푼 퀴즈
+avg|Điểm trung bình|Average score|평균 점수
+words|Từ đã học|Words learned|학습한 단어
+lessons|Bài ngữ pháp đã học|Grammar lessons done|완료한 문법
+wk|7 ngày gần đây|Last 7 days|최근 7일
+hist|Lịch sử làm bài|Quiz history|퀴즈 기록
+bylv|Từ vựng theo cấp độ|Vocabulary by level|급수별 어휘
+lang|Ngôn ngữ giao diện|Interface language|언어
+theme|Giao diện|Theme|테마
+auto|Tự động|Auto|자동
+light|Sáng|Light|라이트
+dark|Tối|Dark|다크
+goal|Mục tiêu mỗi ngày (số mục)|Daily goal (items)|하루 목표(개)
+deflv|Cấp độ mặc định|Default level|기본 급수
+rom|Hiển thị phiên âm|Show pronunciation|발음 표기
+on|Bật|On|켜기
+off|Tắt|Off|끄기
+reset|Xóa toàn bộ dữ liệu|Reset all data|데이터 초기화
+rc|Bấm lần nữa để xác nhận xóa|Tap again to confirm|한 번 더 눌러 확인
+tmr|⏱ Thi thử có đồng hồ|⏱ Timed mock|⏱ 시간제 모의고사
+tm|Thời gian học|Study time|학습 시간
+rec|Gợi ý tiếp theo|Next suggestion|다음 추천
+rw|Luyện thêm dạng bài yếu nhất:|Practice your weakest type:|가장 약한 유형을 연습하세요:
+rd|từ cần ôn hôm nay – mở Flashcard|words due today – open Flashcards|오늘 복습할 단어 – 플래시카드
+rn|Học thêm từ mới trong mục Từ vựng.|Learn new words in Vocabulary.|어휘에서 새 단어를 배우세요.
+ord|Sắp xếp câu|Sentence builder|문장 배열
+dic|Nghe chép từ|Dictation|받아쓰기
+check|Kiểm tra|Check|확인
+exp|Xuất JSON|Export JSON|JSON 내보내기
+imp|Nhập JSON|Import JSON|JSON 가져오기
+impok|Đã nhập dữ liệu.|Data imported.|가져오기 완료.
+imperr|JSON không hợp lệ.|Invalid JSON.|잘못된 JSON입니다.`.split('\n').forEach(l=>{const a=l.split('|');T[a[0]]={vi:a[1],en:a[2],ko:a[3]}});
+const t=k=>T[k]?T[k][S.lang]:k;
+const V=`학교|trường học|school|hakgyo|학교에 가요.|Tôi đi đến trường.|1
+친구|bạn bè|friend|chingu|친구를 만나요.|Tôi gặp bạn.|1
+물|nước|water|mul|물을 마셔요.|Tôi uống nước.|1
+밥|cơm, bữa ăn|rice, meal|bap|밥을 먹어요.|Tôi ăn cơm.|1
+감사합니다|cảm ơn|thank you|gamsahamnida|도와주셔서 감사합니다.|Cảm ơn vì đã giúp đỡ.|1
+먹다|ăn|to eat|meokda|김치를 먹어요.|Tôi ăn kim chi.|1
+가다|đi|to go|gada|집에 가요.|Tôi về nhà.|1
+좋다|tốt, thích|good, to like|jota|날씨가 좋아요.|Thời tiết đẹp.|1
+책|sách|book|chaek|책을 읽어요.|Tôi đọc sách.|1
+공부하다|học|to study|gongbuhada|한국어를 공부해요.|Tôi học tiếng Hàn.|1
+약속|cuộc hẹn|appointment|yaksok|내일 약속이 있어요.|Ngày mai tôi có hẹn.|2
+여행|du lịch|travel|yeohaeng|제주도로 여행을 가요.|Tôi đi du lịch đảo Jeju.|2
+교통|giao thông|traffic, transport|gyotong|교통이 편해요.|Giao thông thuận tiện.|2
+준비하다|chuẩn bị|to prepare|junbihada|시험을 준비해요.|Tôi chuẩn bị cho kỳ thi.|2
+편하다|thoải mái, tiện lợi|comfortable|pyeonhada|이 의자는 편해요.|Chiếc ghế này thoải mái.|2
+복잡하다|phức tạp, đông đúc|complicated, crowded|bokjaphada|지하철이 복잡해요.|Tàu điện ngầm đông đúc.|2
+취미|sở thích|hobby|chwimi|제 취미는 영화예요.|Sở thích của tôi là phim.|2
+계획|kế hoạch|plan|gyehoek|주말 계획이 뭐예요?|Kế hoạch cuối tuần là gì?|2
+빌리다|mượn|to borrow|billida|친구에게 책을 빌려요.|Tôi mượn sách của bạn.|2
+도착하다|đến nơi|to arrive|dochakhada|공항에 도착했어요.|Tôi đã đến sân bay.|2
+경험|kinh nghiệm, trải nghiệm|experience|gyeongheom|좋은 경험이었어요.|Đó là một trải nghiệm tốt.|3
+문화|văn hóa|culture|munhwa|한국 문화를 배워요.|Tôi học văn hóa Hàn Quốc.|3
+환경|môi trường|environment|hwangyeong|환경을 보호해야 해요.|Phải bảo vệ môi trường.|3
+관심|sự quan tâm|interest|gwansim|한국어에 관심이 많아요.|Tôi rất quan tâm tiếng Hàn.|3
+적응하다|thích nghi|to adapt|jeogeunghada|새 환경에 적응했어요.|Tôi đã thích nghi với môi trường mới.|3
+정보|thông tin|information|jeongbo|인터넷에서 정보를 찾아요.|Tôi tìm thông tin trên internet.|3
+노력하다|nỗ lực|to make effort|noryeokhada|열심히 노력해요.|Tôi nỗ lực chăm chỉ.|3
+습관|thói quen|habit|seupgwan|좋은 습관을 만들어요.|Tôi tạo thói quen tốt.|3
+장학금|học bổng|scholarship|janghakgeum|장학금을 받았어요.|Tôi đã nhận học bổng.|3
+전공|chuyên ngành|major|jeongong|전공이 뭐예요?|Chuyên ngành của bạn là gì?|3
+영향|ảnh hưởng|influence|yeonghyang|날씨가 기분에 영향을 줘요.|Thời tiết ảnh hưởng đến tâm trạng.|4
+성공|thành công|success|seonggong|노력하면 성공할 수 있어요.|Nỗ lực thì sẽ thành công.|4
+발전|phát triển|development|baljeon|경제가 발전했어요.|Kinh tế đã phát triển.|4
+책임|trách nhiệm|responsibility|chaegim|책임을 져야 해요.|Phải chịu trách nhiệm.|4
+갈등|mâu thuẫn|conflict|galdeung|갈등을 해결했어요.|Đã giải quyết mâu thuẫn.|4
+기회|cơ hội|opportunity|gihoe|좋은 기회를 얻었어요.|Tôi có được cơ hội tốt.|4
+해결하다|giải quyết|to solve|haegyeolhada|문제를 해결했어요.|Tôi đã giải quyết vấn đề.|4
+증가하다|tăng lên|to increase|jeunggahada|인구가 증가하고 있어요.|Dân số đang tăng lên.|4
+차이|sự khác biệt|difference|chai|두 나라의 차이가 커요.|Sự khác biệt giữa hai nước lớn.|4
+극복하다|vượt qua|to overcome|geukbokhada|어려움을 극복했어요.|Tôi đã vượt qua khó khăn.|4`.split('\n').map(l=>{const a=l.split('|');return{ko:a[0],vi:a[1],en:a[2],r:a[3],ex:a[4],exv:a[5],l:+a[6]}});
+const G=`-(으)ㄹ 거예요|Diễn tả dự định hoặc tương lai: sẽ|Future or plan: will|Gốc động từ + ㄹ 거예요 (không patchim) / 을 거예요 (có patchim).|내일 친구를 만날 거예요.|Ngày mai tôi sẽ gặp bạn.|1|내일 한국에 ___.|갈 거예요|갔어요,가세요
+-고 싶다|Muốn làm gì đó|Want to do something|Gốc động từ + 고 싶다. Dùng cho ngôi thứ nhất và câu hỏi.|한국에 가고 싶어요.|Tôi muốn đến Hàn Quốc.|1|저는 한국어를 배우___ 싶어요.|고|서,면
+-아/어서|Vì… nên… / làm A rồi B|Because… / and then…|Gốc + 아/어서. Vế trước không dùng đuôi quá khứ; vế sau không dùng mệnh lệnh.|배가 아파서 병원에 갔어요.|Vì đau bụng nên tôi đã đi bệnh viện.|2|비가 ___ 집에 있었어요.|와서|오면,오고
+-(으)면|Nếu…|If…|Gốc + (으)면 (có patchim: 으면).|시간이 있으면 만나요.|Nếu có thời gian thì gặp nhau.|2|돈이 ___ 여행을 갈 거예요.|있으면|있어서,있는데
+-(으)ㄹ 수 있다|Có thể làm được|Can do|Gốc + (으)ㄹ 수 있다. Phủ định: (으)ㄹ 수 없다 (không thể).|한국어를 할 수 있어요.|Tôi có thể nói tiếng Hàn.|2|수영을 할 ___ 없어요.|수|것,때
+-기 때문에|Bởi vì… (nêu lý do)|Because… (reason)|Gốc + 기 때문에. Trang trọng hơn -아/어서, vế sau có thể là mệnh lệnh.|시험이 있기 때문에 공부해요.|Vì có kỳ thi nên tôi học.|3|바쁘___ 때문에 못 가요.|기|고,면
+-(으)ㄴ 적이 있다|Đã từng làm gì|Have done before|Động từ + (으)ㄴ 적이 있다. Phủ định: 적이 없다.|제주도에 가 본 적이 있어요.|Tôi đã từng đến Jeju.|3|김치를 먹은 ___ 있어요.|적이|수가,때가
+-(으)려고|Để, với ý định…|In order to…|Động từ + (으)려고 + hành động thực hiện mục đích.|장학금을 받으려고 열심히 공부해요.|Tôi học chăm để nhận học bổng.|3|한국에 가___ 한국어를 배워요.|려고|면서,지만
+-더라도|Dù cho…|Even if…|Gốc + 더라도: giả định nhượng bộ, vế sau không bị ảnh hưởng.|힘들더라도 포기하지 마세요.|Dù mệt cũng đừng bỏ cuộc.|4|비가 ___ 출발할 거예요.|오더라도|와서,오는데
+-는 바람에|Vì… mà (kết quả tiêu cực)|Because of… (negative result)|Động từ + 는 바람에; vế sau thường là kết quả xấu, không dùng mệnh lệnh.|늦잠을 자는 바람에 지각했어요.|Vì ngủ nướng nên tôi bị trễ.|4|길이 막히는 ___ 늦었어요.|바람에|덕분에,대신에`.split('\n').map(l=>{const a=l.split('|');return{pat:a[0],vi:a[1],en:a[2],rule:a[3],ex:a[4],exv:a[5],l:+a[6],q:a[7],a:a[8],w:a[9].split(',')}});
+const R=`1|저는 베트남 사람이에요. 지금 울산에서 한국어를 공부해요. 매일 도서관에 가요.|Tôi là người Việt Nam. Bây giờ tôi học tiếng Hàn ở Ulsan. Mỗi ngày tôi đến thư viện.|이 사람은 지금 어디에서 한국어를 공부해요?|울산|서울|하노이|부산|Đoạn văn nói 울산에서 공부해요 (học ở Ulsan).
+2|주말에 친구와 부산에 여행을 갔어요. 바다가 아주 예뻤지만 사람이 너무 많아서 복잡했어요.|Cuối tuần tôi đi Busan với bạn. Biển rất đẹp nhưng quá đông người nên hỗn độn.|부산은 어땠어요?|예뻤지만 복잡했어요|조용하고 추웠어요|비싸서 못 갔어요|사람이 없었어요|Biển đẹp (예뻤지만) nhưng đông người (복잡했어요).
+3|요즘 한국에서는 환경을 위해 일회용 컵을 줄이려고 노력하고 있습니다. 많은 카페에서 개인 컵을 가져오면 할인해 줍니다.|Gần đây ở Hàn Quốc, người ta nỗ lực giảm cốc dùng một lần vì môi trường. Nhiều quán cà phê giảm giá nếu mang cốc cá nhân.|개인 컵을 가져오면 어떻게 됩니까?|할인을 받습니다|컵을 사야 합니다|커피가 무료입니다|들어갈 수 없습니다|Văn bản nói 할인해 줍니다 = được giảm giá.
+4|인터넷이 발전하면서 정보를 얻는 것이 쉬워졌다. 그러나 잘못된 정보도 빠르게 퍼지기 때문에 정보를 비교하고 판단하는 습관이 필요하다.|Internet phát triển khiến việc lấy thông tin dễ hơn. Nhưng thông tin sai cũng lan nhanh nên cần thói quen so sánh và đánh giá thông tin.|이 글의 중심 내용으로 알맞은 것은?|정보를 비교하고 판단해야 한다|인터넷을 사용하면 안 된다|정보는 얻기 어렵다|잘못된 정보는 없다|Ý chính: cần so sánh và đánh giá thông tin (필요하다).`.split('\n').map(l=>{const a=l.split('|');return{l:+a[0],p:a[1],v:a[2],q:a[3],o:[a[4],a[5],a[6],a[7]],e:a[8]}});
+const m=w=>S.lang=='en'?w.en:w.vi,gd=g=>S.lang=='en'?g.en:g.vi;
+function say(x){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(x);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const stk=()=>S.last==td()||S.last==ds(new Date(Date.now()-864e5))?S.streak:0;
+function act(n){const d=td();S.day[d]=(S.day[d]||0)+n;if(S.last!=d){S.streak=S.last==ds(new Date(Date.now()-864e5))?S.streak+1:1;S.last=d}save()}
+function applyTheme(){const r=document.documentElement;S.theme=='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',S.theme)}
+/* quiz generation */
+const mk=(c,w,x)=>{const o=sh([c,...w]);return{o,a:o.indexOf(c),...x}};
+const qk=q=>q.q+'|'+q.o[q.a];
+function gv(lv){const w=pk(lv?V.filter(x=>x.l==lv):V),ws=sh(V.filter(x=>x!==w)).slice(0,3),e=`${w.ko} (${w.r}) = ${m(w)}. ${w.ex} → ${w.exv}`;
+return Math.random()<.5?mk(m(w),ws.map(m),{q:t('qm')+'  「'+w.ko+'」',e}):mk(w.ko,ws.map(x=>x.ko),{q:t('qk')+'  「'+m(w)+'」',e})}
+function gg(lv){const g=pk(lv?G.filter(x=>x.l==lv):G);return mk(g.a,g.w,{q:t('qg')+'\n'+g.q,e:`${g.a} — ${g.pat}: ${gd(g)}. ${g.ex} → ${g.exv}`})}
+function gr(lv){const r=pk(lv?R.filter(x=>x.l==lv):R);return mk(r.o[0],r.o.slice(1),{q:r.q,p:r.p,e:r.e+' ('+r.v+')'})}
+function gl2(lv){const w=pk(lv?V.filter(x=>x.l==lv):V);return mk(w.exv,sh(V.filter(x=>x!==w)).slice(0,3).map(x=>x.exv),{q:t('ql'),tts:w.ex,e:`${w.ex} → ${w.exv}`})}
+function gen(o){const F={v:gv,g:gg,r:gr,l:gl2},ty=o.mode=='m'?['v','g','r','l']:[o.mode],qs=[],ks=new Set;
+for(let tr=0;qs.length<o.n&&tr<80;tr++){const t0=ty[qs.length%ty.length],q=F[t0](o.lv),k=qk(q);q.ty=t0;if(!ks.has(k)){ks.add(k);qs.push(q)}}return qs}
+/* state */
+let cur='home',fresh=1,fc=null,Q=null,gO=-1,gx={o:[],s:-1},rs=0;
+let vf={q:'',lv:S.lv,fav:0},gl=S.lv,pc={mode:'v',lv:S.lv,n:10};
+function startQuiz(o,pre){const qs=pre||gen(o);if(!qs.length)return;Q={qs,i:0,sel:-1,sc:0,w:[],o,rv:!!pre,end:o.t?Date.now()+o.n*60000:0};cur='quiz';fresh=1;scrollTo(0,0);if(qs[0].tts)setTimeout(()=>say(qs[0].tts),300)}
+/* components */
+const lvChips=(c,a)=>[0,1,2,3,4].map(l=>`<button class="ch ${c==l?'on':''}" data-a="${a}" data-v="${l}">${l?'TOPIK '+l:t('all')}</button>`).join('');
+const wc=w=>{const i=V.indexOf(w);return `<div class="c"><div class="row"><div><b class="ko">${w.ko}</b>${S.rom?` <span class="mu">${w.r}</span>`:''}<span class="tag">TOPIK ${w.l}</span></div><div><button class="ib" data-a="say" data-v="${w.ko}">🔊</button><button class="ib ${S.fav.includes(i)?'on':''}" data-a="fav" data-v="${i}">★</button><button class="ib ${S.lw.includes(i)?'ok':''}" data-a="lw" data-v="${i}">✓</button></div></div><div class="mn">${m(w)}</div><div class="mu">${w.ex} · ${w.exv} <button class="ib" data-a="say" data-v="${w.ex}">🔊</button></div></div>`};
+const vl=()=>{const q=nz(vf.q.trim());return V.filter((w,i)=>(!vf.lv||w.l==vf.lv)&&(!vf.fav||S.fav.includes(i))&&(!q||nz(w.ko+w.vi+w.en+w.r).includes(q))).map(wc).join('')||`<p class="mu">${t('empty')}</p>`};
+const wr=q=>`<div class="c"><b>${q.q.replace('\n','<br>')}</b>${q.p?`<div class="mu">${q.p}</div>`:''}<div style="color:var(--ok);margin:6px 0">✓ ${q.o[q.a]}</div><div class="mu">${q.e}</div></div>`;
+function fcv(){const f=fc;if(f.i>=f.l.length)return `<div class="c ctr"><h2>🎉 ${t('done')}</h2><p>${f.k} ${t('kn')} · ${f.l.length-f.k} ${t('nk')}</p><button class="b p" data-a="fcx">${t('back')}</button></div>`;
+const w=V[f.l[f.i]];return `<div class="row"><button class="b" data-a="fcx">← ${t('back')}</button><span class="mu">${f.i+1}/${f.l.length}</span></div><div class="bar"><i style="width:${f.i/f.l.length*100}%"></i></div><div class="fc" data-a="fcf"><div class="fi ${f.f?'f':''}"><div class="fa"><b class="big">${w.ko}</b>${S.rom?`<span class="mu">${w.r}</span>`:''}<span class="mu">${t('flip')}</span></div><div class="fa fb"><b class="ko">${m(w)}</b><span>${w.ex}</span><span class="mu">${w.exv}</span></div></div></div><div class="row" style="justify-content:center;gap:12px"><button class="b" data-a="fcp">←</button><button class="b" data-a="fcn">✗ ${t('nk')}</button><button class="b" data-a="say" data-v="${w.ko}">🔊</button><button class="b p" data-a="fck">✓ ${t('kn')}</button></div>`}
+const gbody=g=>`<div class="ex"><b>${t('rule')}:</b> ${g.rule}</div><div class="mn">${g.ex} <button class="ib" data-a="say" data-v="${g.ex}">🔊</button></div><div class="mu">${g.exv}</div><h4 class="sec">${t('exer')}</h4><div class="mn">${g.q}</div>${gx.o.map((o,k)=>`<button class="opt ${gx.s>=0?(o===g.a?'ok':k==gx.s?'no':''):''}" data-a="gans" data-v="${k}" ${gx.s>=0?'disabled':''}>${o}</button>`).join('')}`;
+/* views */
+const VW={
+home(){const dn=Math.floor(Date.parse(td())/864e5),w=V[dn%V.length],gi=dn%G.length,g=G[gi],d=S.day[td()]||0;
+return `<div class="c hero"><h1>${t('hi')}</h1><p>${t('sub')}</p><div class="row"><span>🔥 ${stk()} ${t('days')}</span><span>${t('goal').split(' (')[0]}: ${d}/${S.goal}</span></div><div class="bar"><i style="width:${Math.min(100,d/S.goal*100)}%"></i></div></div>
+<h4 class="sec">${t('wod')}</h4>${wc(w)}<h4 class="sec">${t('god')}</h4><div class="c"><b class="ko">${g.pat}</b><div class="mn">${gd(g)}</div><div class="mu">${g.ex} · ${g.exv}</div><p><button class="b" data-a="gh" data-v="${gi}">${t('open')} →</button></p></div>
+<h4 class="sec">${t('dq')}</h4><div class="c row"><span class="mu">3 ${t('nq').toLowerCase()} ${S.dq==td()?'· ✓ '+t('done'):''}</span><button class="b p" data-a="dqs">${t('start')} →</button></div>`},
+vocab(){if(fc)return fcv();return `<div class="row"><h2>${t('vocab')}</h2><button class="b p" data-a="fcs">🃏 ${t('flash')}</button></div><input id="sq" class="inp" placeholder="${t('search')}" value="${vf.q.replace(/"/g,'&quot;')}"><div>${lvChips(vf.lv,'vlv')}<button class="ch ${vf.fav?'on':''}" data-a="vfav">${t('favs')}</button></div><div id="vl">${vl()}</div>`},
+gram(){return `<h2>${t('gram')}</h2><div>${lvChips(gl,'gl')}</div>`+G.map((g,i)=>[g,i]).filter(x=>!gl||x[0].l==gl).map(([g,i])=>`<div class="c"><div class="row" data-a="gopen" data-v="${i}" style="cursor:pointer"><div><b class="ko">${g.pat}</b><span class="tag">TOPIK ${g.l}</span>${S.lg.includes(i)?'<span class="tag">✓</span>':''}<div class="mu">${gd(g)}</div></div><span>${gO===i?'▲':'▼'}</span></div>${gO===i?gbody(g):''}</div>`).join('')},
+prac(){return `<h2>${t('prac')}</h2><div class="c"><h4 class="sec">${t('mode')}</h4>${['v','g','r','l','m'].map(k=>`<button class="ch ${pc.mode==k?'on':''}" data-a="pm" data-v="${k}">${t('m'+k)}</button>`).join('')}<h4 class="sec">${t('lvl')}</h4>${lvChips(pc.lv,'pl')}<h4 class="sec">${t('nq')}</h4>${[5,10,15].map(n=>`<button class="ch ${pc.n==n?'on':''}" data-a="pn" data-v="${n}">${n}</button>`).join('')}<button class="ch ${pc.t?'on':''}" data-a="pt">${t('tmr')}</button><p><button class="b p" data-a="ps">${t('start')} →</button></p></div><div class="c row"><span>✍️ ${t('ord')}</span><button class="b" data-a="ords">${t('start')}</button></div><div class="c row"><span>🎧 ${t('dic')}</span><button class="b" data-a="dics">${t('start')}</button></div><div class="c row"><span>${t('review')} (${S.wrong.length})</span><button class="b" data-a="go" data-v="rev">${t('open')}</button></div>`},
+quiz(){const q=Q.qs[Q.i],s=Q.sel,last=Q.i==Q.qs.length-1;
+return `<div class="row"><button class="b" data-a="qx">✕</button><span class="mu" id="tm"></span><span class="mu">${Q.i+1}/${Q.qs.length}</span></div><div class="bar"><i style="width:${(Q.i+(s>=0?1:0))/Q.qs.length*100}%"></i></div><div class="c">${q.p?`<div class="pass">${q.p}</div>`:''}<h3>${q.q.replace('\n','<br>')}</h3>${q.tts?`<p><button class="b p" data-a="say" data-v="${q.tts}">🔊 ${t('play')}</button> ${'speechSynthesis' in window?'':`<span class="mu">${t('nosp')}</span>`}</p>`:''}${q.o.map((o,i)=>`<button class="opt ${s>=0?(i==q.a?'ok':i==s?'no':''):''}" data-a="qa" data-v="${i}" ${s>=0?'disabled':''}>${o}</button>`).join('')}${s>=0?`<div class="ex"><b>${t('expl')}</b><br>${q.e}</div><button class="b p" data-a="qn">${last?t('result'):t('next')} →</button>`:''}</div>`},
+res(){const n=Q.qs.length,p=Math.round(Q.sc/n*100);return `<div class="c ctr"><div class="mu">${t('score')}</div><div class="big">${Q.sc}/${n}</div><div class="bar"><i style="width:${p}%"></i></div><h3>${p>=80?t('g1'):p>=50?t('g2'):t('g3')}</h3><button class="b p" data-a="qr">${t('redo')}</button> <button class="b" data-a="go" data-v="prac">${t('back')}</button></div>`+Q.w.map(wr).join('')},
+rev(){return `<div class="row"><button class="b" data-a="go" data-v="prac">← ${t('back')}</button>${S.wrong.length?`<span><button class="b p" data-a="rvp">${t('redo')}</button> <button class="b" data-a="rvc">${t('clear')}</button></span>`:''}</div><h2>${t('review')}</h2>`+(S.wrong.map(wr).join('')||`<p class="mu">${t('nowr')}</p>`)},
+dash(){const tw=S.hist.length,av=tw?Math.round(S.hist.reduce((a,h)=>a+h.s/h.n,0)/tw*100):0,ac=S.ta?Math.round(S.ca/S.ta*100):0,d=S.day[td()]||0;
+const wk=[6,5,4,3,2,1,0].map(i=>{const dt=new Date(Date.now()-i*864e5);return[dt.getDate(),S.day[ds(dt)]||0]}),mx=Math.max(S.goal,...wk.map(x=>x[1]));
+const st=(l,v)=>`<div class="c st"><div class="mu">${l}</div><b>${v}</b></div>`;
+return `<h2>${t('dash')}</h2><div class="c"><div class="row"><b>${t('goal').split(' (')[0]}</b><span>${d}/${S.goal}</span></div><div class="bar"><i style="width:${Math.min(100,d/S.goal*100)}%"></i></div></div>
+<div class="g" style="margin-bottom:14px">${st('🔥 '+t('streak'),stk()+' '+t('days'))}${st(t('acc'),ac+'%')}${st(t('quizzes'),tw)}${st(t('avg'),av+'%')}${st(t('words'),S.lw.length+'/'+V.length)}${st(t('lessons'),S.lg.length+'/'+G.length)}${st(t('tm'),Math.round(S.tm/60)+' min')}</div>${(()=>{const wz=Object.entries(S.ty).filter(x=>x[1][1]>=3).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1])[0],du=V.filter((w,i)=>S.srs[i]&&S.srs[i].d<=td()).length;return `<div class="c"><h4 class="sec">${t('rec')}</h4>${wz?`${t('rw')} <b>${t('m'+wz[0])}</b> (${Math.round(wz[1][0]/wz[1][1]*100)}%)`:du?`${du} ${t('rd')}`:t('rn')}</div>`})()}
+<div class="c"><h4 class="sec">${t('wk')}</h4><div class="days">${wk.map(x=>`<div class="dc"><i style="height:${Math.max(4,x[1]/mx*100)}%"></i><small>${x[0]}</small></div>`).join('')}</div></div>
+<div class="c"><h4 class="sec">${t('bylv')}</h4>${[1,2,3,4].map(l=>{const ids=V.map((w,i)=>w.l==l?i:-1).filter(i=>i>=0),n=ids.filter(i=>S.lw.includes(i)).length;return `<div class="row"><span>TOPIK ${l}</span><span class="mu">${n}/${ids.length}</span></div><div class="bar"><i style="width:${n/ids.length*100}%"></i></div>`}).join('')}</div>
+<div class="c"><h4 class="sec">${t('hist')}</h4>${S.hist.slice(-5).reverse().map(h=>`<div class="row"><span class="mu">${h.d}</span><span>${t('m'+h.m)}</span><b>${h.s}/${h.n}</b></div>`).join('')||`<span class="mu">${t('empty')}</span>`}</div>`},
+set(){const sg=(a,it,c)=>it.map(([v,l])=>`<button class="ch ${c==v?'on':''}" data-a="${a}" data-v="${v}">${l}</button>`).join('');
+return `<h2>${t('set')}</h2><div class="c"><h4 class="sec">${t('lang')}</h4>${sg('lang',[['vi','Tiếng Việt'],['en','English'],['ko','한국어']],S.lang)}</div><div class="c"><h4 class="sec">${t('theme')}</h4>${sg('theme',[['auto',t('auto')],['light',t('light')],['dark',t('dark')]],S.theme)}</div><div class="c"><h4 class="sec">${t('goal')}</h4>${sg('goal',[5,10,20,30].map(x=>[x,x]),S.goal)}<h4 class="sec">${t('deflv')}</h4>${sg('dlv',[0,1,2,3,4].map(l=>[l,l?'TOPIK '+l:t('all')]),S.lv)}<h4 class="sec">${t('rom')}</h4>${sg('rom',[[1,t('on')],[0,t('off')]],S.rom?1:0)}</div><div class="c"><h4 class="sec">JSON</h4><textarea id="bk" class="inp" rows="4"></textarea><button class="b" data-a="exp">${t('exp')}</button> <button class="b" data-a="imp">${t('imp')}</button> <span class="mu" id="bm"></span></div><button class="b" data-a="rst" style="color:var(--bad)">${rs?t('rc'):t('reset')}</button>`}};
+/* actions */
+const A={
+go(v){cur=v;fresh=1;fc=null;scrollTo(0,0)},say(v){say(v);return false},
+fav(v){v=+v;S.fav=S.fav.includes(v)?S.fav.filter(x=>x!=v):[...S.fav,v];save()},
+lw(v){v=+v;if(S.lw.includes(v))S.lw=S.lw.filter(x=>x!=v);else{S.lw.push(v);act(1)}save()},
+vlv(v){vf.lv=+v},vfav(){vf.fav=!vf.fav},
+fcs(){const ids=V.map((w,i)=>i).filter(i=>(!vf.lv||V[i].l==vf.lv)&&(!vf.fav||S.fav.includes(i)));if(!ids.length)return false;const due=ids.filter(i=>!S.srs[i]||S.srs[i].d<=td());fc={l:sh(due.length?due:ids).sort((a,b)=>(S.srs[a]?S.srs[a].b:0)-(S.srs[b]?S.srs[b].b:0)),i:0,f:0,k:0}},
+fcf(){fc.f=!fc.f;$('.fi').classList.toggle('f');return false},
+fck(){const id=fc.l[fc.i];if(!S.lw.includes(id))S.lw.push(id);srsU(id,1);fc.k++;fc.i++;fc.f=0;act(1)},
+fcn(){const id=fc.l[fc.i];srsU(id,0);fc.l.push(id);fc.i++;fc.f=0},fcp(){fc.i=Math.max(0,fc.i-1);fc.f=0},fcx(){fc=null},
+gl(v){gl=+v;gO=-1},
+gopen(v){v=+v;if(gO===v)gO=-1;else{gO=v;gx={o:sh([G[v].a,...G[v].w]),s:-1}}},
+gans(v){if(gx.s>=0)return false;gx.s=+v;const g=G[gO];if(gx.o[gx.s]===g.a&&!S.lg.includes(gO))S.lg.push(gO);act(1)},
+gh(v){gl=0;A.gopen(v);cur='gram';fresh=1;scrollTo(0,0)},
+dqs(){startQuiz({mode:'m',lv:0,n:3,d:1})},
+pm(v){pc.mode=v},pl(v){pc.lv=+v},pn(v){pc.n=+v},ps(){startQuiz({...pc})},
+qa(v){if(Q.sel>=0)return false;const q=Q.qs[Q.i];Q.sel=+v;S.ta++;const y=S.ty[q.ty]||(S.ty[q.ty]=[0,0]);y[1]++;if(q.a==+v){y[0]++;S.ca++;Q.sc++;S.wrong=S.wrong.filter(x=>x.k!=qk(q))}else{Q.w.push(q);if(!S.wrong.some(x=>x.k==qk(q)))S.wrong.unshift({...q,k:qk(q)});S.wrong=S.wrong.slice(0,60)}act(1)},
+qn(){if(Q.i<Q.qs.length-1){Q.i++;Q.sel=-1;const q=Q.qs[Q.i];if(q.tts)setTimeout(()=>say(q.tts),250)}else{if(!Q.rv)S.hist=[...S.hist,{d:td(),s:Q.sc,n:Q.qs.length,m:Q.o.mode}].slice(-40);if(Q.o.d)S.dq=td();save();cur='res';fresh=1}},
+qx(){cur='prac';fresh=1},qr(){Q.rv?A.rvp():startQuiz(Q.o)},
+rvp(){startQuiz({mode:'m',n:10},S.wrong.slice(0,10).map(q=>({...q})))},rvc(){S.wrong=[];save()},
+lang(v){S.lang=v;save()},theme(v){S.theme=v;applyTheme();save()},goal(v){S.goal=+v;save()},
+dlv(v){S.lv=vf.lv=gl=pc.lv=+v;save()},rom(v){S.rom=!!+v;save()},
+rst(){if(!rs){rs=1;return}S=def();vf={q:'',lv:0,fav:0};gl=0;pc={mode:'v',lv:0,n:10};rs=0;save();applyTheme()}
+};
+const IV=[0,1,2,4,8,16,32];
+function srsU(id,ok){const s=S.srs[id]||{b:0,d:td()};s.b=ok?Math.min(6,s.b+1):0;s.d=ds(new Date(Date.now()+IV[s.b]*864e5));S.srs[id]=s}
+let O,D;
+VW.ord=()=>`<div class="row"><button class="b" data-a="go" data-v="prac">← ${t('back')}</button></div><h2>${t('ord')}</h2><div class="c"><div class="mn">${O.s[1]}</div><div class="pass" style="min-height:60px">${O.a.map(i=>`<button class="ch on" data-a="ou" data-v="${i}">${O.t[i]}</button>`).join('')}</div><div>${O.t.map((w,i)=>O.a.includes(i)?'':`<button class="ch" data-a="op" data-v="${i}">${w}</button>`).join('')}</div>${O.r==null?'':`<div class="ex">${O.r?'✓':'✗'} ${O.s[0]} <button class="ib" data-a="say" data-v="${O.s[0]}">🔊</button></div>`}<button class="b p" data-a="${O.r==null?'oc':'onx'}">${O.r==null?t('check'):t('next')} →</button></div>`;
+VW.dic=()=>`<div class="row"><button class="b" data-a="go" data-v="prac">← ${t('back')}</button></div><h2>${t('dic')}</h2><div class="c ctr"><button class="b p" data-a="say" data-v="${D.w.ko}">🔊 ${t('play')}</button><input id="di" class="inp" placeholder="한글" autocomplete="off" value="${D.u}">${D.r==null?'':`<div class="ex">${D.r?'✓':'✗'} ${D.w.ko} (${D.w.r}) = ${m(D.w)}</div>`}<button class="b p" data-a="${D.r==null?'dc':'dnx'}">${D.r==null?t('check'):t('next')} →</button></div>`;
+Object.assign(A,{pt(){pc.t=!pc.t},ords(){A.onx()},onx(){const P=V.map(w=>[w.ex,w.exv]).concat(G.map(g=>[g.ex,g.exv])).filter(x=>x[0].split(' ').length>=3),s=pk(P);O={s,t:sh(s[0].split(' ')),a:[],r:null};cur='ord';fresh=1},op(v){if(O.r==null)O.a.push(+v)},ou(v){if(O.r==null)O.a=O.a.filter(x=>x!=v)},oc(){if(O.a.length<O.t.length)return false;O.r=O.a.map(i=>O.t[i]).join(' ')===O.s[0];S.ta++;if(O.r)S.ca++;act(1)},dics(){A.dnx()},dnx(){D={w:pk(V),r:null,u:''};cur='dic';fresh=1;setTimeout(()=>say(D.w.ko),400)},dc(){D.u=$('#di').value.trim();D.r=D.u===D.w.ko;S.ta++;if(D.r)S.ca++;act(1)},exp(){$('#bk').value=JSON.stringify(S);return false},imp(){try{const o=JSON.parse($('#bk').value),n=def();if(!o||typeof o!='object')throw 0;for(const k in n)if(k in o&&typeof o[k]==typeof n[k]&&Array.isArray(o[k])==Array.isArray(n[k]))n[k]=o[k];S=n;S.ver=2;save();applyTheme();setTimeout(()=>{$('#bm').textContent=t('impok')},0)}catch(e){$('#bm').textContent=t('imperr');return false}}});
+setInterval(()=>{if(!document.hidden){S.tm++;if(S.tm%30==0)save()}if(cur=='quiz'&&Q&&Q.end){const r=Math.max(0,Q.end-Date.now()),e=$('#tm');if(e)e.textContent='⏱ '+Math.floor(r/60000)+':'+String(Math.floor(r/1000)%60).padStart(2,'0');if(!r){Q.i=Q.qs.length-1;Q.end=0;A.qn();render()}}},1000);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f&&f(b.dataset.v,b)!==false)render()});
+document.addEventListener('input',e=>{if(e.target.id=='sq'){vf.q=e.target.value;$('#vl').innerHTML=vl()}});
+const BR='<span class="logo">한</span>KOREAN EASY';
+function render(){const nv={quiz:'prac',res:'prac',rev:'prac',ord:'prac',dic:'prac'}[cur]||cur;
+$('#nav').innerHTML=`<div class="brand-d">${BR}</div>`+[['home','🏠'],['vocab','📚'],['gram','🧩'],['prac','📝'],['dash','📊'],['set','⚙️']].map(([k,i])=>`<button class="n ${k==nv?'on':''}" data-a="go" data-v="${k}"><span>${i}</span><span>${t(k)}</span></button>`).join('');
+$('#main').innerHTML=`<div class="mb">${BR}</div><div class="${fresh?'an':''}">${VW[cur]()}</div>`;fresh=0;document.documentElement.lang=S.lang}
+applyTheme();render();
+</script></body></html>

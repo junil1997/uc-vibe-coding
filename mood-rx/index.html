@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무드 프리스크립션 · 오늘의 기분 처방전</title>
+<meta name="description" content="오늘의 기분에 맞는 음악과 영화, 작은 행동을 담은 기분 처방전이에요. 해외 작품은 원어 제목으로 표시해요.">
+<meta property="og:title" content="무드 프리스크립션 · 오늘의 기분 처방전">
+<meta property="og:description" content="오늘의 기분에 맞는 음악과 영화, 작은 행동을 담은 기분 처방전이에요.">
+<style>
+/* =========================================================
+   1. 기본 색상(파스텔 팔레트)과 공통 스타일
+   ========================================================= */
+:root{
+  --bg:#FFF7F2;
+  --bg2:#F6F0FF;
+  --ink:#3B3350;
+  --sub:#8C839E;
+  --line:#EEE6F2;
+  --card:#FFFFFF;
+  --lav:#A996F7;
+  --lav-d:#6F5BD9;
+  --pink:#FFB9D3;
+  --mint:#BFECD8;
+  --peach:#FFD9C8;
+  --radius:22px;
+  --shadow:0 10px 30px -12px rgba(111,91,217,.28);
+  --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--font);color:var(--ink);
+  background:
+    radial-gradient(600px 400px at 10% 0%, #FFE3EE 0%, transparent 60%),
+    radial-gradient(500px 400px at 100% 30%, #E6E0FF 0%, transparent 60%),
+    radial-gradient(500px 400px at 30% 100%, #DDF5EA 0%, transparent 60%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;overflow:hidden;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,textarea{font-family:inherit}
+
+/* 전체 레이아웃: 모바일은 앱 하나, PC는 왼쪽 소개 + 오른쪽 앱 */
+.layout{height:100vh;height:100dvh;display:flex;justify-content:center}
+.intro{display:none}
+.app{
+  width:100%;max-width:480px;height:100%;
+  display:flex;flex-direction:column;position:relative;
+  background:rgba(255,250,247,.72);
+}
+.app-body{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.app-body::-webkit-scrollbar{width:0}
+
+/* =========================================================
+   2. 화면(스크린) 전환
+   ========================================================= */
+.screen{display:none;padding:18px 18px 28px;animation:fadeUp .45s cubic-bezier(.2,.8,.2,1)}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* 상단 헤더 */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{width:38px;height:38px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#FFD1E3,#D9CFFF);box-shadow:var(--shadow);font-size:20px}
+.brand b{display:block;font-size:16px;letter-spacing:-.3px}
+.brand small{font-size:11.5px;color:var(--sub)}
+.date-pill{font-size:12px;color:var(--lav-d);background:#fff;border:1px solid var(--line);padding:6px 11px;border-radius:999px;font-weight:600}
+
+/* 메인 히어로 카드 */
+.hero{
+  position:relative;overflow:hidden;border-radius:28px;padding:22px 20px 20px;
+  background:linear-gradient(135deg,#FFE4EF 0%,#EDE6FF 55%,#DDF4EC 100%);
+  box-shadow:var(--shadow);margin-bottom:22px;
+}
+.hero .hi{font-size:13px;font-weight:700;color:var(--lav-d);margin-bottom:6px}
+.hero h1{font-size:23px;line-height:1.36;letter-spacing:-.7px;max-width:64%}
+.hero h1 em{font-style:normal;color:var(--lav-d)}
+.hero p{margin-top:8px;font-size:13px;color:#6E6683;line-height:1.55;max-width:62%}
+.hero svg{position:absolute;right:-6px;bottom:-4px;width:150px;height:150px}
+
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;margin:4px 2px 12px}
+.sec-title h2{font-size:16.5px;letter-spacing:-.4px}
+.sec-title span{font-size:12px;color:var(--sub)}
+
+/* 감정 선택 타일 */
+.mood-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:24px}
+.mood{
+  background:var(--card);border-radius:20px;padding:13px 4px 11px;text-align:center;min-width:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  border:2px solid transparent;box-shadow:0 4px 14px -8px rgba(60,40,120,.25);
+  transition:transform .18s, box-shadow .18s, border-color .18s;
+}
+.mood:hover{transform:translateY(-3px);box-shadow:0 10px 22px -10px rgba(60,40,120,.35)}
+.mood:active{transform:scale(.95)}
+.mood .emo{width:46px;height:46px;margin:0 auto 7px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:25px;background:var(--c)}
+.mood b{font-size:13.5px;display:block}
+.mood small{display:block;font-size:10.5px;padding:0 4px;color:var(--sub);margin-top:3px;line-height:1.3;word-break:keep-all}
+.mood[data-emo="other"]{grid-column:1/-1;flex-direction:row;gap:12px;justify-content:center;padding:12px}
+.mood[data-emo="other"] .emo{margin:0;width:36px;height:36px;font-size:21px}
+.mood[data-emo="other"] small{margin:0;font-size:12px}
+
+/* 주간 미니 타임라인 */
+.panel{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:0 6px 20px -12px rgba(60,40,120,.25);margin-bottom:16px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.day small{display:block;font-size:11px;color:var(--sub);font-weight:600}
+.day .dot{width:38px;height:38px;margin:6px auto 4px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:#F4F0F8;border:2px dashed #E3DBEC}
+.day .dot.on{border:2px solid #fff;box-shadow:0 4px 10px -4px rgba(60,40,120,.3)}
+.day .num{font-size:10.5px;color:#B3AAC3}
+.day.today small{color:var(--lav-d)}
+.day.today .num{color:var(--lav-d);font-weight:700}
+.tip{display:flex;gap:10px;align-items:flex-start;background:#FFF;border-radius:18px;padding:13px 14px;font-size:12.5px;color:#6E6683;line-height:1.55;border:1px dashed #E7DDF0}
+
+/* =========================================================
+   3. 감정 체크(질문) 화면
+   ========================================================= */
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--sub);padding:6px 10px 6px 4px;border-radius:999px}
+.back:hover{color:var(--lav-d)}
+.picked{display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;background:var(--c);margin:10px 0 18px;transition:background .3s}
+.picked .emo{font-size:38px;width:62px;height:62px;border-radius:20px;background:rgba(255,255,255,.65);display:grid;place-items:center}
+.picked b{font-size:19px;letter-spacing:-.4px}
+.picked p{font-size:12.5px;color:#5E5672;margin-top:3px}
+.q{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:0 6px 20px -14px rgba(60,40,120,.3)}
+.q h3{font-size:14.5px;margin-bottom:12px;letter-spacing:-.3px}
+.q h3 span{color:var(--lav);margin-right:6px}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lv{border-radius:16px;padding:10px 0 8px;background:#F7F3FB;text-align:center;transition:.18s;border:2px solid transparent}
+.lv i{display:block;font-style:normal;font-size:17px;font-weight:800;color:#B9AECB}
+.lv small{font-size:10.5px;color:var(--sub)}
+.lv.on{background:var(--c);border-color:#fff;box-shadow:0 6px 14px -8px rgba(60,40,120,.45);transform:translateY(-2px)}
+.lv.on i{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 14px;border-radius:999px;background:#F7F3FB;font-size:13.5px;transition:.18s;border:2px solid transparent}
+.chip:hover{background:#EFE8F8}
+.chip.on{background:#fff;border-color:var(--lav);color:var(--lav-d);font-weight:700;box-shadow:0 6px 14px -8px rgba(111,91,217,.6)}
+.memo{width:100%;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px;background:#FCFAFE;outline:none;transition:.2s;color:var(--ink)}
+.memo:focus{border-color:var(--lav);background:#fff}
+.memo-count{text-align:right;font-size:11px;color:#B3AAC3;margin-top:6px}
+.other-need{margin-top:14px;word-break:keep-all}
+.other-need label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.other-need p{font-size:12px;color:#6E6683;line-height:1.7;margin-top:6px}
+.other-need input:focus-visible{outline:2px solid var(--lav-d);outline-offset:2px}
+.q2-status{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;margin-bottom:8px;color:#6E6683}
+.q2-status b{color:var(--lav-d)}
+.q2-progress{display:block;width:100%;height:6px;margin-bottom:16px;border:0;border-radius:99px;overflow:hidden;accent-color:var(--lav-d)}
+.q2-progress::-webkit-progress-bar{background:#EFE8F8}
+.q2-progress::-webkit-progress-value{background:var(--lav-d)}
+.q2-progress::-moz-progress-bar{background:var(--lav-d)}
+.q2-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.q2-nav button{min-height:44px;border:1px solid #DED4EF;border-radius:14px;padding:9px 14px;font-size:13px;font-weight:600;color:var(--lav-d);background:#F7F3FB}
+.q2-nav button:hover:not(:disabled){background:#EAE1FB}
+.q2-nav button:disabled{opacity:.45;cursor:not-allowed}
+#questionnaire button:focus-visible{outline:2px solid var(--lav-d);outline-offset:3px}
+#answerChips .chip{min-height:44px;text-align:left;line-height:1.6;word-break:keep-all}
+.check-summary{font-size:13px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+.check-summary summary{cursor:pointer;min-height:44px;padding:10px 0;color:#6450BD;font-weight:700}
+.check-summary summary:focus-visible{outline:2px solid var(--lav-d);outline-offset:3px}
+.check-summary ol{padding-left:20px}
+.check-summary li{padding:9px 0;border-bottom:1px solid var(--line)}
+.check-summary li span{display:block;color:#6E6683}
+.todo span{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+
+/* 공통 버튼 */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:16px;border-radius:999px;font-size:15.5px;font-weight:700;letter-spacing:-.3px;
+  background:linear-gradient(135deg,#9D88F5,#F59DC3);color:#fff;
+  box-shadow:0 12px 24px -12px rgba(157,136,245,.9);transition:transform .15s, filter .2s, opacity .2s;
+}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
+.btn.ghost{background:#fff;color:var(--lav-d);box-shadow:none;border:1.5px solid #E2D8F7}
+.btn.saved{background:linear-gradient(135deg,#8ED8B6,#7FC9D9)}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.btn-row .btn{font-size:14px;padding:14px}
+
+/* 조제 중 로딩 */
+.loading{position:absolute;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:rgba(255,248,244,.92);backdrop-filter:blur(6px)}
+.loading.show{display:flex;animation:fadeUp .3s}
+.capsule{width:84px;height:36px;border-radius:999px;overflow:hidden;display:flex;transform:rotate(-30deg);animation:shake 1s ease-in-out infinite;box-shadow:0 12px 24px -10px rgba(111,91,217,.5)}
+.capsule span{flex:1}
+.capsule span:first-child{background:#F59DC3}
+.capsule span:last-child{background:#B6A6FA}
+@keyframes shake{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(30deg) translateY(-8px)}}
+.loading p{font-size:14.5px;font-weight:600;color:var(--lav-d)}
+.loading small{font-size:12px;color:var(--sub);margin-top:-12px}
+
+/* =========================================================
+   4. 처방전 카드 (약 봉투 컨셉)
+   ========================================================= */
+.result-head{text-align:center;margin:4px 0 16px}
+.result-head small{font-size:12px;color:var(--lav-d);font-weight:700;letter-spacing:1px}
+.result-head h2{font-size:21px;letter-spacing:-.6px;margin-top:4px}
+.rx{
+  position:relative;background:#fff;border-radius:26px;overflow:hidden;
+  box-shadow:0 18px 40px -18px rgba(60,40,120,.4);
+  animation:rxIn .6s cubic-bezier(.2,.9,.25,1.1);
+}
+@keyframes rxIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.rx-top{background:var(--c);padding:18px 20px 30px;display:flex;justify-content:space-between;align-items:flex-start;position:relative}
+.rx-top::after{ /* 봉투 접힘 느낌의 물결 */
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:16px;
+  background:radial-gradient(circle at 10px 16px,#fff 10px,transparent 10.5px) 0 0/20px 16px repeat-x;
+}
+.rx-brand{font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:rgba(59,51,80,.6)}
+.rx-top h3{font-size:22px;letter-spacing:-.6px;margin-top:3px}
+.rx-symbol{font-size:34px;font-weight:800;font-family:Georgia,serif;color:rgba(59,51,80,.55);line-height:1}
+.rx-meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:12px 20px 14px;font-size:12.5px;border-bottom:1.5px dashed var(--line)}
+.rx-meta dt{color:var(--sub)}
+.rx-meta dd{font-weight:600}
+.rx-diag{margin:16px 20px 4px;padding:14px;border-radius:18px;background:#FBF8FE;display:flex;gap:12px;align-items:center}
+.rx-diag .emo{font-size:30px;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--c);flex:none}
+.rx-diag label{font-size:11px;color:var(--sub);font-weight:700}
+.rx-diag b{display:block;font-size:17px;margin:1px 0 3px}
+.rx-diag p{font-size:12px;color:#6E6683}
+.bar5{display:inline-flex;gap:3px;vertical-align:middle;margin-left:4px}
+.bar5 i{width:14px;height:6px;border-radius:3px;background:#E9E2F1}
+.bar5 i.on{background:var(--d)}
+.rx-sec{padding:14px 20px 4px}
+.rx-sec h4{font-size:12.5px;color:var(--lav-d);display:flex;align-items:center;gap:6px;margin-bottom:9px;letter-spacing:-.2px}
+.rx-sec h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.quote{font-size:15px;line-height:1.65;letter-spacing:-.3px;font-weight:600;padding:2px 2px 4px 14px;border-left:4px solid var(--c)}
+.songs{list-style:none;display:grid;gap:8px}
+.songs li{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:15px;background:#FBF8FE}
+.songs .disc{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;
+  background:radial-gradient(circle,#fff 0 3px,var(--d) 3.5px 9px,#3B3350 9.5px)}
+.songs b{font-size:13.5px;display:block}
+.songs small{font-size:11.5px;color:var(--sub)}
+.songs .song-info{min-width:0;flex:1;overflow-wrap:anywhere}
+.song-title{display:block;color:inherit;text-decoration:none;padding:5px 0;min-height:44px;line-height:1.6}
+.song-title:hover b{text-decoration:underline;color:var(--lav-d)}
+.song-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}
+.song-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 11px;border:1px solid #DED4EF;border-radius:999px;color:#6450BD;background:#fff;text-decoration:none;font-size:12px;font-weight:600}
+.song-links a:hover{background:#EEE8FC;border-color:var(--lav-d)}
+.songs a:focus-visible{outline:2px solid var(--lav-d);outline-offset:3px;border-radius:8px}
+.song-help{font-size:12px;color:#6E6683;line-height:1.7;margin:-3px 0 10px;word-break:keep-all}
+.check-answer{word-break:keep-all;overflow-wrap:anywhere;line-height:1.7}
+.rx-diag > div:last-child{min-width:0;overflow-wrap:anywhere}
+.movie{display:flex;gap:12px;align-items:center;padding:11px;border-radius:16px;background:#FBF8FE}
+.movie .ticket{width:46px;height:58px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:22px;
+  background:linear-gradient(160deg,var(--c),#fff);border:1.5px dashed rgba(59,51,80,.18)}
+.movie > div:last-child{min-width:0}
+.movie b{font-size:14px;overflow-wrap:anywhere}
+.movie b small{font-weight:500;color:var(--sub);font-size:11.5px;margin-left:4px}
+.movie p{font-size:12px;color:#6E6683;margin-top:3px;line-height:1.5}
+.todo{display:grid;gap:8px}
+.todo div{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;padding:10px 12px;border-radius:15px;background:#F3FBF7}
+.todo div:nth-child(2){background:#FFF6EE}
+.todo i{font-style:normal}
+.todo small{display:block;font-size:10.5px;color:var(--sub);font-weight:700}
+.dose{margin:14px 20px 0;padding:14px;border-radius:18px;background:repeating-linear-gradient(-45deg,#FFFBF2,#FFFBF2 10px,#FFF6E6 10px,#FFF6E6 20px);font-size:12.5px;line-height:1.6}
+.dose b{color:#B07A1A}
+.dose ul{margin-top:6px;padding-left:16px;color:#6E6683}
+.memo-line{margin:12px 20px 0;font-size:12.5px;color:#6E6683;background:#F7F3FB;padding:10px 12px;border-radius:14px}
+.care{margin:12px 20px 0;padding:12px 14px;border-radius:16px;background:#EEF6FF;font-size:12px;line-height:1.6;color:#4E6380;display:flex;gap:9px}
+.care b{color:#3B6DB3}
+.rx-foot{display:flex;justify-content:space-between;align-items:flex-end;padding:18px 20px 20px}
+.barcode{width:120px;height:34px;background:repeating-linear-gradient(90deg,#3B3350 0 2px,transparent 2px 4px,#3B3350 4px 5px,transparent 5px 8px,#3B3350 8px 11px,transparent 11px 13px);opacity:.75;border-radius:2px}
+.barcode-num{font-size:9.5px;letter-spacing:2px;color:var(--sub);margin-top:4px}
+.stamp{width:78px;height:78px;border-radius:50%;border:2.5px solid #F08BAE;color:#F08BAE;display:grid;place-items:center;text-align:center;
+  font-size:11px;font-weight:800;line-height:1.25;transform:rotate(-14deg);opacity:.9;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5.5px #F7B6CC}
+.result-actions{margin-top:18px}
+
+/* =========================================================
+   5. 보관함 / 기록(통계) 화면
+   ========================================================= */
+.page-title{margin:4px 2px 16px}
+.page-title h2{font-size:22px;letter-spacing:-.6px}
+.page-title p{font-size:13px;color:var(--sub);margin-top:4px}
+.saved-list{display:grid;gap:12px}
+.saved-item{display:flex;gap:13px;align-items:center;text-align:left;width:100%;background:#fff;border-radius:20px;padding:14px;box-shadow:0 6px 18px -12px rgba(60,40,120,.3);transition:.18s;position:relative;overflow:hidden}
+.saved-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.saved-item:hover{transform:translateY(-2px)}
+.saved-item:active{transform:scale(.98)}
+.saved-item .emo{font-size:26px;width:52px;height:52px;border-radius:17px;background:var(--c);display:grid;place-items:center;flex:none}
+.saved-item b{font-size:14.5px}
+.saved-item p{font-size:12px;color:#6E6683;margin-top:3px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.saved-item small{font-size:11px;color:var(--sub)}
+.saved-item .arrow{margin-left:auto;color:#C9BFDA;font-size:18px}
+.empty{text-align:center;padding:40px 16px;color:var(--sub);font-size:13.5px;line-height:1.7}
+.empty .big{font-size:44px;display:block;margin-bottom:8px}
+.demo-note{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#8C7A50;background:#FFF6DD;border-radius:14px;padding:9px 12px;margin-bottom:14px}
+.demo-note button{font-size:12px;font-weight:700;color:#B07A1A;text-decoration:underline}
+
+.stat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:#fff;border-radius:18px;padding:13px 10px;text-align:center;box-shadow:0 6px 18px -12px rgba(60,40,120,.3)}
+.stat b{display:block;font-size:20px;letter-spacing:-.5px}
+.stat small{font-size:11px;color:var(--sub)}
+.chart{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:150px;padding:10px 2px 0;border-bottom:1.5px solid var(--line)}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
+.col .v{font-size:10.5px;color:var(--sub);font-weight:700}
+.col .b{width:72%;max-width:30px;border-radius:10px 10px 4px 4px;background:var(--c);transition:height .8s cubic-bezier(.2,.8,.2,1);min-height:4px;position:relative}
+.col .b.none{background:#F1EDF6}
+.col .e{font-size:16px}
+.chart-x{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;font-size:11px;color:var(--sub);margin-top:7px}
+.chart-x .t{color:var(--lav-d);font-weight:800}
+.dist{display:grid;gap:9px}
+.dist-row{display:grid;grid-template-columns:70px 1fr 28px;gap:10px;align-items:center;font-size:12.5px}
+.dist-row .track{height:12px;background:#F4F0F8;border-radius:999px;overflow:hidden}
+.dist-row .fill{height:100%;border-radius:999px;background:var(--d);transition:width .8s}
+.dist-row em{font-style:normal;text-align:right;color:var(--sub);font-weight:700}
+.insight{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,#F1ECFF,#FFEFF5);border-radius:20px;padding:15px;font-size:13px;line-height:1.6;margin-bottom:16px}
+.insight .ico{font-size:24px}
+.log{display:grid;gap:8px}
+.log-row{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:15px;background:#FBF8FE;font-size:13px}
+.log-row .emo{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:var(--c);font-size:18px;flex:none}
+.log-row small{color:var(--sub);font-size:11.5px;display:block}
+.log-row .lvl{margin-left:auto;font-size:11.5px;color:var(--sub);white-space:nowrap}
+.log-row .del{color:#C9BFDA;font-size:15px;padding:4px 6px;border-radius:8px}
+.log-row .del:hover{color:#E57A9E;background:#FFF0F5}
+.panel h3{font-size:14.5px;margin-bottom:12px;letter-spacing:-.3px;display:flex;justify-content:space-between;align-items:baseline}
+.panel h3 small{font-size:11.5px;color:var(--sub);font-weight:500}
+
+/* 하단 탭 네비게이션 */
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:16px;font-size:11.5px;color:#A79DB8;font-weight:600;transition:.2s}
+.tab .i{font-size:20px;filter:grayscale(1) opacity(.55);transition:.2s}
+.tab.on{color:var(--lav-d);background:#F4F0FF}
+.tab.on .i{filter:none;transform:translateY(-1px)}
+.badge{display:inline-block;min-width:16px;padding:0 5px;border-radius:999px;background:#F59DC3;color:#fff;font-size:10px;line-height:16px;margin-left:3px}
+
+/* 상세 모달 + 토스트 */
+.modal{position:absolute;inset:0;z-index:40;background:rgba(59,51,80,.35);display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{width:100%;max-height:92%;overflow-y:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:14px 16px 22px;animation:sheetUp .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+.sheet-handle{width:44px;height:5px;border-radius:9px;background:#DDD3E8;margin:0 auto 12px}
+.toast{position:absolute;left:50%;bottom:92px;transform:translate(-50%,20px);background:#3B3350;color:#fff;font-size:13px;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.credit{text-align:center;font-size:10.5px;color:#B3AAC3;padding:4px 0 18px}
+
+/* =========================================================
+   6. PC 화면(넓은 화면)에서는 왼쪽 소개 패널 표시
+   ========================================================= */
+@media (min-width:1024px){
+  .layout{gap:56px;align-items:center;padding:24px}
+  .intro{display:block;width:440px}
+  .intro .logo{width:64px;height:64px;border-radius:22px;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,#FFD1E3,#D9CFFF);box-shadow:var(--shadow)}
+  .intro h1{font-size:40px;letter-spacing:-1.4px;line-height:1.2;margin-top:22px}
+  .intro h1 em{font-style:normal;background:linear-gradient(135deg,#8E78F2,#F08BB6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .intro > p{font-size:15.5px;color:#6E6683;line-height:1.7;margin-top:14px}
+  .steps{display:grid;gap:12px;margin-top:28px}
+  .step{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.75);border-radius:20px;padding:14px 16px;box-shadow:0 6px 20px -14px rgba(60,40,120,.35)}
+  .step span{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-size:20px;flex:none}
+  .step b{font-size:14.5px}
+  .step p{font-size:12.5px;color:var(--sub);margin-top:2px}
+  .intro .week-box{margin-top:16px;background:rgba(255,255,255,.75)}
+  .app{height:calc(100dvh - 48px);max-height:900px;max-width:430px;border-radius:36px;overflow:hidden;
+    box-shadow:0 30px 70px -30px rgba(60,40,120,.45),0 0 0 8px rgba(255,255,255,.6);background:rgba(255,250,247,.95)}
+}
+@media (max-width:360px){
+  .mood-grid{gap:7px}
+  .mood small{display:none}
+  .hero h1{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ===================== PC 전용 소개 패널 ===================== -->
+  <aside class="intro">
+    <div class="logo">💊</div>
+    <h1>오늘 마음에 맞는<br><em>기분 처방전</em>을<br>받아 보세요</h1>
+    <p>무드 프리스크립션은 지금 기분을 고르고 마음 체크 10문항에 답하면<br>위로 한마디, 음악, 영화, 오늘의 작은 행동을 처방해 드려요.</p>
+    <div class="steps">
+      <div class="step"><span style="background:#FFE7A3">😊</span><div><b>1. 기분 고르기</b><p>8가지 감정 중 고르거나 기타로 직접 적기</p></div></div>
+      <div class="step"><span style="background:#E1D8FF">📝</span><div><b>2. 감정 체크</b><p>감정 강도 · 마음 체크 10문항 · 지금 필요한 것</p></div></div>
+      <div class="step"><span style="background:#FFD1E3">💊</span><div><b>3. 처방전 받기 · 저장</b><p>나만의 처방전 카드를 보관함에 저장</p></div></div>
+    </div>
+    <div class="panel week-box">
+      <h3>이번 주 내 마음 <small>최근 7일</small></h3>
+      <div class="week" id="introWeek"></div>
+    </div>
+  </aside>
+
+  <!-- ===================== 앱 본체 ===================== -->
+  <main class="app" id="app">
+    <div class="app-body" id="appBody">
+
+      <!-- [화면 1] 홈: 기분 선택 -->
+      <section class="screen active" id="screen-home">
+        <div class="topbar">
+          <div class="brand"><div class="brand-logo">💊</div><div><b>무드 프리스크립션</b><small>오늘의 기분 처방전</small></div></div>
+          <div class="date-pill" id="todayPill"></div>
+        </div>
+
+        <div class="hero">
+          <div class="hi">안녕하세요, 오늘의 나 👋</div>
+          <h1>지금 마음은<br><em>어떤 날씨</em>인가요?</h1>
+          <p>기분을 고르면 마음약국에서 딱 맞는 처방전을 조제해 드려요.</p>
+          <!-- 인라인 SVG 일러스트: 약병 + 하트 -->
+          <svg viewBox="0 0 150 150" aria-hidden="true">
+            <circle cx="92" cy="92" r="52" fill="#fff" opacity=".55"/>
+            <rect x="62" y="44" width="54" height="16" rx="6" fill="#B6A6FA"/>
+            <rect x="56" y="58" width="66" height="76" rx="18" fill="#FFF" stroke="#E5DCF7" stroke-width="3"/>
+            <rect x="66" y="78" width="46" height="34" rx="9" fill="#FFE1EC"/>
+            <path d="M89 104c-9-6-14-10-14-16 0-4 3-7 7-7 3 0 5 2 7 4 2-2 4-4 7-4 4 0 7 3 7 7 0 6-5 10-14 16z" fill="#F59DC3"/>
+            <g transform="rotate(-35 40 112)"><rect x="18" y="104" width="44" height="18" rx="9" fill="#BFECD8"/><rect x="40" y="104" width="22" height="18" rx="9" fill="#FFD27A"/><rect x="40" y="104" width="10" height="18" fill="#FFD27A"/></g>
+            <circle cx="130" cy="50" r="5" fill="#FFD27A"/><circle cx="44" cy="64" r="3.5" fill="#F59DC3"/>
+          </svg>
+        </div>
+
+        <div class="sec-title"><h2>지금 기분을 골라 주세요</h2><span>8가지 감정 + 기타</span></div>
+        <div class="mood-grid" id="moodGrid"></div>
+
+        <div class="panel">
+          <h3>이번 주 내 마음 <small id="weekHint">최근 7일</small></h3>
+          <div class="week" id="homeWeek"></div>
+        </div>
+        <div class="tip"><span>🌷</span><span id="dailyTip"></span></div>
+      </section>
+
+      <!-- [화면 2] 감정 체크: 강도 + 질문 -->
+      <section class="screen" id="screen-check">
+        <button class="back" data-go="home">← 기분 다시 고르기</button>
+        <div class="picked" id="pickedBox"></div>
+        <div class="q other-need" id="customMoodBox" hidden>
+          <label for="customMood">지금 느끼는 기분을 적어 주세요 *</label>
+          <input class="memo" id="customMood" name="customMood" maxlength="24" autocomplete="off" placeholder="예: 아쉽지만 후련해요…" aria-describedby="customMoodHint">
+          <p id="customMoodHint">24자까지 적을 수 있어요. 적은 기분을 기록하고, 마음을 돌보는 기본 처방을 담아 드려요.</p>
+        </div>
+
+        <div class="q">
+          <h3><span>Q1</span>그 감정, 얼마나 강하게 느껴지나요?</h3>
+          <div class="levels" id="levels"></div>
+        </div>
+        <div class="q" id="questionnaire">
+          <div class="q2-status"><b id="questionPosition">마음 체크 1 / 10</b><span id="questionCompleted" aria-live="polite">0개 답변했어요</span></div>
+          <progress class="q2-progress" id="questionProgress" max="10" value="0" aria-label="마음 체크 답변 진행률"></progress>
+          <h3 tabindex="-1" id="questionHeading"><span id="questionNumber">Q2-1</span><span id="moodQuestion" style="color:inherit;margin:0"></span></h3>
+          <div class="chips" id="answerChips" role="group" aria-labelledby="moodQuestion"></div>
+          <div class="other-need" id="otherAnswerBox" hidden>
+            <label for="otherAnswer">나의 답변을 적어 주세요 *</label>
+            <input class="memo" id="otherAnswer" name="otherAnswer" maxlength="80" autocomplete="off" placeholder="예: 음악을 들으며 마음을 정리하고 싶어요…" aria-describedby="otherAnswerHint">
+            <p id="otherAnswerHint">80자까지 적을 수 있어요. 적은 답변은 처방전에 함께 담겨요.</p>
+          </div>
+          <div class="q2-nav"><button id="prevQuestion" disabled>이전 질문</button><button id="nextQuestion" disabled>다음 질문 →</button></div>
+        </div>
+        <div class="q" id="needsQuestion">
+          <h3><span>Q3</span>지금 나에게 가장 필요한 건?</h3>
+          <div class="chips" id="needChips"></div>
+          <div class="other-need" id="otherNeedBox" hidden>
+            <label for="otherNeed">지금 필요한 것을 적어 주세요 *</label>
+            <input class="memo" id="otherNeed" name="otherNeed" maxlength="80" autocomplete="off" placeholder="예: 조용히 혼자만의 시간을 보내고 싶어요…" aria-describedby="otherNeedHint">
+            <p id="otherNeedHint">80자까지 적을 수 있어요. 적은 내용은 처방전에 함께 담겨요.</p>
+          </div>
+        </div>
+        <div class="q">
+          <h3><span>✏️</span>오늘의 한 줄 <small style="color:var(--sub);font-weight:500">(선택)</small></h3>
+          <input class="memo" id="memo" maxlength="40" placeholder="예) 발표 끝! 생각보다 잘했다">
+          <div class="memo-count"><span id="memoCount">0</span>/40</div>
+        </div>
+        <button class="btn" id="issueBtn" disabled>필요한 것을 골라 주세요</button>
+      </section>
+
+      <!-- [화면 3] 처방전 결과 -->
+      <section class="screen" id="screen-result">
+        <div class="result-head"><small>PRESCRIPTION</small><h2>오늘의 처방전이 나왔어요 💌</h2></div>
+        <div id="rxArea"></div>
+        <div class="result-actions">
+          <button class="btn" id="saveBtn">💾 보관함에 저장하기</button>
+          <div class="btn-row">
+            <button class="btn ghost" id="reBtn">🔄 다른 처방 받기</button>
+            <button class="btn ghost" data-go="home">🏠 처음으로</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- [화면 4] 처방전 보관함 -->
+      <section class="screen" id="screen-archive">
+        <div class="page-title"><h2>📁 처방전 보관함</h2><p>저장한 처방전을 언제든 다시 꺼내 볼 수 있어요.</p></div>
+        <div id="archiveDemo"></div>
+        <div class="saved-list" id="savedList"></div>
+      </section>
+
+      <!-- [화면 5] 감정 기록 및 통계 -->
+      <section class="screen" id="screen-stats">
+        <div class="page-title"><h2>📊 감정 기록</h2><p>처방을 받을 때마다 그날의 기분이 자동으로 기록돼요.</p></div>
+        <div id="statsDemo"></div>
+        <div class="stat-cards" id="statCards"></div>
+        <div class="insight" id="insight"></div>
+        <div class="panel">
+          <h3>일주일 감정 변화 <small>막대 = 감정 강도</small></h3>
+          <div class="chart" id="chart"></div>
+          <div class="chart-x" id="chartX"></div>
+        </div>
+        <div class="panel">
+          <h3>이번 주 감정 분포 <small id="distTotal"></small></h3>
+          <div class="dist" id="dist"></div>
+        </div>
+        <div class="panel">
+          <h3>날짜별 기록 <small>최근 순</small></h3>
+          <div class="log" id="log"></div>
+        </div>
+      </section>
+
+      <div class="credit">V1 · 기획: 이서진 · 기획서 프롬프트로 제작</div>
+    </div>
+
+    <!-- 하단 탭 -->
+    <nav class="tabbar">
+      <button class="tab on" data-tab="home"><span class="i">💊</span>처방받기</button>
+      <button class="tab" data-tab="archive"><span class="i">📁</span><span>보관함<span class="badge" id="savedBadge" hidden></span></span></button>
+      <button class="tab" data-tab="stats"><span class="i">📊</span>감정 기록</button>
+    </nav>
+
+    <!-- 조제 중 로딩 -->
+    <div class="loading" id="loading">
+      <div class="capsule"><span></span><span></span></div>
+      <p>마음약국에서 조제 중이에요…</p>
+      <small id="loadingSub">오늘의 나에게 맞는 처방을 고르는 중</small>
+    </div>
+
+    <!-- 보관함 상세 모달 -->
+    <div class="modal" id="modal">
+      <div class="sheet" id="sheet">
+        <div class="sheet-handle"></div>
+        <div id="modalRx"></div>
+        <div class="btn-row">
+          <button class="btn ghost" id="modalDel">🗑️ 삭제</button>
+          <button class="btn" id="modalClose">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </main>
+</div>
+
+<script>
+/* =========================================================
+   [1] 데이터: 감정별 처방 재료 (위로 문구 · 음악 · 영화 · 행동)
+   - 음악과 영화는 모두 실제로 있는 작품입니다.
+   ========================================================= */
+const EMOTIONS = [
+  { id:"happy", name:"행복", emoji:"😊", color:"#FFE7A3", deep:"#F2B83A", desc:"마음이 반짝반짝", heavy:false,
+    diag:"기분 좋은 에너지가 넘치는 상태",
+    quotes:["지금 웃고 있는 이 순간을 꼭 기억해 두세요. 힘든 날 꺼내 먹을 비상약이 될 거예요.",
+            "행복은 거창하지 않아요. 오늘 같은 하루가 차곡차곡 쌓여 만들어지는 거예요.",
+            "좋은 일이 저절로 생긴 게 아니라, 당신이 좋은 하루를 만든 거예요."],
+    songs:[{t:"여행",a:"볼빨간사춘기"},{t:"Happy",a:"Pharrell Williams"},{t:"빨간 맛",a:"레드벨벳"},{t:"Walking on Sunshine",a:"Katrina and the Waves"}],
+    movies:[{t:"어바웃 타임",y:2013,why:"평범한 하루가 얼마나 소중한지 다시 느끼게 해 주는 영화"},
+            {t:"월터의 상상은 현실이 된다",y:2013,why:"좋은 기분을 작은 모험으로 이어 가고 싶을 때"}],
+    actions:["오늘 행복했던 순간 3가지를 메모장에 적어 두기","고마운 사람에게 짧은 감사 메시지 보내기","지금 하늘 사진 한 장 찍어 두기"],
+    dose:"1일 1회, 기분 좋은 순간마다 깊게 숨 한 번 쉬며 천천히 음미하세요.",
+    insight:"좋은 기분이 많았던 한 주예요! 무엇이 나를 웃게 했는지 기억해 두면 힘든 날 큰 힘이 돼요." },
+
+  { id:"flutter", name:"설렘", emoji:"🥰", color:"#FFD1E3", deep:"#F08BB6", desc:"두근두근 몽글몽글", heavy:false,
+    diag:"새로운 기대감에 마음이 들뜬 상태",
+    quotes:["두근거림은 마음이 살아 있다는 신호예요. 마음껏 설레도 괜찮아요.",
+            "기대되는 일이 있다는 건, 오늘을 즐겁게 보낼 이유가 하나 더 생긴 거예요.",
+            "설렘은 유통기한이 짧아요. 지금 이 기분을 충분히 즐기세요!"],
+    songs:[{t:"우주를 줄게",a:"볼빨간사춘기"},{t:"좋은 날",a:"아이유"},{t:"모든 날, 모든 순간",a:"폴킴"},{t:"Love Story",a:"Taylor Swift"}],
+    movies:[{t:"노팅 힐",y:1999,why:"평범한 일상에 찾아온 특별한 만남의 두근거림"},
+            {t:"라라랜드",y:2016,why:"꿈과 사랑 앞에서 설레는 마음을 음악으로 담은 영화"}],
+    actions:["설레는 그 일을 위해 오늘 할 수 있는 작은 준비 하나 하기","좋아하는 옷을 입고 셀카 한 장 남기기","지금 기분을 한 문장 일기로 남기기"],
+    dose:"1일 무제한 복용 가능. 단, 너무 들떠 잠 못 들지 않도록 자기 전 따뜻한 물 한 잔.",
+    insight:"설레는 일이 많은 한 주였네요. 그 두근거림을 계획으로 바꿔 보면 더 오래 즐길 수 있어요." },
+
+  { id:"hope", name:"희망", emoji:"🌱", color:"#CDEFD9", deep:"#6CC79A", desc:"조금씩 피어나는 중", heavy:false,
+    diag:"앞으로 나아갈 힘이 자라나는 상태",
+    quotes:["작은 새싹도 결국 나무가 돼요. 지금의 한 걸음이면 충분해요.",
+            "오늘 품은 희망이 내일의 당신을 원하는 곳으로 데려다줄 거예요.",
+            "조금 늦어도 괜찮아요. 방향만 맞으면 결국 도착해요."],
+    songs:[{t:"나는 나비",a:"YB (윤도현밴드)"},{t:"봄날",a:"방탄소년단"},{t:"Don't Stop Believin'",a:"Journey"},{t:"한 페이지가 될 수 있게",a:"DAY6"}],
+    movies:[{t:"쇼생크 탈출",y:1994,why:"희망을 끝까지 놓지 않는 사람의 이야기"},
+            {t:"히든 피겨스",y:2016,why:"편견을 넘어 꿈을 이뤄 낸 세 여성의 실화"}],
+    actions:["이루고 싶은 목표를 포스트잇에 적어 책상에 붙이기","목표를 위한 10분짜리 일을 지금 바로 시작하기","1년 뒤의 나에게 짧은 편지 쓰기"],
+    dose:"1일 1회 아침, 오늘의 목표 한 줄과 함께 복용하세요.",
+    insight:"희망이 자라는 한 주였어요. 지금의 마음을 작은 목표로 적어 두면 더 단단해져요." },
+
+  { id:"sad", name:"우울", emoji:"🌧️", color:"#CFE0FF", deep:"#7EA6EC", desc:"마음에 비가 내려요", heavy:true,
+    diag:"마음 에너지가 잠시 낮아진 상태",
+    quotes:["오늘은 잘하지 않아도 괜찮아요. 버텨 낸 것만으로도 충분히 잘했어요.",
+            "비 오는 날이 있어야 무지개도 떠요. 이 시간도 분명 지나갈 거예요.",
+            "당신이 느끼는 슬픔은 약함이 아니라, 그만큼 진심이었다는 뜻이에요."],
+    songs:[{t:"밤편지",a:"아이유"},{t:"Feel Special",a:"TWICE"},{t:"Fix You",a:"Coldplay"},{t:"한숨",a:"이하이"}],
+    movies:[{t:"인사이드 아웃",y:2015,why:"슬픔도 꼭 필요한 감정이라는 걸 알려 주는 영화"},
+            {t:"패딩턴",y:2014,why:"작은 친절이 마음을 따뜻하게 녹여 주는 영화"}],
+    actions:["창문을 열고 5분 동안 바깥 공기 마시기","따뜻한 물로 샤워하고 좋아하는 잠옷 입기","믿을 수 있는 사람에게 '나 요즘 좀 힘들어' 말해 보기"],
+    dose:"식후 30분, 따뜻한 음료와 함께 노래 한 곡씩 천천히 복용하세요.",
+    insight:"마음이 무거운 날이 있었네요. 혼자 견디기보다 가까운 사람이나 상담센터와 나눠 보세요." },
+
+  { id:"anxious", name:"불안", emoji:"😟", color:"#E1D8FF", deep:"#9D88F5", desc:"마음이 조마조마", heavy:true,
+    diag:"걱정이 앞서 마음이 긴장한 상태",
+    quotes:["지금 걱정하는 일의 대부분은 일어나지 않아요. 혹시 일어나더라도 당신은 해낼 거예요.",
+            "숨을 4초 들이마시고, 4초 멈추고, 6초 내쉬어 보세요. 몸이 먼저 괜찮아질 거예요.",
+            "모든 걸 다 통제하지 않아도 괜찮아요. 지금 할 수 있는 한 가지만 하면 돼요."],
+    songs:[{t:"Love poem",a:"아이유"},{t:"걱정말아요 그대",a:"이적"},{t:"Three Little Birds",a:"Bob Marley & The Wailers"},{t:"Answer : Love Myself",a:"방탄소년단"}],
+    movies:[{t:"소울",y:2020,why:"대단한 목적이 없어도 삶은 충분히 아름답다는 이야기"},
+            {t:"굿 윌 헌팅",y:1997,why:"마음의 벽을 조금씩 허물어 가는 따뜻한 위로"}],
+    actions:["걱정을 종이에 모두 적고, 지금 할 수 있는 것에만 동그라미 치기","4-4-6 호흡을 5번 반복하기","할 일을 딱 하나만 골라 15분만 해 보기"],
+    dose:"불안이 올라올 때마다 1회, 4-4-6 호흡과 함께 복용하세요.",
+    insight:"걱정이 많았던 한 주예요. 시험·과제처럼 정해진 일이라면 '오늘 할 한 가지'로 쪼개 보세요." },
+
+  { id:"angry", name:"분노", emoji:"😤", color:"#FFD6C9", deep:"#F59A7E", desc:"속이 부글부글", heavy:false,
+    diag:"참아 온 감정이 끓어오르는 상태",
+    quotes:["화가 나는 건 당연해요. 그만큼 지키고 싶은 소중한 게 있다는 뜻이니까요.",
+            "지금 바로 답장하지 않아도 돼요. 10분 뒤의 내가 더 현명한 답을 줄 거예요.",
+            "화는 꾹 참는 것보다 안전하게 흘려보내는 게 중요해요."],
+    songs:[{t:"Believer",a:"Imagine Dragons"},{t:"Shake It Off",a:"Taylor Swift"},{t:"뚜두뚜두 (DDU-DU DDU-DU)",a:"BLACKPINK"},{t:"Not Today",a:"방탄소년단"}],
+    movies:[{t:"쿵푸팬더",y:2008,why:"마음의 평화를 찾아가는 포의 유쾌한 성장기"},
+            {t:"주토피아",y:2016,why:"편견과 억울함을 유쾌하게 넘어서는 이야기"}],
+    actions:["빠른 걸음으로 15분 걷거나 계단 오르기","하고 싶은 말을 '보내지 않을 메모'에 전부 적어 보기","찬물로 세수하고 물 한 컵 천천히 마시기"],
+    dose:"화가 날 때 즉시 1회. 복용 후 10분간 메시지 전송 금지!",
+    insight:"화가 나는 일이 있었군요. 몸을 움직이면 분노 에너지가 훨씬 빨리 가라앉아요." },
+
+  { id:"tired", name:"피곤함", emoji:"😴", color:"#E9E3F0", deep:"#B4A6C8", desc:"배터리 5% 남음", heavy:false,
+    diag:"몸과 마음의 배터리가 방전 직전인 상태",
+    quotes:["쉬는 것도 실력이에요. 오늘은 충전하는 날로 정해요.",
+            "당신은 기계가 아니에요. 잠깐 멈춰도 아무 일도 일어나지 않아요.",
+            "지금까지 정말 열심히 달려왔어요. 잠깐 앉아서 쉬어도 돼요."],
+    songs:[{t:"무릎",a:"아이유"},{t:"Square (2017)",a:"백예린"},{t:"Don't Know Why",a:"Norah Jones"},{t:"Banana Pancakes",a:"Jack Johnson"}],
+    movies:[{t:"리틀 포레스트",y:2018,why:"바쁜 일상을 멈추고 나를 돌보는 시간"},
+            {t:"카모메 식당",y:2006,why:"느릿느릿한 하루가 주는 편안한 쉼"}],
+    actions:["오늘은 평소보다 30분 일찍 잠자리에 들기","휴대폰 내려놓고 눈 감고 5분 쉬기","따뜻한 차나 꿀물 한 잔 마시기"],
+    dose:"취침 30분 전 1회, 화면 밝기를 낮추고 복용하세요.",
+    insight:"피곤한 날이 많았던 한 주예요. 수면 시간을 조금만 늘려도 기분이 확 달라질 수 있어요." },
+
+  { id:"lonely", name:"외로움", emoji:"🥺", color:"#D6DEF7", deep:"#8C9EE0", desc:"마음 한쪽이 텅", heavy:true,
+    diag:"누군가의 온기가 필요한 상태",
+    quotes:["혼자라고 느껴질 때도, 당신을 생각하는 누군가는 분명히 있어요.",
+            "외로움은 당신이 사람을 소중히 여긴다는 증거예요.",
+            "오늘은 내가 나의 가장 친한 친구가 되어 줄 차례예요."],
+    songs:[{t:"Count on Me",a:"Bruno Mars"},{t:"서른 즈음에",a:"김광석"},{t:"나의 사춘기에게",a:"볼빨간사춘기"},{t:"뜨거운 여름밤은 가고 남은 건 볼품없지만",a:"잔나비"}],
+    movies:[{t:"업",y:2009,why:"뜻밖의 친구가 외로운 하루를 바꿔 놓는 이야기"},
+            {t:"센과 치히로의 행방불명",y:2001,why:"낯선 곳에서 버티며 소중한 인연을 만나는 이야기"}],
+    actions:["오랫동안 연락 못 한 친구에게 안부 메시지 보내기","사람이 있는 카페나 도서관에서 1시간 보내기","가족에게 짧게 전화 걸어 보기"],
+    dose:"1일 1회, 누군가에게 먼저 '잘 지내?' 한마디와 함께 복용하세요.",
+    insight:"외로운 마음이 느껴진 한 주예요. 먼저 건네는 짧은 안부 하나가 생각보다 큰 힘이 돼요." }
+];
+
+// 기타는 특정 감정으로 추측하지 않고 편안한 기본 처방을 제공해요.
+EMOTIONS.push({
+  id:"other", name:"기타", emoji:"✍️", color:"#E4DEF8", deep:"#9D88D8", desc:"내 기분을 직접 적을래요", heavy:false,
+  diag:"내 말로 마음을 표현하는 시간",
+  quotes:["한 단어로 설명하기 어려운 마음도 괜찮아요. 지금 느끼는 그대로 적어 보세요.","여러 감정이 함께 있어도 괜찮아요. 오늘의 마음을 천천히 살펴봐 주세요."],
+  songs:[EMOTIONS[3].songs[0],EMOTIONS[6].songs[1],EMOTIONS[4].songs[2],EMOTIONS[7].songs[0]],
+  movies:[EMOTIONS[6].movies[0],EMOTIONS[4].movies[0]],
+  actions:["지금 마음에 떠오르는 말을 한 문장으로 적어 보기","편안한 자세로 앉아 물 한 컵을 천천히 마시기"],
+  dose:"오늘 내 속도에 맞춰, 편안한 공간에서 천천히 음미하세요.",
+  insight:"한 단어로 설명하기 어려운 마음도 기록해 두면 나를 이해하는 데 도움이 돼요. 직접 적은 기분은 기록 목록에서 다시 볼 수 있어요."
+});
+
+// 곡명과 가수를 확인한 직접 연결 주소예요. 검색 페이지를 거치지 않아요.
+const SONG_LINKS = new Map([
+  ["여행|볼빨간사춘기", {youtube:"xRbPAVnqtcs",melon:"31093710"}],
+  ["Happy|Pharrell Williams", {youtube:"y6Sxv-sUYtM",melon:"4374667"}],
+  ["빨간 맛|레드벨벳", {youtube:"WyiIGEHQP8o",melon:"30512671"}],
+  ["Walking on Sunshine|Katrina and the Waves", {youtube:"iPUmE-tne5U",melon:"112857906"}],
+  ["우주를 줄게|볼빨간사춘기", {youtube:"9U8uA702xrE",melon:"9620469"}],
+  ["좋은 날|아이유", {youtube:"jeqdYqsrsA0",melon:"3051244"}],
+  ["모든 날, 모든 순간|폴킴", {youtube:"1q_t6RNuH8c",melon:"30962526"}],
+  ["Love Story|Taylor Swift", {youtube:"8xg3vE8Ie_E",melon:"2030698"}],
+  ["나는 나비|YB (윤도현밴드)", {youtube:"UTg9wf1HGI8",melon:"1357461"}],
+  ["봄날|방탄소년단", {youtube:"xEeFrLSkMm8",melon:"30244931"}],
+  ["Don't Stop Believin'|Journey", {youtube:"1k8craCGpgs",melon:"258957"}],
+  ["한 페이지가 될 수 있게|DAY6", {youtube:"vnS_jn2uibs",melon:"31927275"}],
+  ["밤편지|아이유", {youtube:"BzYnNdJhZQw",melon:"30314784"}],
+  ["Feel Special|TWICE", {youtube:"3ymwOvzhwHs",melon:"32057802"}],
+  ["Fix You|Coldplay", {youtube:"k4V3Mo61fJM",melon:"842115"}],
+  ["한숨|이하이", {youtube:"5iSlfF8TQ9k",melon:"8086947"}],
+  ["Love poem|아이유", {youtube:"iOKRYIMhaDk",melon:"32143487"}],
+  ["걱정말아요 그대|이적", {youtube:"Dic27EnDDls",melon:"7921208"}],
+  ["Three Little Birds|Bob Marley & The Wailers", {youtube:"HNBCVM4KbUM",melon:"106732653"}],
+  ["Answer : Love Myself|방탄소년단", {youtube:"9mwRYgMmSGE",melon:"31266291"}],
+  ["Believer|Imagine Dragons", {youtube:"7wtfhZwyrcc",melon:"30227238"}],
+  ["Shake It Off|Taylor Swift", {youtube:"nfWlot6h_JM",melon:"5433712"}],
+  ["뚜두뚜두 (DDU-DU DDU-DU)|BLACKPINK", {youtube:"IHNzOHi8sJs",melon:"31131273"}],
+  ["Not Today|방탄소년단", {youtube:"9DwzBICPhdM",melon:"30244932"}],
+  ["무릎|아이유", {youtube:"SfeaTW4bcAw",melon:"7896511"}],
+  ["Square (2017)|백예린", {youtube:"4iFP_wd6QU8",melon:"32243273"}],
+  ["Don't Know Why|Norah Jones", {youtube:"tO4dxvguQDk",melon:"288419"}],
+  ["Banana Pancakes|Jack Johnson", {youtube:"tH5Q9-M6t8c",melon:"838125",note:"공식 라이브 영상"}],
+  ["Count on Me|Bruno Mars", {youtube:"6k8cpUkKK4c",melon:"3146169"}],
+  ["서른 즈음에|김광석", {youtube:"mnh3X3wzpYs",melon:"1047561"}],
+  ["나의 사춘기에게|볼빨간사춘기", {youtube:"yH2avtBbG6Y",melon:"30657311"}],
+  ["뜨거운 여름밤은 가고 남은 건 볼품없지만|잔나비", {youtube:"f5wCZ0-3Eos",melon:"8298724"}]
+]);
+
+// 해외 작품은 번역명 대신 원어로 표시해요.
+// 제목과 연도를 함께 확인하여 한국 영화·동명 작품은 그대로 두고,
+// 이미 보관한 처방전도 저장 내용을 바꾸지 않고 같은 방식으로 표시해요.
+const ORIGINAL_MOVIE_TITLES = new Map([
+  ["어바웃 타임|2013", {title:"About Time", lang:"en"}],
+  ["월터의 상상은 현실이 된다|2013", {title:"The Secret Life of Walter Mitty", lang:"en"}],
+  ["노팅 힐|1999", {title:"Notting Hill", lang:"en"}],
+  ["라라랜드|2016", {title:"La La Land", lang:"en"}],
+  ["쇼생크 탈출|1994", {title:"The Shawshank Redemption", lang:"en"}],
+  ["히든 피겨스|2016", {title:"Hidden Figures", lang:"en"}],
+  ["인사이드 아웃|2015", {title:"Inside Out", lang:"en"}],
+  ["패딩턴|2014", {title:"Paddington", lang:"en"}],
+  ["소울|2020", {title:"Soul", lang:"en"}],
+  ["굿 윌 헌팅|1997", {title:"Good Will Hunting", lang:"en"}],
+  ["쿵푸팬더|2008", {title:"Kung Fu Panda", lang:"en"}],
+  ["주토피아|2016", {title:"Zootopia", lang:"en"}],
+  ["카모메 식당|2006", {title:"かもめ食堂", lang:"ja"}],
+  ["업|2009", {title:"Up", lang:"en"}],
+  ["센과 치히로의 행방불명|2001", {title:"千と千尋の神隠し", lang:"ja"}]
+]);
+function movieTitleHTML(movie){
+  const original = ORIGINAL_MOVIE_TITLES.get(movie.t + "|" + movie.y);
+  return original
+    ? `<span lang="${original.lang}" translate="no" class="notranslate">${escapeHtml(original.title)}</span>`
+    : `<span translate="no" class="notranslate">${escapeHtml(movie.t)}</span>`;
+}
+
+// 감정 강도 1~5 이름
+const LEVELS = ["살짝","조금","보통","꽤 많이","아주 많이"];
+
+// Q2: 감정별 질문과 선택지. 필요한 경우 답에 맞는 작은 행동도 함께 제안해요.
+const MOOD_QUESTIONS = {
+  other: {question:"지금 마음을 어떻게 돌보고 싶나요?", options:[
+    {id:"understand",label:"📝 내 마음을 알아보고 싶어요",action:"지금 마음에 떠오르는 단어 세 가지를 적어 보기"},
+    {id:"pause",label:"☁️ 잠시 쉬어 가고 싶어요",action:"해야 할 일을 잠시 내려놓고 편안하게 5분 쉬기"},
+    {id:"company",label:"🤝 누군가와 나누고 싶어요",action:"믿을 수 있는 사람에게 지금 마음을 한 문장으로 전하기"}]},
+  happy: {question:"오늘의 행복을 어떻게 간직하고 싶나요?", options:[
+    {id:"share",label:"💌 누군가와 나누고 싶어요",action:"오늘 기뻤던 일을 소중한 사람에게 한 가지 이야기하기"},
+    {id:"record",label:"📷 기록으로 남기고 싶어요",action:"오늘 행복했던 순간을 사진이나 한 문장으로 남기기"},
+    {id:"enjoy",label:"🌼 혼자 천천히 즐기고 싶어요",action:"좋아하는 공간에서 행복한 순간을 5분 동안 천천히 음미하기"}]},
+  flutter: {question:"지금 무엇 때문에 마음이 설레나요?", options:[
+    {id:"person",label:"💗 만나고 싶은 사람이 있어요",action:"만나고 싶은 사람에게 전하고 싶은 말을 한 줄 적어 보기"},
+    {id:"challenge",label:"✨ 새로운 시작을 앞두고 있어요",action:"새로운 시작을 위해 오늘 할 수 있는 작은 준비 하나 하기"},
+    {id:"plan",label:"🎈 기대되는 약속이 있어요",action:"기대되는 약속을 달력에 적고 준비할 것 하나 챙기기"}]},
+  hope: {question:"바라는 일에 얼마나 가까워진 것 같나요?", options:[
+    {id:"start",label:"🌱 이제 시작하려고 해요",action:"바라는 일을 향해 오늘 할 수 있는 가장 작은 첫걸음 적기"},
+    {id:"progress",label:"👣 조금씩 나아가고 있어요",action:"최근 해낸 일 하나를 적고 다음 한 걸음 정하기"},
+    {id:"stuck",label:"🧭 잠시 멈춰 있는 느낌이에요",action:"목표를 10분 안에 할 수 있는 일 하나로 작게 나눠 보기"}]},
+  sad: {question:"마음이 가라앉을 때 주로 어떻게 지내나요?", options:[
+    {id:"alone",label:"🫧 혼자 조용히 지내요",action:"조용한 곳에서 지금 마음을 한 문장으로 적어 보기"},
+    {id:"talk",label:"🤝 누군가에게 이야기해요",action:"편하게 이야기할 수 있는 사람에게 짧은 안부 보내기"},
+    {id:"hard",label:"☁️ 아무것도 하기 어려워요",action:"해야 할 일을 잠시 내려놓고 물 한 모금 천천히 마시기"}]},
+  anxious: {question:"지금 어떤 걱정이 가장 크게 느껴지나요?", options:[
+    {id:"future",label:"🔮 아직 일어나지 않은 일이요",action:"걱정 중 지금 할 수 있는 일 한 가지만 골라 적기"},
+    {id:"task",label:"📋 해야 할 일이 많아요",action:"할 일을 적고 가장 작은 일 하나만 골라 10분 시작하기"},
+    {id:"unclear",label:"🌫️ 이유를 잘 모르겠어요",action:"편안히 앉아 주변에서 보이는 것 다섯 가지 천천히 찾아보기"}]},
+  angry: {question:"지금 화가 날 때 가장 하고 싶은 건 뭔가요?", options:[
+    {id:"speak",label:"💬 하고 싶은 말을 쏟아내고 싶어요",action:"하고 싶은 말을 보내지 않을 메모에 적고 10분 뒤 다시 읽기"},
+    {id:"move",label:"🚶 몸을 움직이고 싶어요",action:"안전한 곳에서 빠른 걸음으로 10분 걷기"},
+    {id:"space",label:"🍃 잠시 거리를 두고 싶어요",action:"상황에서 잠시 벗어나 물 한 컵을 천천히 마시기"}]},
+  tired: {question:"어젯밤 잠은 어땠나요?", options:[
+    {id:"good",label:"😌 푹 잤어요"},
+    {id:"soso",label:"🙂 그럭저럭 잤어요"},
+    {id:"bad",label:"🥱 거의 못 잤어요",action:"오늘은 평소보다 30분 일찍 잠자리에 들 준비하기"}]},
+  lonely: {question:"지금 어떤 방식의 연결이 편할 것 같나요?", options:[
+    {id:"talk",label:"☎️ 가까운 사람과 이야기하고 싶어요",action:"편하게 이야기할 수 있는 사람에게 짧게 전화하거나 안부 보내기"},
+    {id:"company",label:"☕ 누군가 곁에 있으면 좋겠어요",action:"부담 없이 머물 수 있는 카페나 도서관에서 잠시 시간 보내기"},
+    {id:"myself",label:"🧸 오늘은 나부터 돌보고 싶어요",action:"나에게 다정한 말 한 문장을 적고 좋아하는 간식 챙기기"}]}
+};
+// 첫 문항은 감정별로 유지하고, 각 문항은 기본 9개와 기타 1개로 구성해요.
+const EXTRA_MOOD_OPTIONS = {
+  happy:["감사한 마음을 전하고 싶어요","나에게 작은 선물을 주고 싶어요","좋아하는 일에 힘을 쓰고 싶어요","오늘을 일기로 남기고 싶어요","다음의 나에게 편지를 쓰고 싶어요","아직 어떻게 간직할지 모르겠어요"],
+  flutter:["기다리던 여행을 앞두고 있어요","새로운 배움을 시작해요","좋아하는 일을 하게 됐어요","오랫동안 바란 소식을 들었어요","일상 속 작은 변화가 생겼어요","이유 없이 두근거려요"],
+  hope:["어디서 시작할지 찾고 있어요","작은 계획을 세웠어요","첫걸음을 이미 내디뎠어요","함께할 사람을 찾고 있어요","거의 다 왔다고 느껴져요","아직 얼마나 왔는지 모르겠어요"],
+  sad:["음악을 들으며 마음을 달래요","눈물이 나면 울기도 해요","잠을 자거나 누워 있어요","산책하며 생각을 정리해요","평소처럼 할 일을 하려고 해요","어떻게 지내야 할지 모르겠어요"],
+  anxious:["사람들과의 관계가 신경 쓰여요","결정을 내려야 해서 걱정돼요","실수한 일이 계속 떠올라요","몸 상태가 신경 쓰여요","새로운 환경이 낯설어요","시간에 쫓기는 느낌이에요"],
+  angry:["왜 화가 났는지 정리하고 싶어요","내 마음을 이해받고 싶어요","문제를 차분하게 해결하고 싶어요","믿을 만한 사람에게 말하고 싶어요","조용히 숨을 고르고 싶어요","아직 뭘 하고 싶은지 모르겠어요"],
+  tired:["자다가 여러 번 깼어요","잠들기까지 오래 걸렸어요","너무 오래 잔 것 같아요","꿈을 많이 꿨어요","평소보다 늦게 잠들었어요","얼마나 잤는지 잘 모르겠어요"],
+  lonely:["친구와 가볍게 만나고 싶어요","가족과 시간을 보내고 싶어요","같은 취미를 가진 사람을 만나고 싶어요","말없이 함께 있어 주면 좋겠어요","반려동물과 시간을 보내고 싶어요","어떤 연결이 편할지 아직 모르겠어요"],
+  other:["몸을 가볍게 움직이고 싶어요","좋아하는 일에 집중하고 싶어요","생각을 글로 정리하고 싶어요","편안한 음악을 듣고 싶어요","새로운 자극을 만나고 싶어요","아직 무엇이 좋을지 모르겠어요"]
+};
+// 술 없이 즐길 수 있는, 감정별 구체적인 일상 활동이에요.
+const DAILY_ACTIVITIES = {
+  happy:["친구와 좋아하는 음식으로 기분 좋은 일 축하하기","노래방에서 신나는 노래 부르기","카페에서 좋아하는 디저트 즐기기","좋아하는 음악을 들으며 동네 산책하기","친구와 보드게임 한 판 즐기기","공원에서 가볍게 피크닉하기","오늘의 즐거운 순간을 사진으로 남기기","집에서 좋아하는 메뉴 만들어 먹기","좋은 소식을 소중한 사람과 나누기"],
+  flutter:["설레는 약속에 입고 갈 옷 골라 보기","분위기 좋은 카페에서 차 한 잔 즐기기","좋아하는 노래로 설렘 플레이리스트 만들기","가 보고 싶었던 동네 가볍게 구경하기","만나고 싶은 사람에게 안부 메시지 보내기","새로 시작할 취미의 체험 영상 찾아보기","산책하며 예쁜 풍경 사진 찍기","기대되는 하루의 계획을 다이어리에 꾸미기","좋아하는 향의 바디워시로 기분 전환하기"],
+  hope:["서점에서 관심 있던 분야의 책 구경하기","도전하고 싶던 취미를 짧게 체험하기","응원해 주는 친구와 식사하기","해 보고 싶은 일을 적으며 카페에서 시간 보내기","가벼운 산책을 하며 새로운 길 걸어 보기","관심 있는 전시나 공연 일정 찾아보기","작은 화분을 돌보며 새잎 살펴보기","좋아하는 음악과 함께 책상 정리하기","목표를 이룬 날 먹고 싶은 메뉴 정해 보기"],
+  sad:["집에서 좋아하는 영화 한 편 보기","편한 옷을 입고 잔잔한 음악 듣기","따뜻한 음식으로 한 끼 챙겨 먹기","부담 없이 이야기할 수 있는 친구와 통화하기","집 근처를 천천히 짧게 산책하기","좋아하는 차를 마시며 잠깐 쉬기","반려동물과 놀거나 귀여운 동물 영상 보기","부드러운 담요를 덮고 편하게 쉬기","좋아하는 그림이나 사진 모아 보기"],
+  anxious:["익숙한 동네 카페에서 잠깐 쉬기","집 근처의 익숙한 길 천천히 걷기","잔잔한 음악을 들으며 색칠하기","간단한 퍼즐이나 블록 맞추기","따뜻한 차를 마시며 창밖 바라보기","걱정을 메모장에 적고 잠시 덮어 두기","편안한 사람과 가벼운 일상 대화 나누기","좋아하는 책의 익숙한 부분 다시 읽기","주변 물건 한 칸만 정리하며 음악 듣기"],
+  angry:["노래방에서 좋아하는 노래 부르기","안전한 산책길에서 빠른 걸음으로 걷기","신나는 음악을 들으며 가볍게 춤추기","잠깐 자리를 옮겨 시원한 물 마시기","믿을 만한 친구와 속마음 나누기","보내지 않을 메모에 하고 싶은 말 적기","종이에 자유롭게 낙서하며 기분 풀기","가벼운 스트레칭으로 몸 움직이기","좋아하는 예능을 보며 잠시 쉬어 가기"],
+  tired:["편한 잠옷으로 갈아입고 쉬기","따뜻한 음식으로 간단하게 한 끼 먹기","잔잔한 음악을 틀고 소파에서 쉬기","오늘은 일찍 잠자리에 들 준비하기","따뜻한 물로 가볍게 샤워하기","화면을 내려놓고 잠깐 눈 쉬기","좋아하는 차 한 잔 천천히 마시기","짧고 편안한 영상 한 편 보기","쿠션에 기대어 가볍게 스트레칭하기"],
+  lonely:["친구에게 연락해 가볍게 식사 약속 잡기","가족과 전화로 오늘 있었던 일 나누기","사람이 있는 동네 카페에서 시간 보내기","관심 있는 취미 모임 일정 살펴보기","친구와 온라인 보드게임 즐기기","반려동물과 놀거나 동물 영상 보기","친구와 좋아하는 영화 함께 보기","가까운 사람에게 노래 한 곡 추천하기","동네 공원이나 도서관에 잠깐 다녀오기"],
+  other:["좋아하는 음료를 마시며 음악 듣기","집 근처를 가볍게 산책하기","카페에서 나만의 시간 보내기","좋아하는 영화나 예능 한 편 보기","간단한 요리를 만들어 먹기","친구와 가벼운 안부 나누기","그림 그리기나 색칠하기 즐기기","관심 있는 책을 보러 서점에 가기","편한 옷으로 갈아입고 쉬기"]
+};
+const COMMON_CHECK_QUESTIONS = [
+  {question:"이 기분은 언제부터 느껴졌나요?", labels:["방금 느끼기 시작했어요","오늘 아침부터예요","오늘 점심 무렵부터예요","오늘 오후부터예요","오늘 저녁부터예요","어제부터예요","며칠 전부터예요","일주일 이상 이어졌어요","언제부터인지 잘 모르겠어요"]},
+  {question:"이 기분의 계기에 가장 가까운 건 무엇인가요?", labels:["누군가와 있었던 일이요","일이나 공부에 관한 일이요","몸 상태나 컨디션이요","주변 환경의 변화예요","앞으로의 계획 때문이에요","지난 일이 떠올랐어요","작은 일상이 쌓였어요","여러 일이 겹쳤어요","특별한 계기는 모르겠어요"]},
+  {question:"지금 이 기분이 몸에는 어떻게 느껴지나요?", labels:["몸이 가볍게 느껴져요","몸이 무겁게 느껴져요","가슴이 두근거려요","힘이 조금 빠지는 느낌이에요","어깨나 몸에 힘이 들어가요","자꾸 웃음이 나요","눈물이 날 것 같아요","평온하고 편안해요","몸의 변화는 잘 모르겠어요"]},
+  {question:"이 기분이 지금 일상에 어떤 영향을 주나요?", labels:["하던 일에 집중이 잘돼요","집중하기가 조금 어려워요","사람들과 더 이야기하고 싶어요","평소보다 말수가 줄었어요","무엇이든 움직여 보고 싶어요","잠시 하던 일을 멈추고 싶어요","잠이나 휴식에 영향을 줘요","식사나 입맛에 영향을 줘요","평소와 큰 차이는 없어요"]},
+  {question:"지금 누구와 함께 있는 게 편할 것 같나요?", labels:["지금은 혼자가 편해요","가족과 함께하고 싶어요","친구와 함께하고 싶어요","연인과 함께하고 싶어요","동료나 함께 배우는 사람이 좋아요","반려동물과 함께하고 싶어요","상담할 수 있는 사람과 이야기하고 싶어요","편하게 대해 주는 사람이면 좋아요","아직 누구와 있을지 모르겠어요"]},
+  {question:"지금 편안하게 머물고 싶은 곳은 어디인가요?", labels:["익숙한 집이 좋아요","조용한 내 방이 좋아요","가볍게 걸을 수 있는 길이 좋아요","편안한 카페가 좋아요","책을 볼 수 있는 공간이 좋아요","나무가 있는 공원이 좋아요","물가나 바다가 보이는 곳이 좋아요","몸을 움직일 수 있는 곳이 좋아요","새로운 곳에 가 보고 싶어요"]},
+  {question:"지금 마음을 어떤 방법으로 표현하고 싶나요?", labels:["글로 적어 보고 싶어요","말로 이야기하고 싶어요","음악으로 표현하고 싶어요","그림이나 색으로 표현하고 싶어요","사진으로 남기고 싶어요","몸을 움직이며 표현하고 싶어요","숨을 고르며 느껴 보고 싶어요","가만히 마음을 바라보고 싶어요","아직 표현할 방법을 모르겠어요"]},
+  {question:"지금 나를 돌볼 시간을 얼마나 낼 수 있나요?", labels:["1분 정도는 낼 수 있어요","3분 정도는 괜찮아요","5분 정도는 괜찮아요","10분 정도는 괜찮아요","15분 정도는 괜찮아요","30분 정도 여유가 있어요","1시간 정도 여유가 있어요","오늘은 충분히 쉬어 갈 수 있어요","지금은 얼마나 낼 수 있을지 모르겠어요"]},
+  {question:"오늘은 어떤 활동으로 나를 챙겨 주고 싶나요?", useAsAction:true}
+];
+function getMoodQuestions(emoId){
+  const first = MOOD_QUESTIONS[emoId];
+  const options = [...first.options, ...EXTRA_MOOD_OPTIONS[emoId].map((label,i)=>({id:"extra-"+i,label}))];
+  return [{id:"mood", question:first.question, options}, ...COMMON_CHECK_QUESTIONS.map((q,i)=>({
+    id:"check-"+(i+2), question:q.question,
+    options:(q.useAsAction ? DAILY_ACTIVITIES[emoId] : q.labels).map((label,j)=>({id:"choice-"+j,label,...(q.useAsAction ? {action:label} : {})}))
+  }))];
+}
+const isCheckAnswered = response => !!response?.id && (response.id !== "other" || !!response.custom?.trim());
+function checkResponses(){ return state.answers || []; }
+function answeredCheckCount(){ return checkResponses().filter(isCheckAnswered).length; }
+
+// Q3: 기존 선택지에 직접 입력할 수 있는 기타를 추가해요.
+const NEEDS = [
+  {id:"comfort",label:"🤗 위로", extra:"좋아하는 영화나 드라마를 보며 편안한 시간 보내기"},
+  {id:"energy", label:"⚡ 에너지", extra:"신나는 플레이리스트를 틀고 가볍게 몸 움직이기"},
+  {id:"rest",   label:"☁️ 휴식", extra:"편한 옷으로 갈아입고 좋아하는 차 한 잔 즐기기"},
+  {id:"laugh",  label:"😆 웃음", extra:"재미있는 예능이나 코미디 영상 한 편 보기"},
+  {id:"other",  label:"✍️ 기타", extra:""}
+];
+
+const TIPS = [
+  "감정에는 정답이 없어요. 지금 느끼는 그대로 골라도 괜찮아요.",
+  "매일 기분을 기록하면 나만의 감정 패턴이 보이기 시작해요.",
+  "처방전은 보관함에 저장해 두고 비슷한 날 다시 꺼내 보세요."
+];
+
+/* =========================================================
+   [2] 상태 변수 + 저장소(localStorage, 실패해도 동작)
+   ========================================================= */
+const KEY_REC = "moodRx_records", KEY_SAVED = "moodRx_saved", KEY_SEED = "moodRx_seeded";
+const memoryStore = {};                       // localStorage를 못 쓸 때 대신 쓰는 임시 저장소
+function load(key, fallback){
+  try { const v = localStorage.getItem(key); if (v !== null) return JSON.parse(v); }
+  catch(e){ if (key in memoryStore) return memoryStore[key]; }
+  return key in memoryStore ? memoryStore[key] : fallback;
+}
+function save(key, value){
+  memoryStore[key] = value;
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch(e){}
+}
+
+let records = [];     // 감정 기록 [{id, dateKey, ts, emoId, intensity, demo}]
+let saved = [];       // 보관함에 저장한 처방전들
+let state = { emoId:null, customMood:"", intensity:3, questionIndex:0, answers:[], need:null, customNeed:"", memo:"" };
+let currentRx = null; // 지금 보고 있는 처방전
+let modalId = null;   // 모달에서 보고 있는 처방전 id
+
+/* =========================================================
+   [3] 함수들
+   ========================================================= */
+// --- 작은 도우미 함수 ---
+const $ = (id) => document.getElementById(id);
+const getEmo = (id) => EMOTIONS.find(e => e.id === id);
+const moodName = (entry) => entry.emoId === "other" && entry.customMood ? "기타 · " + entry.customMood : getEmo(entry.emoId).name;
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = (arr) => arr.slice().sort(() => Math.random() - 0.5);
+const DAYS = ["일","월","화","수","목","금","토"];
+function dateKey(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function prettyDate(d){ return d.getFullYear() + "." + String(d.getMonth()+1).padStart(2,"0") + "." + String(d.getDate()).padStart(2,"0") + " (" + DAYS[d.getDay()] + ")"; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function lastDays(n){ // 오늘 포함 최근 n일 날짜 배열 (과거 → 오늘)
+  const out = [];
+  for (let i = n - 1; i >= 0; i--){ const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate() - i); out.push(d); }
+  return out;
+}
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+// --- 처음 실행 시 예시 데이터 넣기 (지난 6일 기록 + 저장된 처방전 2장) ---
+function seedDemo(){
+  if (load(KEY_SEED, false)) return;
+  const plan = [["tired",4,"bad","rest"],["anxious",3,"soso","comfort"],["tired",3,"bad","rest"],["happy",4,"good","laugh"],["angry",2,"soso","energy"],["hope",4,"good","energy"]];
+  const days = lastDays(7).slice(0, 6);
+  plan.forEach(([emoId, intensity, sleep, need], i) => {
+    const d = days[i];
+    records.push({ id:uid(), dateKey:dateKey(d), ts:d.getTime(), emoId, intensity, demo:true });
+    if (emoId === "happy" || emoId === "hope"){
+      saved.unshift(Object.assign(buildRx({emoId, intensity, sleep, need, memo: emoId === "happy" ? "조별과제 발표 무사히 끝!" : ""}, d), {demo:true}));
+    }
+  });
+  save(KEY_REC, records); save(KEY_SAVED, saved); save(KEY_SEED, true);
+}
+function clearDemo(){
+  records = records.filter(r => !r.demo); saved = saved.filter(s => !s.demo);
+  save(KEY_REC, records); save(KEY_SAVED, saved);
+  renderAll(); toast("예시 기록을 지웠어요");
+}
+
+// --- 처방전 만들기: 선택한 감정 + 답변으로 재료를 골라 조합 ---
+function buildRx(input, when){
+  const emo = getEmo(input.emoId);
+  const d = when || new Date();
+  const need = NEEDS.find(n => n.id === input.need) || NEEDS[0];
+  const question = MOOD_QUESTIONS[emo.id];
+  const questions = getMoodQuestions(emo.id);
+  const responses = Array.isArray(input.answers) ? input.answers : [];
+  const firstResponse = responses[0] || {id:input.answer,custom:input.customAnswer};
+  const answer = questions[0].options.find(o => o.id === firstResponse.id);
+  const customAnswer = firstResponse.id === "other" ? String(firstResponse.custom || "").trim().slice(0,80) : "";
+  const checkAnswers = questions.flatMap((q,i)=>{
+    const response = responses[i];
+    if (!isCheckAnswered(response)) return [];
+    const choice = q.options.find(o=>o.id===response.id);
+    if (!choice && response.id !== "other") return [];
+    return [{id:q.id,question:q.question,answerId:response.id,label:response.id === "other" ? "✍️ 기타 · " + String(response.custom).trim().slice(0,80) : choice.label}];
+  });
+  const chosenCare = questions[9].options.find(o=>o.id === responses[9]?.id);
+  const customNeed = need.id === "other" ? String(input.customNeed || "").trim().slice(0,80) : "";
+  const cautions = ["이 처방전은 기분 전환을 돕는 참고용이에요."];
+  if ((emo.id === "tired" && firstResponse.id === "bad") || input.sleep === "bad") cautions.push("수면 부족 체크됨 → 오늘 밤은 평소보다 30분 일찍 누워 주세요.");
+  if (input.intensity >= 4) cautions.push("감정이 강한 날이에요. 오늘은 스스로에게 평소보다 더 너그러워지세요.");
+  return {
+    id: uid(),
+    ts: d.getTime(),
+    date: prettyDate(d),
+    no: dateKey(d).replace(/-/g,"") + "-" + String(Math.floor(Math.random()*90)+10),
+    emoId: emo.id, intensity: input.intensity, sleep: input.sleep, need: need.id,
+    customMood: emo.id === "other" ? String(input.customMood || "").trim().slice(0,24) : "",
+    checkAnswer: firstResponse.id === "other" ? {question:question.question, label:"✍️ 기타 · " + customAnswer} : answer ? {question:question.question, label:answer.label} : null,
+    checkAnswers,
+    customAnswer,
+    customNeed,
+    memo: input.memo || "",
+    quote: pick(emo.quotes),
+    songs: shuffle(emo.songs).slice(0, 3),   // 4곡 중 3곡 랜덤
+    movie: pick(emo.movies),
+    action: responses[9]?.id === "other" && responses[9].custom?.trim() ? "내가 고른 활동: " + responses[9].custom.trim().slice(0,80) : chosenCare?.action || pick(DAILY_ACTIVITIES[emo.id]),
+    extra: need.id === "other" ? "내가 적은 필요: " + customNeed : need.extra, needLabel: need.label,
+    dose: emo.dose,
+    cautions,
+    care: emo.heavy || input.intensity === 5   // 마음이 많이 힘든 감정이면 상담 안내 표시
+  };
+}
+
+// --- 처방전 카드 HTML 그리기 ---
+function rxCardHTML(rx){
+  const emo = getEmo(rx.emoId);
+  const bars = [1,2,3,4,5].map(n => `<i class="${n <= rx.intensity ? "on" : ""}"></i>`).join("");
+  const songs = rx.songs.map(s => {
+    const link = SONG_LINKS.get(s.t + "|" + s.a);
+    const youtube = link ? "https://www.youtube.com/watch?v=" + link.youtube : null;
+    const melon = link ? "https://www.melon.com/song/detail.htm?songId=" + link.melon : null;
+    const name = escapeHtml(s.t + " · " + s.a);
+    if (!link) return `<li><span class="disc" aria-hidden="true"></span><div class="song-info"><b translate="no" class="notranslate">${escapeHtml(s.t)}</b><small translate="no" class="notranslate">${escapeHtml(s.a)}</small><p class="song-help">이 곡의 바로 듣기 링크는 아직 준비 중이에요.</p></div></li>`;
+    return `<li><span class="disc" aria-hidden="true"></span><div class="song-info">
+      <a class="song-title" href="${youtube}" target="_blank" rel="noopener noreferrer" aria-label="${name} 유튜브 영상 열기 (새 창)"><b translate="no" class="notranslate">${escapeHtml(s.t)}</b><small translate="no" class="notranslate">${escapeHtml(s.a)}</small></a>
+      ${link.note ? `<small>${escapeHtml(link.note)}</small>` : ""}
+      <div class="song-links"><a href="${youtube}" target="_blank" rel="noopener noreferrer" aria-label="${name} 유튜브 영상 열기 (새 창)">유튜브로 듣기 ↗</a><a href="${melon}" target="_blank" rel="noopener noreferrer" aria-label="${name} 멜론 곡 페이지 열기 (새 창)">멜론 곡 열기 ↗</a></div>
+    </div></li>`;
+  }).join("");
+  return `
+  <article class="rx" style="--c:${emo.color};--d:${emo.deep}">
+    <div class="rx-top">
+      <div><span class="rx-brand">MOOD PHARMACY · 마음약국</span><h3>기분 처방전</h3></div>
+      <div class="rx-symbol">℞</div>
+    </div>
+    <dl class="rx-meta">
+      <dt>환자명</dt><dd>오늘의 나</dd>
+      <dt>조제일</dt><dd>${rx.date}</dd>
+      <dt>처방번호</dt><dd>No. ${rx.no}</dd>
+    </dl>
+    <div class="rx-diag">
+      <div class="emo">${emo.emoji}</div>
+      <div><label>진단명</label><b>${escapeHtml(moodName(rx))} <span class="bar5">${bars}</span></b>
+      <p>${LEVELS[rx.intensity-1]} · ${emo.diag}</p></div>
+    </div>
+    ${rx.checkAnswers?.length ? `<div class="rx-sec"><h4>📝 오늘의 마음 체크</h4><details class="check-summary"><summary>마음 체크 답변 ${rx.checkAnswers.length}개 보기</summary><ol>${rx.checkAnswers.map(a=>`<li>${escapeHtml(a.question)}<span>${escapeHtml(a.label)}</span></li>`).join("")}</ol></details></div>` : rx.checkAnswer ? `<div class="rx-sec"><h4>📝 오늘의 마음 체크</h4><p class="check-answer">${escapeHtml(rx.checkAnswer.question)}<br><b>${escapeHtml(rx.checkAnswer.label)}</b></p></div>` : ""}
+    <div class="rx-sec"><h4>💬 위로 한 스푼</h4><p class="quote">${rx.quote}</p></div>
+    <div class="rx-sec"><h4>🎧 음악 처방 · 3곡</h4><p class="song-help">곡 제목을 누르면 해당 유튜브 영상이 바로 열려요. 멜론은 해당 곡 페이지로 연결돼요. 재생은 각 서비스의 이용 조건에 따라 달라요.</p><ul class="songs">${songs}</ul></div>
+    <div class="rx-sec"><h4>🎬 영화 처방</h4>
+      <div class="movie"><div class="ticket">🎬</div><div><b>${movieTitleHTML(rx.movie)}<small>${escapeHtml(rx.movie.y)}</small></b><p>${escapeHtml(rx.movie.why)}</p></div></div>
+    </div>
+    <div class="rx-sec"><h4>🌿 오늘의 작은 행동</h4>
+      <div class="todo">
+        <div><i>✅</i><span><small>오늘의 추천 활동</small>${escapeHtml(rx.action)}</span></div>
+        <div><i>➕</i><span><small>추가 처방 · ${escapeHtml(rx.needLabel)}</small>${escapeHtml(rx.extra)}</span></div>
+      </div>
+    </div>
+    <div class="dose"><b>💊 복용법</b> ${rx.dose}
+      <ul>${rx.cautions.map(c => `<li>${c}</li>`).join("")}</ul>
+    </div>
+    ${rx.memo ? `<div class="memo-line">✏️ 오늘의 한 줄 · “${escapeHtml(rx.memo)}”</div>` : ""}
+    ${rx.care ? `<div class="care"><span>💙</span><span>마음이 많이 힘들 땐 혼자 견디지 말고 <b>학교 학생상담센터</b>나 <b>자살예방 상담전화 109</b>(국번 없이 · 24시간)에 이야기해 보세요. 당신의 이야기를 들어 줄 사람이 있어요.</span></div>` : ""}
+    <div class="rx-foot">
+      <div><div class="barcode"></div><div class="barcode-num">${rx.no.replace("-","")}</div></div>
+      <div class="stamp">마음약국<br>조제완료<br>♥</div>
+    </div>
+  </article>`;
+}
+
+// --- 화면 전환 ---
+function showScreen(name){
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === "screen-" + name));
+  const tab = (name === "archive" || name === "stats") ? name : "home";
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === tab));
+  $("appBody").scrollTo({top:0, behavior:"auto"});
+  if (name === "archive") renderArchive();
+  if (name === "stats") renderStats();
+}
+
+// --- 홈: 감정 타일 + 주간 타임라인 ---
+function renderMoodGrid(){
+  $("moodGrid").innerHTML = EMOTIONS.map(e => `
+    <button class="mood" data-emo="${e.id}" style="--c:${e.color}">
+      <div class="emo">${e.emoji}</div><b>${e.name}</b><small>${e.desc}</small>
+    </button>`).join("");
+}
+function dayRecord(key){ // 그날의 마지막 기록
+  const list = records.filter(r => r.dateKey === key).sort((a,b) => a.ts - b.ts);
+  return list[list.length - 1];
+}
+function renderWeek(el){
+  const todayKey = dateKey(new Date());
+  el.innerHTML = lastDays(7).map(d => {
+    const r = dayRecord(dateKey(d)); const e = r && getEmo(r.emoId);
+    return `<div class="day ${dateKey(d) === todayKey ? "today" : ""}">
+      <small>${dateKey(d) === todayKey ? "오늘" : DAYS[d.getDay()]}</small>
+      <div class="dot ${e ? "on" : ""}" style="${e ? "background:" + e.color : ""}" title="${e ? escapeHtml(moodName(r)) : "기록 없음"}">${e ? e.emoji : ""}</div>
+      <div class="num">${d.getDate()}</div></div>`;
+  }).join("");
+}
+
+// --- 감정 체크 화면 ---
+function openCheck(emoId){
+  state = { emoId, customMood:"", intensity:3, questionIndex:0, answers:Array.from({length:10},()=>({id:null,custom:""})), need:null, customNeed:"", memo:"" };
+  const e = getEmo(emoId);
+  $("screen-check").style.setProperty("--c", e.color);
+  $("pickedBox").innerHTML = `<div class="emo">${e.emoji}</div><div><b>지금 나는 '${e.name}'</b><p>${e.desc} · 마음 체크 10문항을 천천히 살펴봐요.</p></div>`;
+  $("memo").value = ""; $("memoCount").textContent = "0";
+  $("otherNeed").value = "";
+  $("otherAnswer").value = "";
+  $("customMood").value = "";
+  $("customMoodBox").hidden = emoId !== "other";
+  $("customMood").required = emoId === "other";
+  renderCheck();
+  showScreen("check");
+}
+function renderCheck(){
+  $("levels").innerHTML = LEVELS.map((l, i) => `<button class="lv ${state.intensity === i+1 ? "on" : ""}" data-lv="${i+1}"><i>${i+1}</i><small>${l}</small></button>`).join("");
+  const question = getMoodQuestions(state.emoId)[state.questionIndex];
+  const response = state.answers[state.questionIndex];
+  $("questionPosition").textContent = getEmo(state.emoId).name + " · 마음 체크 " + (state.questionIndex+1) + " / 10";
+  $("questionNumber").textContent = "Q2-"+(state.questionIndex+1);
+  $("moodQuestion").textContent = question.question;
+  const options = [...question.options, {id:"other", label:"✍️ 기타"}];
+  $("answerChips").innerHTML = options.map(o => `<button class="chip ${response.id === o.id ? "on" : ""}" data-answer="${o.id}" aria-pressed="${response.id === o.id}">${escapeHtml(o.label)}</button>`).join("");
+  $("otherAnswerBox").hidden = response.id !== "other";
+  $("otherAnswer").required = response.id === "other";
+  $("otherAnswer").value = response.custom;
+  $("prevQuestion").disabled = state.questionIndex === 0;
+  $("nextQuestion").textContent = state.questionIndex === 9 ? "답변 완료 · Q3로" : "다음 질문 →";
+  $("needChips").innerHTML = NEEDS.map(n => `<button class="chip ${state.need === n.id ? "on" : ""}" data-need="${n.id}" aria-pressed="${state.need === n.id}">${n.label}</button>`).join("");
+  $("otherNeedBox").hidden = state.need !== "other";
+  $("otherNeed").required = state.need === "other";
+  updateIssueButton();
+}
+function updateIssueButton(){
+  const btn = $("issueBtn");
+  const count = answeredCheckCount();
+  $("questionCompleted").textContent = count + "개 답변했어요";
+  $("questionProgress").value = count;
+  $("nextQuestion").disabled = !isCheckAnswered(state.answers[state.questionIndex]);
+  const message = state.emoId === "other" && !state.customMood.trim() ? "지금 느끼는 기분을 적어 주세요" : count !== 10 ? "Q2 마음 체크를 마쳐 주세요 ("+count+"/10)" : !state.need ? "Q3에서 필요한 것을 골라 주세요" : state.need === "other" && !state.customNeed.trim() ? "Q3 기타에 필요한 것을 적어 주세요" : "";
+  btn.disabled = !!message;
+  btn.textContent = message || "💊 처방전 발급받기";
+}
+
+// --- 처방전 발급 (로딩 → 결과 + 감정 기록 자동 저장) ---
+function issueRx(isRetry){
+  if ((state.emoId === "other" && !state.customMood.trim()) || answeredCheckCount() !== 10 || !state.need || (state.need === "other" && !state.customNeed.trim())) return;
+  $("loading").classList.add("show");
+  $("loadingSub").textContent = isRetry ? "다른 재료로 다시 조제하는 중" : "오늘의 나에게 맞는 처방을 고르는 중";
+  setTimeout(() => {
+    currentRx = buildRx(state);
+    if (!isRetry){ // 감정 기록은 처음 발급할 때 한 번만
+      records.push({ id:uid(), dateKey:dateKey(new Date()), ts:Date.now(), emoId:state.emoId, customMood:state.emoId === "other" ? state.customMood.trim().slice(0,24) : "", intensity:state.intensity });
+      save(KEY_REC, records);
+    }
+    $("rxArea").innerHTML = rxCardHTML(currentRx);
+    updateSaveBtn();
+    $("loading").classList.remove("show");
+    showScreen("result");
+    renderWeeks();
+  }, 1300);
+}
+function updateSaveBtn(){
+  const isSaved = currentRx && saved.some(s => s.id === currentRx.id);
+  const b = $("saveBtn");
+  b.classList.toggle("saved", isSaved);
+  b.textContent = isSaved ? "✓ 보관함에 저장됐어요" : "💾 보관함에 저장하기";
+}
+function saveCurrent(){
+  if (!currentRx) return;
+  if (saved.some(s => s.id === currentRx.id)){ toast("이미 저장된 처방전이에요"); return; }
+  saved.unshift(currentRx); save(KEY_SAVED, saved);
+  updateSaveBtn(); renderBadge(); toast("📁 보관함에 저장했어요!");
+}
+
+// --- 보관함 ---
+function renderBadge(){
+  const b = $("savedBadge"); b.hidden = saved.length === 0; b.textContent = saved.length;
+}
+function demoNote(){
+  return records.some(r => r.demo) || saved.some(s => s.demo)
+    ? `<div class="demo-note"><span>💡 처음 보는 분을 위한 예시 기록이 들어 있어요</span><button data-clear-demo>지우기</button></div>` : "";
+}
+function renderArchive(){
+  $("archiveDemo").innerHTML = demoNote();
+  if (!saved.length){
+    $("savedList").innerHTML = `<div class="empty"><span class="big">📭</span>아직 저장한 처방전이 없어요.<br>처방을 받고 '보관함에 저장하기'를 눌러 보세요.</div>`;
+    return;
+  }
+  $("savedList").innerHTML = saved.map(rx => { const e = getEmo(rx.emoId); return `
+    <button class="saved-item" data-open="${rx.id}" style="--c:${e.color}">
+      <div class="emo">${e.emoji}</div>
+      <div style="min-width:0"><b>${escapeHtml(moodName(rx))} 처방전</b> <small>· 강도 ${rx.intensity}</small>
+        <p>“${rx.quote}”</p><small>${rx.date} · 🎧 ${rx.songs[0].t} 외 2곡</small></div>
+      <span class="arrow">›</span>
+    </button>`; }).join("");
+}
+function openModal(id){
+  const rx = saved.find(s => s.id === id); if (!rx) return;
+  modalId = id; $("modalRx").innerHTML = rxCardHTML(rx);
+  $("modal").classList.add("show"); $("sheet").scrollTop = 0;
+}
+function closeModal(){ $("modal").classList.remove("show"); modalId = null; }
+function deleteSaved(){
+  saved = saved.filter(s => s.id !== modalId); save(KEY_SAVED, saved);
+  closeModal(); renderArchive(); renderBadge(); updateSaveBtn(); toast("처방전을 삭제했어요");
+}
+
+// --- 감정 기록 및 통계 ---
+function renderStats(){
+  $("statsDemo").innerHTML = demoNote();
+  const days = lastDays(7);
+  const keys = days.map(dateKey);
+  const week = records.filter(r => keys.includes(r.dateKey));
+  const dayRecs = days.map(d => dayRecord(dateKey(d)));
+
+  // 요약 카드 3개
+  const avg = week.length ? (week.reduce((s, r) => s + r.intensity, 0) / week.length).toFixed(1) : "-";
+  const light = week.filter(r => r.emoId !== "other" && !getEmo(r.emoId).heavy).length;
+  $("statCards").innerHTML = `
+    <div class="stat"><b>${dayRecs.filter(Boolean).length}<small style="font-size:12px">/7일</small></b><small>기록한 날</small></div>
+    <div class="stat"><b>${avg}</b><small>평균 강도</small></div>
+    <div class="stat"><b>${week.length ? Math.round(light / week.length * 100) + "%" : "-"}</b><small>밝은 감정 비율</small></div>`;
+
+  // 감정별 횟수 (많은 순)
+  const counts = EMOTIONS.map(e => ({ e, n: week.filter(r => r.emoId === e.id).length })).filter(x => x.n).sort((a,b) => b.n - a.n);
+  const top = counts[0];
+  $("insight").innerHTML = top
+    ? `<span class="ico">${top.e.emoji}</span><div><b>이번 주 가장 많이 느낀 감정은 '${top.e.name}'이에요 (${top.n}번)</b><br>${top.e.insight}</div>`
+    : `<span class="ico">🌱</span><div><b>아직 이번 주 기록이 없어요</b><br>오늘 기분을 골라 첫 처방을 받아 보세요.</div>`;
+
+  // 7일 막대 차트 (높이 = 강도)
+  $("chart").innerHTML = dayRecs.map(r => {
+    const e = r && getEmo(r.emoId);
+    return `<div class="col">${e ? `<span class="v">${r.intensity}</span>` : ""}
+      <div class="b ${e ? "" : "none"}" style="height:0%;${e ? "--c:" + e.color + ";background:linear-gradient(180deg," + e.deep + "," + e.color + ")" : ""}" data-h="${e ? r.intensity * 18 : 4}"></div>
+      <span class="e">${e ? e.emoji : "·"}</span></div>`;
+  }).join("");
+  const todayKey = dateKey(new Date());
+  $("chartX").innerHTML = days.map(d => `<span class="${dateKey(d) === todayKey ? "t" : ""}">${dateKey(d) === todayKey ? "오늘" : DAYS[d.getDay()]}</span>`).join("");
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.querySelectorAll("#chart .b").forEach(b => b.style.height = b.dataset.h + "%");
+  }));
+
+  // 감정 분포
+  $("distTotal").textContent = "총 " + week.length + "번 기록";
+  const max = top ? top.n : 1;
+  $("dist").innerHTML = counts.length ? counts.map(x => `
+    <div class="dist-row" style="--d:${x.e.deep}"><span>${x.e.emoji} ${x.e.name}</span>
+      <div class="track"><div class="fill" style="width:${x.n / max * 100}%"></div></div><em>${x.n}</em></div>`).join("")
+    : `<div class="empty" style="padding:14px">기록이 쌓이면 여기에 분포가 나타나요.</div>`;
+  if (counts.some(x => x.e.id === "other")) $("dist").innerHTML += `<p class="song-help">직접 적은 기분은 기타로 묶어서 집계해요. 자세한 내용은 아래 기록에서 볼 수 있어요.</p>`;
+
+  // 날짜별 기록 목록
+  const all = records.slice().sort((a,b) => b.ts - a.ts).slice(0, 30);
+  $("log").innerHTML = all.length ? all.map(r => { const e = getEmo(r.emoId); const d = new Date(r.ts); return `
+    <div class="log-row" style="--c:${e.color}"><div class="emo">${e.emoji}</div>
+      <div style="min-width:0;overflow-wrap:anywhere"><b>${escapeHtml(moodName(r))}</b><small>${prettyDate(d)}${r.demo ? " · 예시" : ""}</small></div>
+      <span class="lvl">강도 ${r.intensity} · ${LEVELS[r.intensity-1]}</span>
+      <button class="del" data-del="${r.id}" title="기록 삭제">✕</button></div>`; }).join("")
+    : `<div class="empty" style="padding:14px">아직 기록이 없어요.</div>`;
+}
+function deleteRecord(id){
+  records = records.filter(r => r.id !== id); save(KEY_REC, records);
+  renderStats(); renderWeeks(); toast("기록을 삭제했어요");
+}
+
+function renderWeeks(){ renderWeek($("homeWeek")); renderWeek($("introWeek")); }
+function renderAll(){
+  renderWeeks(); renderBadge();
+  if ($("screen-archive").classList.contains("active")) renderArchive();
+  if ($("screen-stats").classList.contains("active")) renderStats();
+}
+
+/* =========================================================
+   [4] 시작 + 이벤트 연결
+   ========================================================= */
+function init(){
+  records = load(KEY_REC, []); saved = load(KEY_SAVED, []);
+  if (!Array.isArray(records)) records = [];
+  if (!Array.isArray(saved)) saved = [];
+  seedDemo();
+  $("todayPill").textContent = prettyDate(new Date()).slice(5);
+  $("dailyTip").textContent = TIPS[new Date().getDate() % TIPS.length];
+  renderMoodGrid(); renderAll();
+}
+
+// 화면 안의 모든 클릭을 한 곳에서 처리 (이벤트 위임)
+document.addEventListener("click", (ev) => {
+  const t = ev.target.closest("button"); if (!t) return;
+  if (t.dataset.emo)   return openCheck(t.dataset.emo);
+  if (t.dataset.go)    return showScreen(t.dataset.go);
+  if (t.dataset.tab)   return showScreen(t.dataset.tab);
+  if (t.dataset.lv)    { state.intensity = +t.dataset.lv; return renderCheck(); }
+  if (t.dataset.answer) { state.answers[state.questionIndex].id = t.dataset.answer; renderCheck(); $("answerChips").querySelector(`[data-answer="${t.dataset.answer}"]`).focus({preventScroll:true}); return; }
+  if (t.dataset.need)  { state.need = t.dataset.need; return renderCheck(); }
+  if (t.dataset.open)  return openModal(t.dataset.open);
+  if (t.dataset.del)   return deleteRecord(t.dataset.del);
+  if ("clearDemo" in t.dataset) return clearDemo();
+});
+$("memo").addEventListener("input", (e) => { state.memo = e.target.value.trim(); $("memoCount").textContent = e.target.value.length; });
+$("otherNeed").addEventListener("input", (e) => { state.customNeed = e.target.value.slice(0,80); updateIssueButton(); });
+$("otherAnswer").addEventListener("input", (e) => { state.answers[state.questionIndex].custom = e.target.value.slice(0,80); updateIssueButton(); });
+function moveCheckQuestion(step){
+  if (step > 0 && !isCheckAnswered(state.answers[state.questionIndex])) return;
+  if (step > 0 && state.questionIndex === 9 && answeredCheckCount() === 10){
+    $("needsQuestion").scrollIntoView({block:"start",behavior:"auto"});
+    $("needChips").querySelector("button").focus({preventScroll:true});
+    return;
+  }
+  const target = state.questionIndex + step;
+  if (target < 0 || target > 9) return;
+  state.questionIndex = target;
+  renderCheck();
+  $("questionnaire").scrollIntoView({block:"start",behavior:"auto"});
+  $("questionHeading").focus({preventScroll:true});
+}
+$("prevQuestion").addEventListener("click",()=>moveCheckQuestion(-1));
+$("nextQuestion").addEventListener("click",()=>moveCheckQuestion(1));
+$("customMood").addEventListener("input", (e) => { state.customMood = e.target.value.slice(0,24); updateIssueButton(); });
+$("issueBtn").addEventListener("click", () => issueRx(false));
+$("reBtn").addEventListener("click", () => issueRx(true));
+$("saveBtn").addEventListener("click", saveCurrent);
+$("modalClose").addEventListener("click", closeModal);
+$("modalDel").addEventListener("click", deleteSaved);
+$("modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Study mate · 과제와 학습 힌트</title>
+<meta name="description" content="과제별 남은 할 일과 작성 힌트, 예시 답안을 확인하는 학습 플래너예요.">
+
+<!-- =========================================================
+     1. 스타일 (색, 글꼴, 레이아웃, 애니메이션)
+     ========================================================= -->
+<style>
+  /* ---------- 색상 변수: 파스텔 학습 플래너 느낌 ---------- */
+  :root {
+    --bg: #FFF8F2;
+    --card: #FFFFFF;
+    --ink: #3D3553;
+    --ink-soft: #8A82A0;
+    --line: #EFE8F3;
+    --lav: #8E7CF6;
+    --lav-soft: #EEEAFF;
+    --pink: #FF9DB8;
+    --pink-soft: #FFE8EF;
+    --mint: #5CCFAE;
+    --mint-soft: #DDF6EE;
+    --yellow: #FFD66E;
+    --red: #FF5F7E;
+    --orange: #FF9F43;
+    --grey: #B4AFC2;
+    --shadow: 0 6px 20px rgba(120, 95, 170, 0.10);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background-color: var(--bg);
+    /* 노트 같은 점 무늬 배경 */
+    background-image: radial-gradient(#F1E4EC 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, input { font-family: inherit; }
+  button { cursor: pointer; border: none; background: none; color: inherit; }
+
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px 110px;
+  }
+
+  /* ---------- 상단 바 ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 2px 10px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--lav), var(--pink));
+    display: grid; place-items: center;
+    font-size: 19px;
+    box-shadow: 0 4px 10px rgba(142, 124, 246, 0.35);
+  }
+  .logo b { color: var(--lav); }
+  .today-chip {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--lav);
+    background: var(--lav-soft);
+    padding: 7px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* ---------- 화면 전환 ---------- */
+  .screen { display: none; }
+  .screen.active {
+    display: block;
+    animation: fadeUp 0.35s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 20px 4px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .section-title small {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- ① 시작 화면 ---------- */
+  .greeting { margin: 6px 4px 14px; }
+  .greeting p { font-size: 13.5px; color: var(--ink-soft); font-weight: 600; }
+  .greeting h1 { font-size: 23px; font-weight: 800; margin-top: 3px; letter-spacing: -0.4px; }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 26px;
+    padding: 22px 20px 20px;
+    color: #fff;
+    background: linear-gradient(135deg, #9C8BFA 0%, #B79CF5 45%, #FFA6C1 100%);
+    box-shadow: 0 12px 28px rgba(142, 124, 246, 0.35);
+  }
+  .hero::before, .hero::after {           /* 동글동글 장식 원 */
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .hero::before { width: 160px; height: 160px; right: -50px; top: -60px; }
+  .hero::after  { width: 90px; height: 90px; right: 70px; bottom: -45px; }
+  .hero-label { font-size: 14px; font-weight: 700; opacity: 0.95; }
+  .hero-count { display: flex; align-items: baseline; gap: 6px; margin: 4px 0 6px; }
+  .hero-count strong { font-size: 76px; font-weight: 900; line-height: 1; letter-spacing: -2px; }
+  .hero-count span { font-size: 22px; font-weight: 800; }
+  .hero-sub {
+    display: inline-flex; gap: 6px; flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .hero-sub em {
+    font-style: normal;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.25);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .hero-art {
+    position: absolute;
+    right: 10px; top: 20px;
+    width: 128px; height: 118px;
+    z-index: 1;
+  }
+  .hero-btn {
+    position: relative; z-index: 1;
+    margin-top: 18px;
+    width: 100%;
+    padding: 14px;
+    border-radius: 16px;
+    background: #fff;
+    color: var(--lav);
+    font-size: 15.5px;
+    font-weight: 800;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 12px rgba(80, 50, 140, 0.15);
+  }
+  .hero-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(80, 50, 140, 0.2); }
+  .hero-btn:active { transform: scale(0.97); }
+
+  .mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .mini-stat {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 13px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .mini-stat .emoji { font-size: 18px; }
+  .mini-stat b { display: block; font-size: 21px; font-weight: 800; margin-top: 2px; }
+  .mini-stat span { font-size: 12px; color: var(--ink-soft); font-weight: 600; }
+
+  .urgent-list { list-style: none; }
+  .urgent-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 13px 14px;
+    margin-bottom: 9px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .urgent-item:hover { transform: translateX(3px); }
+  .urgent-item .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .urgent-item .info { flex: 1; min-width: 0; }
+  .urgent-item .info b { display: block; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .urgent-item .info span { font-size: 12px; color: var(--ink-soft); }
+
+  .subject-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .subject-chip {
+    display: flex; align-items: center; gap: 7px;
+    padding: 9px 13px;
+    border-radius: 14px;
+    font-size: 13px; font-weight: 700;
+  }
+  .subject-chip b {
+    min-width: 22px; height: 22px; line-height: 22px;
+    border-radius: 11px;
+    background: #fff;
+    text-align: center;
+    font-size: 12px;
+  }
+
+  /* ---------- ② 과제 관리 화면 ---------- */
+  .form-card h2 { font-size: 16px; font-weight: 800; margin-bottom: 12px; }
+  .field { margin-bottom: 10px; }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin: 0 0 5px 4px;
+  }
+  .field input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    font-size: 15px;
+    color: var(--ink);
+    background: #FCFAFE;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 50px;
+  }
+  .field input:focus { border-color: var(--lav); background: #fff; }
+  .field input.error { border-color: var(--red); animation: shake 0.35s; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .add-btn {
+    width: 100%;
+    margin-top: 4px;
+    padding: 14px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--lav), #B08CF7);
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 800;
+    box-shadow: 0 6px 14px rgba(142, 124, 246, 0.35);
+    transition: transform 0.15s, filter 0.15s;
+  }
+  .add-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .add-btn:active { transform: scale(0.97); }
+
+  .count-bar {
+    display: flex; gap: 8px; margin: 18px 0 10px;
+  }
+  .count-pill {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px;
+    border-radius: 14px;
+    font-size: 13.5px; font-weight: 700;
+  }
+  .count-pill b { font-size: 18px; }
+  .count-pill.todo { background: var(--pink-soft); color: #E0587E; }
+  .count-pill.done { background: var(--mint-soft); color: #2FA685; }
+
+  .filters { display: flex; gap: 7px; margin-bottom: 12px; }
+  .chip {
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 13px; font-weight: 700;
+    background: #fff;
+    color: var(--ink-soft);
+    border: 1.5px solid var(--line);
+    transition: all 0.2s;
+  }
+  .chip:hover { border-color: var(--lav); color: var(--lav); }
+  .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .task-list { list-style: none; }
+  .task {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card);
+    border-radius: 18px;
+    padding: 14px 12px 14px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--lav);
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .task.urgent { background: linear-gradient(90deg, #FFF1F4, #fff 60%); }
+  .task.done { opacity: 0.62; }
+  .task.done .task-title { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--ink-soft); }
+  .task.removing { opacity: 0; transform: translateX(40px); }
+  .task.pop { animation: pop 0.45s ease; }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.04); }
+    100% { transform: scale(1); }
+  }
+
+  .check {
+    width: 30px; height: 30px; flex-shrink: 0;
+    border-radius: 50%;
+    border: 2.5px solid #D7CFEA;
+    display: grid; place-items: center;
+    font-size: 15px; color: #fff;
+    transition: all 0.2s;
+  }
+  .check:hover { border-color: var(--mint); background: var(--mint-soft); }
+  .task.done .check { background: var(--mint); border-color: var(--mint); }
+
+  .task-body { flex: 1; min-width: 0; }
+  .task-title {
+    font-size: 15px; font-weight: 700;
+    word-break: break-all;
+    line-height: 1.35;
+  }
+  .task-meta {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    margin-top: 5px;
+    font-size: 12px; color: var(--ink-soft); font-weight: 600;
+  }
+  .subject-tag {
+    padding: 3px 8px;
+    border-radius: 7px;
+    font-size: 11.5px; font-weight: 700;
+  }
+
+  .badge {
+    flex-shrink: 0;
+    min-width: 58px;
+    text-align: center;
+    padding: 6px 9px;
+    border-radius: 11px;
+    font-size: 12.5px; font-weight: 800;
+    color: #fff;
+    background: var(--lav);
+  }
+  .badge.red { background: var(--red); box-shadow: 0 3px 8px rgba(255, 95, 126, 0.35); }
+  .badge.orange { background: var(--orange); }
+  .badge.grey { background: var(--grey); }
+  .badge.green { background: var(--mint); }
+  .badge.blue { background: #8FB2FF; }
+
+  .del-btn {
+    width: 32px; height: 32px; flex-shrink: 0;
+    border-radius: 10px;
+    font-size: 15px;
+    color: #9A93AE;
+    background: #F6F3FA;
+    transition: background 0.2s, color 0.2s;
+  }
+  .del-btn:hover { background: #FFEEF1; color: var(--red); }
+
+  .empty {
+    text-align: center;
+    padding: 34px 16px;
+    color: var(--ink-soft);
+    font-size: 14px; font-weight: 600;
+    line-height: 1.6;
+  }
+  .empty .big { font-size: 40px; display: block; margin-bottom: 6px; }
+
+  /* ---------- ③ 결과 화면 ---------- */
+  .result-head { text-align: center; margin: 8px 0 4px; }
+  .result-head h1 { font-size: 22px; font-weight: 800; }
+  .result-head p { font-size: 13.5px; color: var(--ink-soft); margin-top: 4px; font-weight: 600; }
+
+  .donut-wrap {
+    position: relative;
+    width: 190px; height: 190px;
+    margin: 6px auto 4px;
+  }
+  .donut-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .donut-ring { transition: stroke-dashoffset 0.9s cubic-bezier(.3, .8, .3, 1); }
+  .donut-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .donut-center b { font-size: 40px; font-weight: 900; color: var(--lav); letter-spacing: -1px; }
+  .donut-center span { font-size: 12.5px; color: var(--ink-soft); font-weight: 700; }
+
+  .result-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .result-stat {
+    border-radius: 20px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .result-stat .emoji { font-size: 24px; }
+  .result-stat b { display: block; font-size: 32px; font-weight: 900; margin: 2px 0; }
+  .result-stat span { font-size: 13px; font-weight: 700; }
+  .result-stat.done { background: var(--mint-soft); color: #2FA685; }
+  .result-stat.todo { background: var(--pink-soft); color: #E0587E; }
+
+  .cheer {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 14px;
+    padding: 16px;
+    border-radius: 20px;
+    background: #FFF6DB;
+    border: 2px dashed #FFD66E;
+  }
+  .cheer .emoji { font-size: 32px; }
+  .cheer p { font-size: 14px; font-weight: 700; line-height: 1.5; }
+
+  .done-list { list-style: none; }
+  .done-list li {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 4px;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px; font-weight: 600;
+  }
+  .done-list li:last-child { border-bottom: none; }
+  .done-list .tick { color: var(--mint); font-weight: 900; }
+  .done-list .sub { margin-left: auto; font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+
+  .again-btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 16px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 15.5px; font-weight: 800;
+    margin-top: 4px;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .again-btn:hover { background: #2C2541; transform: translateY(-1px); }
+  .again-btn:active { transform: scale(0.97); }
+
+  .credit {
+    text-align: center;
+    font-size: 11px;
+    color: #B5ADC6;
+    margin-top: 26px;
+  }
+
+  /* ---------- 하단 탭바 (모바일) ---------- */
+  .tabbar {
+    position: fixed;
+    left: 50%; bottom: 14px;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 448px;
+    display: flex;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 22px;
+    padding: 7px;
+    box-shadow: 0 10px 28px rgba(90, 70, 140, 0.18);
+    z-index: 50;
+  }
+  .tab {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 8px 4px;
+    border-radius: 16px;
+    font-size: 11.5px; font-weight: 700;
+    color: var(--ink-soft);
+    transition: background 0.2s, color 0.2s;
+    position: relative;
+    white-space: nowrap;
+  }
+  .tab .ico { font-size: 19px; }
+  .tab.active { background: var(--lav-soft); color: var(--lav); }
+  .tab .tab-badge {
+    position: absolute;
+    top: 3px; left: calc(50% + 8px);
+    min-width: 18px; height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--red);
+    color: #fff;
+    font-size: 10.5px; font-weight: 800;
+    line-height: 18px;
+  }
+
+  /* ---------- 토스트 알림 + 축하 이모지 ---------- */
+  .toast {
+    position: fixed;
+    left: 50%; bottom: 96px;
+    transform: translate(-50%, 20px);
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; gap: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    z-index: 60;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .toast button { color: var(--yellow); font-weight: 800; font-size: 13.5px; }
+  .confetti {
+    position: fixed;
+    font-size: 18px;
+    pointer-events: none;
+    z-index: 70;
+    animation: fly 0.9s ease-out forwards;
+  }
+  @keyframes fly {
+    from { opacity: 1; transform: translate(0, 0) scale(0.6); }
+    to   { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(40deg); }
+  }
+
+  /* 모바일에서는 탭바 위치 홀더 숨김 */
+  .topbar-nav { display: none; }
+
+  /* ---------- PC 화면 (넓은 화면) ---------- */
+  @media (min-width: 900px) {
+    .app { max-width: 1040px; padding: 0 32px 40px; }
+    .topbar { padding: 26px 0 18px; }
+    .logo { font-size: 24px; }
+    /* 탭바를 상단 가운데로 이동 */
+    .tabbar {
+      position: static;
+      transform: none;
+      width: auto;
+      max-width: none;
+      flex-direction: row;
+      gap: 4px;
+      box-shadow: var(--shadow);
+      padding: 5px;
+      border-radius: 18px;
+    }
+    .tab { flex-direction: row; gap: 6px; padding: 9px 18px; font-size: 14px; }
+    .tab .ico { font-size: 16px; }
+    .tab .tab-badge { top: -4px; left: auto; right: -2px; }
+    .topbar-nav { display: flex; }
+    .toast { bottom: 40px; }
+
+    #screen-home.active { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; align-items: start; }
+    #screen-home .greeting { grid-column: 1 / -1; margin-bottom: 0; }
+    #screen-home .home-right .section-title:first-child { margin-top: 0; }
+    .hero { padding: 30px 28px 26px; }
+    .hero-count strong { font-size: 96px; }
+    .hero-art { width: 170px; height: 156px; right: 22px; top: 26px; }
+
+    #screen-manage.active { display: grid; grid-template-columns: 360px 1fr; gap: 26px; align-items: start; }
+    .form-card { position: sticky; top: 20px; }
+    .manage-right .count-bar { margin-top: 0; }
+
+    #screen-result.active { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+    #screen-result .result-right .section-title:first-child { margin-top: 0; }
+    .donut-wrap { width: 220px; height: 220px; }
+  }
+
+  /* 애니메이션을 원하지 않는 사용자 배려 */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  /* 원본의 라벤더·핑크 노트 디자인을 유지한 학습 도우미 */
+  body { word-break: keep-all; line-height: 1.75; --ink-soft: #71667f; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid #6e5be0; outline-offset: 4px; }
+  .task { flex-wrap: wrap; }
+  .task-body { min-width: 0; }
+  .task-title { overflow-wrap: anywhere; }
+  .task-work { width: 100%; padding: 8px 0 0 0; border-top: 1px solid var(--line); margin-top: 10px; }
+  .work-summary { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #665b7b; margin-bottom: 8px; }
+  .work-summary strong { color: #6550c4; }
+  .work-track { height: 5px; background: #eeeafa; border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
+  .work-track span { height: 100%; display: block; background: #8e7cf6; }
+  .study-help { background: #f7f4ff; border: 1px solid #e7dff9; border-radius: 12px; padding: 0 12px; }
+  .study-help > summary { padding: 10px 0; color: #6550c4; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .study-help h3 { font-size: 13px; margin: 14px 0 7px; }
+  .study-help p, .study-help label { font-size: 13px; }
+  .step-label { display: flex; gap: 9px; align-items: flex-start; padding: 7px 0; }
+  .step-label input { accent-color: #7865d8; width: 17px; height: 17px; margin-top: 3px; flex-shrink: 0; }
+  .step-label input:checked + span { text-decoration: line-through; color: #71667f; }
+  .hint-note { padding: 11px; background: white; border-radius: 9px; margin: 6px 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
+  .answer-help { border-top: 1px solid #e7dff9; padding: 10px 0; }
+  .answer-help summary { cursor: pointer; font-size: 13px; font-weight: 700; color: #6550c4; }
+  .study-help textarea, .field textarea { display: block; width: 100%; border: 1px solid #d8cfea; background: white; border-radius: 10px; padding: 10px; font: inherit; font-size: 13px; line-height: 1.8; resize: vertical; color: var(--ink); }
+  .draft-status { display: block; color: #665b7b; font-size: 11px; margin: 5px 0 12px; }
+  .storage-note { font-size: 12px; color: #71667f; margin: 12px 4px; }
+  .sample-tag { font-size: 10px; font-weight: 600; color: #71667f; background: #f2eef6; padding: 2px 5px; border-radius: 5px; margin-left: 6px; vertical-align: middle; }
+  .urgent-item { cursor: pointer; }
+  .urgent-item .info > span { display: block; line-height: 1.8; }
+  .urgent-item .badge { flex-shrink: 0; }
+  .credit { color: #71667f; }
+  .ai-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .ai-btn { padding: 10px 12px; min-height: 44px; border-radius: 10px; font-size: 12px; font-weight: 800; background: #eae4ff; color: #5742ac; border: 1px solid #d7cbf8; }
+  .ai-btn.write { background: #6550c4; color: white; border-color: #6550c4; }
+  .ai-btn:hover { filter: brightness(.96); }
+  .ai-btn:disabled { opacity: .6; cursor: wait; }
+  .ai-result { white-space: pre-wrap; overflow-wrap: anywhere; background: white; border-left: 3px solid #8e7cf6; padding: 12px; font-size: 13px; line-height: 1.85; border-radius: 0 10px 10px 0; }
+  .ai-result:empty { display: none; }
+  .ai-status { font-size: 12px; color: #665b7b; margin: 6px 0 10px; }
+  .ai-error { color: #ab234b; }
+  .ai-actions, .study-help textarea, .ai-status { scroll-margin-block: 100px; }
+  .photo-grade { background: #eff9f5; border: 1px solid #c7e7da; border-radius: 12px; padding: 0 12px; margin-top: 12px; }
+  .photo-grade > summary { cursor: pointer; padding: 12px 0; color: #23654f; font-size: 13px; font-weight: 800; }
+  .photo-grade h3 { margin: 14px 0 7px; font-size: 13px; }
+  .photo-grade textarea { width: 100%; display: block; padding: 10px; border: 1px solid #b7d8ca; border-radius: 10px; font: inherit; font-size: 13px; color: var(--ink); background: white; resize: vertical; line-height: 1.8; }
+  .photo-grade input[type="file"] { display: block; width: 100%; padding: 8px; min-height: 44px; border: 1px dashed #7cb59f; border-radius: 10px; font-size: 12px; color: #23654f; background: white; }
+  .photo-grade input::file-selector-button { padding: 9px; border: 0; background: #d8f0e5; color: #23654f; border-radius: 7px; font: inherit; margin-right: 8px; cursor: pointer; }
+  .photo-grade .ai-btn { color: white; background: #29785b; border-color: #29785b; }
+  .photo-grade p { font-size: 12px; line-height: 1.8; }
+  .photo-preview img { display: block; max-height: 260px; max-width: 100%; width: auto; height: auto; object-fit: contain; margin: 12px auto 8px; border-radius: 8px; border: 1px solid #c7e7da; }
+  .photo-filename { overflow-wrap: anywhere; word-break: break-all; color: #52675e; }
+  .photo-remove { min-height: 44px; color: #9a2850; text-decoration: underline; font-size: 12px; }
+  .photo-grade .ai-result { border-left-color: #37866a; margin-bottom: 12px; }
+  .photo-picker { position: relative; border: 1px dashed #7cb59f; border-radius: 10px; background: white; padding: 12px; text-align: center; color: #23654f; font-size: 13px; font-weight: 700; min-height: 48px; }
+  .photo-picker input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .photo-picker:focus-within { outline: 3px solid #6e5be0; outline-offset: 3px; }
+  .photo-picker:hover { background: #e3f5ed; }
+  .photo-grade textarea, .photo-picker { scroll-margin-block: 100px; }
+  .field textarea { margin-top: 6px; }
+  .task.done .task-work { opacity: 1; }
+  button, summary, [role="button"] { touch-action: manipulation; }
+  .study-help, .urgent-item { scroll-margin-top: 90px; }
+  .tabbar { padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  @media (max-width: 480px) { .task { padding: 14px 11px; gap: 7px; } .task .badge { font-size: 10px; padding: 4px 6px; } .task-meta { flex-wrap: wrap; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     2. 화면 (HTML) — ① 시작 → ② 과제 관리 → ③ 결과
+     ========================================================= -->
+<div class="app">
+
+  <!-- 상단 바: 사이트 이름 + 오늘 날짜 -->
+  <header class="topbar">
+    <div class="logo">
+      <div class="logo-icon">📚</div>
+      <div>Study <b>mate</b></div>
+    </div>
+    <div class="topbar-nav" id="navSlot"></div>
+    <div class="today-chip" id="todayChip"></div>
+  </header>
+
+  <main>
+    <!-- ① 시작 화면 -->
+    <section class="screen active" id="screen-home">
+      <div class="greeting">
+        <p id="greetDate"></p>
+        <h1>오늘도 한 걸음씩 해 볼까요? ✏️</h1>
+      </div>
+
+      <div class="home-left">
+        <div class="hero">
+          <div class="hero-label">아직 끝나지 않은 과제</div>
+          <div class="hero-count"><strong id="homeTodo">0</strong><span>개</span></div>
+          <div class="hero-sub">
+            <em id="homeToday">오늘 마감 0</em>
+            <em id="homeSoon">3일 이내 0</em>
+          </div>
+
+          <!-- 귀여운 노트 + 연필 일러스트 (인라인 SVG) -->
+          <svg class="hero-art" viewBox="0 0 130 120" aria-hidden="true">
+            <rect x="18" y="14" width="74" height="92" rx="12" fill="#FFFFFF" opacity="0.95"/>
+            <rect x="18" y="14" width="16" height="92" rx="8" fill="#FFD3E0"/>
+            <line x1="44" y1="38" x2="80" y2="38" stroke="#C9BDFB" stroke-width="5" stroke-linecap="round"/>
+            <line x1="44" y1="54" x2="74" y2="54" stroke="#C9BDFB" stroke-width="5" stroke-linecap="round"/>
+            <line x1="44" y1="70" x2="78" y2="70" stroke="#C9BDFB" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="50" cy="88" r="3" fill="#8E7CF6"/>
+            <circle cx="66" cy="88" r="3" fill="#8E7CF6"/>
+            <path d="M52 95 Q58 100 64 95" stroke="#8E7CF6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <g transform="rotate(35 100 60)">
+              <rect x="92" y="20" width="16" height="66" rx="3" fill="#FFD66E"/>
+              <rect x="92" y="20" width="16" height="10" rx="3" fill="#FF9DB8"/>
+              <polygon points="92,86 108,86 100,102" fill="#FBE3C2"/>
+              <polygon points="97,95 103,95 100,102" fill="#3D3553"/>
+            </g>
+            <text x="104" y="22" font-size="16">✨</text>
+          </svg>
+
+          <button class="hero-btn" data-go="manage">과제 관리하러 가기 →</button>
+        </div>
+
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="emoji">📋</div><b id="homeTotal">0</b><span>전체 과제</span></div>
+          <div class="mini-stat"><div class="emoji">✅</div><b id="homeDone">0</b><span>완료</span></div>
+          <div class="mini-stat"><div class="emoji">🌱</div><b id="homeRate">0%</b><span>진행률</span></div>
+        </div>
+      </div>
+
+      <div class="home-right">
+        <div class="section-title">⏰ 마감이 가까운 과제 <small>가까운 순</small></div>
+        <ul class="urgent-list" id="urgentList"></ul>
+
+        <div class="section-title">📚 과목별 남은 과제 <small>미완료 기준</small></div>
+        <div class="card"><div class="subject-grid" id="subjectGrid"></div></div>
+      </div>
+    </section>
+
+    <!-- ② 과제 관리 화면 -->
+    <section class="screen" id="screen-manage">
+      <div class="card form-card">
+        <h2>✍️ 새 과제 추가</h2>
+        <div class="field">
+          <label for="inTitle">과제명</label>
+          <input id="inTitle" type="text" placeholder="예) 마케팅 보고서 작성" maxlength="40">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="inSubject">과목명</label>
+            <input id="inSubject" type="text" placeholder="예) 경영학원론" maxlength="20" list="subjectList">
+            <datalist id="subjectList"></datalist>
+          </div>
+          <div class="field">
+            <label for="inDue">제출 기한</label>
+            <input id="inDue" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="inPrompt">문제·작성 조건 (선택)</label>
+          <textarea id="inPrompt" rows="3" maxlength="3000" placeholder="문제 내용, 분량, 꼭 포함할 내용을 적어 주세요."></textarea>
+        </div>
+        <div class="field">
+          <label for="inSteps">세부 할 일 (선택 · 한 줄에 하나씩)</label>
+          <textarea id="inSteps" rows="3" maxlength="2000" placeholder="자료 2개 찾기&#10;초안 작성하기&#10;검토 후 제출하기"></textarea>
+        </div>
+        <button class="add-btn" id="addBtn">＋ 과제 추가</button>
+        <p class="storage-note">과제·체크리스트·작성 내용은 이 브라우저에 저장돼요. 다른 기기와 공유되지 않아요.</p>
+      </div>
+
+      <div class="manage-right">
+        <div class="count-bar">
+          <div class="count-pill todo">📝 미완료 <b id="cntTodo">0</b>건</div>
+          <div class="count-pill done">✅ 완료 <b id="cntDone">0</b>건</div>
+        </div>
+        <div class="filters">
+          <button class="chip active" data-filter="all">전체</button>
+          <button class="chip" data-filter="todo">남은 과제</button>
+          <button class="chip" data-filter="done">완료</button>
+        </div>
+        <ul class="task-list" id="taskList"></ul>
+      </div>
+    </section>
+
+    <!-- ③ 결과 화면 -->
+    <section class="screen" id="screen-result">
+      <div class="result-left">
+        <div class="card">
+          <div class="result-head">
+            <h1>📊 나의 진행 상황</h1>
+            <p id="resultDate"></p>
+          </div>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#F1ECFA" stroke-width="14"/>
+              <circle class="donut-ring" id="donutRing" cx="60" cy="60" r="50" fill="none"
+                      stroke="url(#donutGrad)" stroke-width="14" stroke-linecap="round"
+                      stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+              <defs>
+                <linearGradient id="donutGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#8E7CF6"/>
+                  <stop offset="100%" stop-color="#FF9DB8"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="donut-center"><b id="donutPct">0%</b><span>완료율</span></div>
+          </div>
+        </div>
+
+        <div class="result-stats">
+          <div class="result-stat done"><div class="emoji">🎉</div><b id="resDone">0</b><span>완료한 과제</span></div>
+          <div class="result-stat todo"><div class="emoji">📝</div><b id="resTodo">0</b><span>남은 과제</span></div>
+        </div>
+
+        <div class="cheer">
+          <div class="emoji" id="cheerEmoji">🌱</div>
+          <p id="cheerText"></p>
+        </div>
+      </div>
+
+      <div class="result-right">
+        <div class="section-title">✅ 끝낸 과제 <small id="doneListCount"></small></div>
+        <div class="card">
+          <ul class="done-list" id="doneList"></ul>
+        </div>
+        <button class="again-btn" data-go="manage">🔁 다시 확인하기</button>
+      </div>
+    </section>
+  </main>
+
+  <p class="credit">기획: 고토 사호 · 과제별 학습 도우미<br>AI와 예시 답안은 틀릴 수 있어요. 수업 자료와 문제 조건을 확인해 주세요.</p>
+
+  <!-- 화면 이동 탭 (모바일: 아래, PC: 위) -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-go="home"><span class="ico">🏠</span>홈</button>
+    <button class="tab" data-go="manage"><span class="ico">📝</span>과제 관리<span class="tab-badge" id="tabBadge">0</span></button>
+    <button class="tab" data-go="result"><span class="ico">📊</span>결과</button>
+  </nav>
+</div>
+
+<!-- 알림 메시지 -->
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button id="undoBtn" hidden>되돌리기</button></div>
+
+
+<!-- =========================================================
+     3. 자바스크립트 (데이터 → 상태 변수 → 함수 → 이벤트 연결)
+     ========================================================= -->
+<script>
+  // ---------- 3-1. 데이터 ----------
+  const STORAGE_KEY = "studymate-tasks";
+  const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+  // 과목별 태그 색 (과목 이름에 따라 자동으로 하나 선택)
+  const SUBJECT_COLORS = [
+    { bar: "#8E7CF6", bg: "#EEEAFF", text: "#6E5BE0" },
+    { bar: "#FF9DB8", bg: "#FFE8EF", text: "#D9557C" },
+    { bar: "#5CCFAE", bg: "#DDF6EE", text: "#2A9C7C" },
+    { bar: "#FFC34D", bg: "#FFF3D6", text: "#B9850F" },
+    { bar: "#7FAAFF", bg: "#E5EEFF", text: "#4B78D6" },
+    { bar: "#FF9F7A", bg: "#FFEDE5", text: "#D1663E" }
+  ];
+
+  // 처음 접속했을 때 보여 줄 예시 과제 (오늘 날짜 기준으로 만듦)
+  function makeDemoTasks() {
+    return [
+      { title: "SWOT 분석 리포트",        subject: "마케팅원론",           due: addDays(0),  done: false },
+      { title: "영어 자기소개 에세이",     subject: "비즈니스영어",         due: addDays(1),  done: false },
+      { title: "프로젝트 기획서 제출",     subject: "글로벌비즈니스프로젝트", due: addDays(3),  done: false },
+      { title: "3장 연습문제 풀기",        subject: "회계원리",             due: addDays(7),  done: false },
+      { title: "1주차 강의 요약 노트",     subject: "경영학원론",           due: addDays(-2), done: true },
+      { title: "회화 녹음 과제",           subject: "일본어회화",           due: addDays(2),  done: true }
+    ].map(function (t, i) {
+      t.id = Date.now() + i;
+      t.demo = true;
+      return t;
+    });
+  }
+
+  // ---------- 3-2. 상태 변수 ----------
+  let tasks = [];            // 모든 과제 목록
+  let currentFilter = "all"; // 목록 필터: all / todo / done
+  let lastDeleted = null;    // 되돌리기용
+  let toastTimer = null;
+
+  // ---------- 3-3. 함수 ----------
+
+  // 날짜 → "2026-11-08" 같은 문자열
+  function dateToStr(d) {
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+  // 오늘로부터 n일 뒤 날짜 문자열
+  function addDays(n) {
+    const d = new Date();
+    d.setDate(d.getDate() + n);
+    return dateToStr(d);
+  }
+  // "2026-11-08" → 날짜 객체 (자정 기준)
+  function strToDate(s) {
+    const p = s.split("-");
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+  // 남은 날짜 계산 (오늘=0, 내일=1, 지난 날=음수)
+  function daysLeft(due) {
+    const today = strToDate(dateToStr(new Date()));
+    return Math.round((strToDate(due) - today) / 86400000);
+  }
+  // "11월 9일 (월)" 형식으로 보여 주기
+  function formatDate(s) {
+    const d = strToDate(s);
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WEEKDAYS[d.getDay()] + ")";
+  }
+
+  // 마감 배지: 글자 + 색
+  function getBadge(task) {
+    if (task.done) return { text: "완료 ✓", cls: "green" };
+    const left = daysLeft(task.due);
+    if (left < 0)  return { text: "기한 지남", cls: "grey" };
+    if (left === 0) return { text: "D-DAY", cls: "red" };
+    if (left === 1) return { text: "D-1", cls: "red" };
+    if (left <= 3) return { text: "D-" + left, cls: "orange" };
+    if (left <= 7) return { text: "D-" + left, cls: "blue" };
+    return { text: "D-" + left, cls: "" };
+  }
+
+  // 과목 이름 → 색 (같은 과목은 항상 같은 색)
+  function subjectColor(name) {
+    let sum = 0;
+    for (let i = 0; i < name.length; i++) sum += name.charCodeAt(i);
+    return SUBJECT_COLORS[sum % SUBJECT_COLORS.length];
+  }
+
+  // 사용자가 입력한 글자를 안전하게 화면에 넣기
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  // 저장 / 불러오기 (localStorage)
+  function saveTasks() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); return true; }
+    catch (e) { showToast("저장 공간을 사용할 수 없어요. 작성 내용을 따로 복사해 주세요."); return false; }
+  }
+  function loadTasks() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.every(t => t && Number.isFinite(t.id) && typeof t.title === 'string' && typeof t.subject === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.due))) { tasks = parsed; return; }
+      }
+    } catch (e) { /* 무시 */ }
+    tasks = makeDemoTasks();
+    saveTasks();
+  }
+
+  // 정렬: 미완료(마감 가까운 순) → 완료
+  function sortTasks(list) {
+    return list.slice().sort(function (a, b) {
+      if (a.done !== b.done) return a.done ? 1 : -1;
+      return a.due < b.due ? -1 : a.due > b.due ? 1 : 0;
+    });
+  }
+
+  // 개수 세기
+  function getCounts() {
+    let done = 0;
+    tasks.forEach(function (t) { if (t.done) done++; });
+    return { total: tasks.length, done: done, todo: tasks.length - done };
+  }
+
+  // 과제 유형별 학습 예시. 문제 원문을 풀이하는 AI 기능이 아니에요.
+  function studyGuide(task) {
+    const text = task.title + ' ' + task.subject;
+    if (/SWOT|마케팅|분석/i.test(text)) return {
+      steps: ['분석 대상과 자료 정하기', '강점·약점·기회·위협 정리하기', '근거를 붙여 전략 작성하기', '검토하고 제출하기'],
+      hint: '먼저 분석 대상을 하나 골라요. 대상 내부의 강점·약점과 외부 환경의 기회·위협을 나눠 적어 보세요. 각 항목에 근거를 붙이고, 강점으로 기회를 활용하는 전략을 연결해 보세요.',
+      example: '가상의 교내 카페를 분석하는 예시예요.\n강점: 학생 동선에 가까운 위치\n약점: 시험 기간 좌석 부족\n기회: 단체 주문 수요\n위협: 주변 매장의 할인 행사\n전략 예시: 사전 주문 서비스를 운영해 혼잡을 줄이고 단체 주문을 받아요.\n※ 가상의 상황이에요. 실제 조사한 근거로 바꿔 작성하세요.'
+    };
+    if (/영어|에세이|자기소개/.test(text)) return {
+      steps: ['소개할 경험과 목표 정하기', '도입·경험·목표 순서로 초안 쓰기', '문법과 분량 확인하기', '최종본 제출하기'],
+      hint: '소개 → 구체적인 경험 → 배운 점 → 앞으로의 목표 순서로 써 보세요. 장점을 나열하기보다 그 장점을 보여 주는 경험 한 가지를 고르면 좋아요.',
+      example: '자기소개 시작 문장 예시예요.\nHello, my name is [your name]. I am interested in [your interest]. During [your experience], I learned how to [what you learned]. My goal is to [your goal].\n※ 대괄호를 자신의 경험으로 바꾸고, 과제의 언어·분량 조건을 확인하세요.'
+    };
+    if (/기획|프로젝트/.test(text)) return {
+      steps: ['해결할 문제와 대상 정하기', '목표·실행 방법 정리하기', '일정과 역할 작성하기', '검토하고 제출하기'],
+      hint: '누구의 어떤 문제를 해결하는지 한 문장으로 시작해요. 목표를 확인할 수 있는 기준, 구체적인 실행 방법, 일정과 역할을 연결해 보세요.',
+      example: '가상의 프로젝트 기획 예시예요.\n주제: 신입생을 위한 캠퍼스 안내 지도\n문제: 처음 방문한 학생이 강의실을 찾기 어려워요.\n방법: 주요 동선을 조사하고 안내 지도를 제작해요.\n일정: 동선 조사 → 초안 제작 → 사용자 의견 반영\n확인 방법: 지도를 사용한 뒤 길 찾기가 쉬워졌는지 물어봐요.'
+    };
+    if (/회계|수학|문제|계산/.test(text)) return {
+      steps: ['문제와 주어진 조건 읽기', '관련 개념·공식 정리하기', '풀이 과정 작성하기', '검산하고 제출하기'],
+      hint: '주어진 값과 구할 값을 따로 적어요. 사용할 개념을 먼저 정한 뒤 중간 계산을 생략하지 말고 써 보세요. 회계 문제는 거래가 어떤 항목을 바꾸는지 먼저 확인해요.',
+      example: '풀이 작성 틀 예시예요.\n① 주어진 조건: [수치·거래 내용]\n② 구할 것: [문제에서 요구한 값]\n③ 적용할 개념: [공식 또는 회계 처리 원리]\n④ 풀이: [단계별 계산과 이유]\n⑤ 답과 검산: [결과와 확인 과정]\n※ 문제 원문이 없어 수치 정답은 제공하지 않아요.'
+    };
+    if (/회화|녹음|발표/.test(text)) return {
+      steps: ['주제와 말할 내용 정리하기', '대본 작성하기', '발음과 길이 연습하기', '녹음 확인 후 제출하기'],
+      hint: '인사 → 주제 소개 → 핵심 내용 두 가지 → 마무리 순서로 대본을 써요. 한 문장을 짧게 만들고, 소리 내어 읽으며 녹음 시간을 확인해 보세요.',
+      example: '발표·회화 구성 예시예요.\n인사: [인사말]\n주제: 오늘은 [주제]에 관해 이야기할게요.\n내용: 첫째, [핵심 내용과 경험]. 둘째, [추가 내용].\n마무리: [느낀 점이나 질문].\n※ 과제에서 요구하는 언어로 바꾸어 연습하세요.'
+    };
+    return {
+      steps: ['문제와 제출 조건 확인하기', '핵심 자료·아이디어 정리하기', '답안 또는 초안 작성하기', '검토하고 제출하기'],
+      hint: '요구하는 결과물이 무엇인지 먼저 확인해요. 핵심 내용을 짧게 정리한 뒤, 주장 → 근거 → 정리 순서로 써 보세요. 요약 과제라면 핵심 개념과 예시를 자신의 말로 정리해요.',
+      example: '작성 구성 예시예요.\n주제: [무엇을 다루나요?]\n핵심 내용: [주요 개념 또는 나의 주장]\n근거·예시: [자료에서 확인한 내용]\n정리: [핵심 요약과 배운 점]\n※ 과제별 정답이 아닌 참고용 작성 틀이에요.'
+    };
+  }
+  function getSteps(task) {
+    if (!Array.isArray(task.steps) || !task.steps.length) {
+      task.steps = studyGuide(task).steps.map(text => ({ text: text, done: !!task.done }));
+    }
+    return task.steps;
+  }
+  function remainingSteps(task) { return getSteps(task).filter(step => !step.done).length; }
+  const expandedTasks = new Set();
+  const aiRuns = new Set();
+  const photoOpen = new Set();
+  const photos = new Map(); // 사진은 메모리에만 두며 저장하거나 기록하지 않아요.
+  const photoLoading = new Set();
+  function photoPreview(id) {
+    const photo = photos.get(id);
+    return photo ? '<img src="' + photo.dataUrl + '" alt="선택한 과제 풀이 사진 미리보기" width="' + photo.width + '" height="' + photo.height + '"><p class="photo-filename">' + escapeHtml(photo.name) + '</p><button type="button" class="photo-remove" data-photo-remove="' + id + '">선택한 사진 지우기</button>' : '';
+  }
+  function renderPhotoGrader(task) {
+    const busy = aiRuns.has(task.id) || photoLoading.has(task.id);
+    return '<details class="photo-grade" data-photo-panel="' + task.id + '"' + (photoOpen.has(task.id) ? ' open' : '') + '><summary>📷 사진으로 AI 채점</summary>' +
+      '<p>풀어 본 과제를 한 장 찍어 올려 주세요. 문제와 풀이가 함께 보이면 더 정확하게 확인할 수 있어요.</p>' +
+      '<h3><label for="grade-prompt-' + task.id + '">문제·작성 조건 (사진에 없으면 입력)</label></h3><textarea id="grade-prompt-' + task.id + '" data-prompt="' + task.id + '" rows="2" maxlength="3000" placeholder="예: 2x + 3 = 11을 풀고 풀이 과정을 적으세요.">' + escapeHtml(task.prompt || '') + '</textarea>' +
+      '<h3><label for="rubric-' + task.id + '">정답·채점 기준 (선택)</label></h3><textarea id="rubric-' + task.id + '" data-rubric="' + task.id + '" rows="2" maxlength="2000" placeholder="예: 답이 맞으면 5점, 풀이 과정이 맞으면 5점. 총 10점이에요.">' + escapeHtml(task.rubric || '') + '</textarea>' +
+      '<h3><label for="photo-' + task.id + '">풀이 사진 한 장</label></h3><div class="photo-picker"><span aria-hidden="true">＋ 풀이 사진 선택하기</span><input id="photo-' + task.id + '" name="assignment-photo" data-photo="' + task.id + '" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-note-' + task.id + '"' + (busy ? ' disabled' : '') + '></div>' +
+      '<p id="photo-note-' + task.id + '">JPG·PNG·WebP, 10MB 이하예요. 사진은 전송용으로 크기를 줄여요. 이름·학번은 가려 주세요.</p>' +
+      '<div class="photo-preview" id="photo-preview-' + task.id + '">' + photoPreview(task.id) + '</div>' +
+      '<p>채점 버튼을 누를 때만 선택한 사진과 문제·채점 기준을 AI에 보내며 크레딧을 사용해요. 사진은 이 앱에 보관하지 않아요. 새로고침하면 다시 선택해 주세요.</p>' +
+      '<div class="ai-actions"><button class="ai-btn" data-ai="grade" data-task-id="' + task.id + '"' + (busy ? ' disabled' : '') + '>📷 선택한 사진 AI 채점하기</button></div>' +
+      '<p class="ai-status" role="status" id="grade-status-' + task.id + '">' + (photoLoading.has(task.id) ? '사진을 준비하고 있어요…' : aiRuns.has(task.id) ? 'AI가 응답을 작성하고 있어요…' : task.gradeResult ? '지난 AI 참고 채점 결과예요. 공식 성적이 아니며 틀릴 수 있어요.' : '사진을 선택하고 채점을 눌러 주세요. 기준이 없으면 점수 대신 정오와 보완점을 알려줘요.') + '</p>' +
+      '<div class="ai-result" id="grade-result-' + task.id + '" aria-label="사진 AI 참고 채점 결과" aria-busy="' + aiRuns.has(task.id) + '">' + escapeHtml(task.gradeResult || '') + '</div></details>';
+  }
+  async function selectGradingPhoto(input) {
+    const id = Number(input.dataset.photo);
+    const file = input.files[0];
+    if (!file || photoLoading.has(id) || aiRuns.has(id)) return;
+    const setStatus = (text, failed) => {
+      const el = document.getElementById('grade-status-' + id);
+      if (el) { el.textContent = text; el.classList.toggle('ai-error', !!failed); }
+    };
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
+      input.value = '';
+      setStatus('JPG·PNG·WebP 사진을 10MB 이하로 올려 주세요. 아이폰 HEIC 사진은 JPG로 바꿔 주세요. 기존에 선택한 사진은 그대로예요.', true);
+      return;
+    }
+    photoLoading.add(id);
+    input.disabled = true;
+    document.querySelectorAll('[data-ai][data-task-id="' + id + '"]').forEach(button => { button.disabled = true; });
+    setStatus('글씨를 읽을 수 있도록 사진을 준비하고 있어요…');
+    let bitmap;
+    try {
+      bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      if (!bitmap.width || !bitmap.height || bitmap.width * bitmap.height > 60000000) throw new Error('사진의 해상도가 너무 커요. 필요한 부분만 잘라 다시 올려 주세요.');
+      const scale = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(bitmap.width * scale); canvas.height = Math.round(bitmap.height * scale);
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('이 브라우저에서 사진을 준비하지 못했어요. 다른 사진을 선택해 주세요.');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', .88);
+      if (dataUrl.length > 2800000) throw new Error('사진이 너무 복잡하거나 커요. 문제와 풀이 부분만 잘라서 다시 선택해 주세요.');
+      photos.set(id, { dataUrl: dataUrl, name: file.name, width: canvas.width, height: canvas.height });
+      const preview = document.getElementById('photo-preview-' + id);
+      if (preview) preview.innerHTML = photoPreview(id);
+      setStatus('사진을 준비했어요. 미리보기를 확인하고 채점 버튼을 눌러 주세요.');
+    } catch (error) {
+      input.value = '';
+      setStatus(error.name === 'InvalidStateError' ? '사진을 읽지 못했어요. 다른 JPG·PNG·WebP 사진을 선택해 주세요.' : error.message, true);
+    } finally {
+      if (bitmap) bitmap.close();
+      photoLoading.delete(id);
+      input.disabled = false;
+      document.querySelectorAll('[data-ai][data-task-id="' + id + '"]').forEach(button => { button.disabled = false; });
+    }
+  }
+  function renderStudyHelp(task) {
+    const guide = studyGuide(task);
+    const steps = getSteps(task);
+    const completed = steps.filter(step => step.done).length;
+    const remaining = steps.length - completed;
+    return '<div class="task-work">' +
+      '<div class="work-summary"><strong>' + (task.done ? '모두 마쳤어요 ✓' : remaining ? '남은 할 일 ' + remaining + '개' : '이제 최종 제출을 확인해 주세요') + '</strong><span>' + completed + '/' + steps.length + '단계</span></div>' +
+      '<div class="work-track" role="progressbar" aria-label="세부 할 일 진행률" aria-valuenow="' + completed + '" aria-valuemin="0" aria-valuemax="' + steps.length + '"><span style="width:' + Math.round(completed / steps.length * 100) + '%"></span></div>' +
+      '<div class="ai-actions"><button class="ai-btn" data-ai="hint" data-task-id="' + task.id + '"' + (aiRuns.has(task.id) ? ' disabled' : '') + '>💡 AI 풀이 힌트</button><button class="ai-btn write" data-ai="write" data-task-id="' + task.id + '"' + (aiRuns.has(task.id) ? ' disabled' : '') + '>✨ AI 작성 도우미</button></div>' +
+      '<details class="study-help" data-task-id="' + task.id + '"' + (expandedTasks.has(task.id) ? ' open' : '') + '><summary>💡 할 일 · 작성 힌트 · 예시 답안 보기</summary>' +
+      '<h3><label for="prompt-' + task.id + '">문제·작성 조건</label></h3><textarea id="prompt-' + task.id + '" data-prompt="' + task.id + '" rows="3" maxlength="3000" placeholder="예: 2x + 3 = 11을 푸는 첫 단계가 궁금해요. 또는 글의 주제·분량을 적어 주세요.">' + escapeHtml(task.prompt || '') + '</textarea>' +
+      '<p class="ai-status">버튼을 누르면 이 과제의 문제와 초안을 AI에 보내요. 개인정보는 적지 마세요. 호출 시 크레딧을 사용해요.</p>' +
+      '<h3>✨ AI 학습 도움</h3><p class="ai-status" id="ai-status-' + task.id + '" role="status">' + (aiRuns.has(task.id) ? 'AI가 도움을 작성하고 있어요…' : task.aiResult ? 'AI가 답했어요. 틀릴 수 있으니 내용을 확인해 주세요.' : '문제를 적고 AI 풀이 힌트를 누르거나, 아래 초안을 적고 AI 작성 도우미를 눌러 보세요.') + '</p>' +
+      '<div class="ai-result" id="ai-result-' + task.id + '" aria-label="AI 학습 도움 내용" aria-busy="' + aiRuns.has(task.id) + '">' + escapeHtml(task.aiResult || '') + '</div>' +
+      '<h3>남은 할 일을 체크해요</h3>' + steps.map((step, index) =>
+        '<label class="step-label"><input type="checkbox" data-step="' + index + '" data-task-id="' + task.id + '"' + (step.done ? ' checked' : '') + '><span>' + escapeHtml(step.text) + '</span></label>').join('') +
+      '<h3>💡 작성 힌트</h3><p class="hint-note">' + escapeHtml(guide.hint) + '</p>' +
+      '<details class="answer-help"><summary>✍️ 예시 답안·작성 틀 펼치기</summary><p class="hint-note">' + escapeHtml(guide.example) + '</p><p>실제 정답이 아닌 유형별 예시예요. 문제 조건과 수업 자료를 확인해 주세요.</p></details>' +
+      '<h3><label for="draft-' + task.id + '">나의 답안·메모</label></h3><textarea id="draft-' + task.id + '" data-draft="' + task.id + '" rows="4" maxlength="15000" placeholder="힌트를 참고해서 내 말로 써 보세요.">' + escapeHtml(task.draft || '') + '</textarea>' +
+      '<span class="draft-status" role="status">입력한 내용은 이 브라우저에 자동 저장돼요.</span></details>' + renderPhotoGrader(task) + '</div>';
+  }
+
+  async function askStudyAI(id, mode) {
+    const task = tasks.find(t => t.id === id);
+    if (!task || aiRuns.has(id) || photoLoading.has(id)) return;
+    const grading = mode === 'grade';
+    if (grading) photoOpen.add(id); else expandedTasks.add(id);
+    renderList();
+    const prefix = grading ? 'grade' : 'ai';
+    const status = () => document.getElementById(prefix + '-status-' + id);
+    const result = () => document.getElementById(prefix + '-result-' + id);
+    const setStatus = (text, failed) => { const el = status(); if (el) { el.textContent = text; el.classList.toggle('ai-error', !!failed); } };
+    if (grading && !photos.has(id)) {
+      setStatus('먼저 채점할 풀이 사진을 선택해 주세요.', true);
+      document.getElementById('photo-' + id).focus();
+      return;
+    }
+    if (!grading && !(task.prompt || '').trim()) {
+      setStatus('먼저 문제·작성 조건을 적어 주세요. 내용을 알아야 알맞게 도와줄 수 있어요.', true);
+      document.getElementById('prompt-' + id).focus();
+      return;
+    }
+    if (location.protocol === 'file:') { setStatus('AI 도움은 미리보기나 게시된 앱에서 사용할 수 있어요. 내려받은 파일에서는 기본 힌트를 참고해 주세요.', true); return; }
+    aiRuns.add(id);
+    document.querySelectorAll('[data-ai][data-task-id="' + id + '"]').forEach(button => { button.disabled = true; });
+    const photoInput = document.getElementById('photo-' + id);
+    if (photoInput) photoInput.disabled = true;
+    setStatus(grading ? 'AI가 사진 속 문제와 풀이를 읽고 채점하고 있어요…' : mode === 'hint' ? 'AI가 문제를 읽고 풀이 힌트를 준비하고 있어요…' : 'AI가 작성 조건과 초안을 살펴보고 있어요…');
+    result().setAttribute('aria-busy', 'true');
+    status().scrollIntoView({ block: 'center', behavior: 'instant' });
+    let text = '';
+    let complete = false;
+    try {
+      const response = await fetch('/api/study-ai', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mode: mode, title: task.title, subject: task.subject, prompt: task.prompt, draft: task.draft || '', ...(grading ? { image: photos.get(id).dataUrl, rubric: task.rubric || '' } : {}) }), signal: AbortSignal.timeout(75000) });
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}));
+        throw new Error(error.error || 'AI 요청을 완료하지 못했어요. 다시 시도해 주세요.');
+      }
+      if (!response.body || !response.headers.get('content-type').includes('text/event-stream')) throw new Error('AI 응답을 받지 못했어요. 다시 시도해 주세요.');
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      const consume = line => {
+        if (!line.startsWith('data:')) return;
+        const value = line.slice(5).trim();
+        if (value === '[DONE]') { complete = true; return; }
+        if (!value) return;
+        const event = JSON.parse(value);
+        if (event.error) throw new Error('AI 요청을 완료하지 못했어요. 다시 시도해 주세요.');
+        const delta = event.choices?.[0]?.delta?.content;
+        if (typeof delta === 'string') {
+          text += delta;
+          if (result()) result().textContent = text;
+          setStatus('AI가 도움을 작성하고 있어요…');
+        }
+      };
+      try {
+        while (true) {
+          const chunk = await reader.read();
+          if (chunk.done) break;
+          buffer += decoder.decode(chunk.value, { stream: true });
+          const lines = buffer.split('\n'); buffer = lines.pop();
+          lines.forEach(consume);
+        }
+        buffer += decoder.decode();
+        if (buffer.trim()) consume(buffer);
+      } finally { await reader.cancel().catch(() => {}); }
+      if (!text.trim() || !complete) throw new Error('AI 답변이 끝까지 도착하지 않았어요. 다시 시도해 주세요.');
+      if (grading) task.gradeResult = text; else task.aiResult = text;
+      const saved = saveTasks();
+      setStatus(saved ? grading ? 'AI 참고 채점이 끝났어요. 결과만 이 브라우저에 저장했어요. 공식 성적이 아니며 틀릴 수 있어요.' : 'AI가 답했어요. 이 브라우저에 저장했어요. 틀릴 수 있으니 내용을 확인해 주세요.' : 'AI가 답했어요. 저장하지 못했으니 내용을 따로 복사해 주세요.');
+    } catch (error) {
+      if (result()) result().textContent = text || (grading ? task.gradeResult : task.aiResult) || '';
+      setStatus(error.name === 'TimeoutError' ? 'AI 응답이 오래 걸리고 있어요. 입력은 그대로예요. 다시 눌러 주세요.' : ['TypeError', 'SyntaxError'].includes(error.name) ? 'AI 요청을 완료하지 못했어요. 입력과 사진은 그대로예요. 다시 시도해 주세요.' : error.message || 'AI 요청을 완료하지 못했어요. 다시 시도해 주세요.', true);
+    } finally {
+      aiRuns.delete(id);
+      document.querySelectorAll('[data-ai][data-task-id="' + id + '"]').forEach(button => { button.disabled = false; });
+      if (result()) result().setAttribute('aria-busy', 'false');
+      const currentPhotoInput = document.getElementById('photo-' + id);
+      if (currentPhotoInput) currentPhotoInput.disabled = false;
+    }
+  }
+
+  // ① 시작 화면 그리기
+  function renderHome() {
+    const c = getCounts();
+    let todayCnt = 0, soonCnt = 0;
+    tasks.forEach(function (t) {
+      if (t.done) return;
+      const left = daysLeft(t.due);
+      if (left === 0) todayCnt++;
+      if (left >= 0 && left <= 3) soonCnt++;
+    });
+    document.getElementById("homeTodo").textContent = c.todo;
+    document.getElementById("homeToday").textContent = "🔥 오늘 마감 " + todayCnt;
+    document.getElementById("homeSoon").textContent = "⏳ 3일 이내 " + soonCnt;
+    document.getElementById("homeTotal").textContent = c.total;
+    document.getElementById("homeDone").textContent = c.done;
+    document.getElementById("homeRate").textContent = (c.total ? Math.round(c.done / c.total * 100) : 0) + "%";
+
+    // 과목별 남은 과제 수 세기
+    const bySubject = {};
+    tasks.forEach(function (t) {
+      if (!t.done) bySubject[t.subject] = (bySubject[t.subject] || 0) + 1;
+    });
+    const names = Object.keys(bySubject);
+    document.getElementById("subjectGrid").innerHTML = names.length === 0
+      ? '<span style="color:var(--ink-soft);font-size:13.5px;font-weight:600">남은 과제가 없어요 ✨</span>'
+      : names.map(function (name) {
+          const col = subjectColor(name);
+          return '<span class="subject-chip" style="background:' + col.bg + ';color:' + col.text + '">' +
+            escapeHtml(name) + '<b>' + bySubject[name] + '</b></span>';
+        }).join("");
+
+    // 마감 가까운 미완료 과제 3개
+    const urgent = sortTasks(tasks.filter(function (t) { return !t.done; })).slice(0, 3);
+    const ul = document.getElementById("urgentList");
+    if (urgent.length === 0) {
+      ul.innerHTML = '<li class="empty"><span class="big">🎉</span>남은 과제가 없어요!<br>오늘은 푹 쉬어도 좋아요.</li>';
+      return;
+    }
+    ul.innerHTML = urgent.map(function (t) {
+      const b = getBadge(t);
+      return '<li class="urgent-item" data-go="manage" data-open-task="' + t.id + '" role="button" tabindex="0">' +
+        '<span class="dot" style="background:' + subjectColor(t.subject).bar + '"></span>' +
+        '<div class="info"><b>' + escapeHtml(t.title) + (t.demo ? ' <small class="sample-tag">예시</small>' : '') + '</b><span>' + escapeHtml(t.subject) + ' · ' + formatDate(t.due) + '</span><span style="color:#6550c4">남은 할 일 ' + remainingSteps(t) + '개 · 힌트 보기</span></div>' +
+        '<span class="badge ' + b.cls + '">' + b.text + '</span></li>';
+    }).join("");
+  }
+
+  // ② 과제 목록 그리기
+  function renderList() {
+    const c = getCounts();
+    document.getElementById("cntTodo").textContent = c.todo;
+    document.getElementById("cntDone").textContent = c.done;
+
+    let list = sortTasks(tasks);
+    if (currentFilter === "todo") list = list.filter(function (t) { return !t.done; });
+    if (currentFilter === "done") list = list.filter(function (t) { return t.done; });
+
+    const ul = document.getElementById("taskList");
+    if (list.length === 0) {
+      const msg = currentFilter === "done" ? "아직 완료한 과제가 없어요.<br>하나씩 체크해 볼까요? 💪"
+                : currentFilter === "todo" ? "남은 과제가 없어요! 대단해요 🎉"
+                : "등록된 과제가 없어요.<br>위에서 첫 과제를 추가해 보세요 ✍️";
+      ul.innerHTML = '<li class="empty"><span class="big">🗒️</span>' + msg + '</li>';
+      return;
+    }
+
+    ul.innerHTML = list.map(function (t) {
+      const b = getBadge(t);
+      const col = subjectColor(t.subject);
+      const left = daysLeft(t.due);
+      const isUrgent = !t.done && left >= 0 && left <= 1;
+      return '<li class="task' + (t.done ? " done" : "") + (isUrgent ? " urgent" : "") + '" data-id="' + t.id + '" style="border-left-color:' + col.bar + '">' +
+        '<button class="check" data-action="toggle" aria-label="완료 체크">' + (t.done ? "✓" : "") + '</button>' +
+        '<div class="task-body">' +
+          '<div class="task-title">' + escapeHtml(t.title) + (t.demo ? '<small class="sample-tag">예시</small>' : '') + '</div>' +
+          '<div class="task-meta">' +
+            '<span class="subject-tag" style="background:' + col.bg + ';color:' + col.text + '">' + escapeHtml(t.subject) + '</span>' +
+            '<span>📅 ' + formatDate(t.due) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<span class="badge ' + b.cls + '">' + b.text + '</span>' +
+        '<button class="del-btn" data-action="delete" aria-label="삭제">🗑</button>' +
+        renderStudyHelp(t) +
+      '</li>';
+    }).join("");
+
+    // 과목 자동완성 목록
+    const subjects = [];
+    tasks.forEach(function (t) { if (subjects.indexOf(t.subject) === -1) subjects.push(t.subject); });
+    document.getElementById("subjectList").innerHTML =
+      subjects.map(function (s) { return '<option value="' + escapeHtml(s) + '">'; }).join("");
+  }
+
+  // ③ 결과 화면 그리기
+  function renderResult() {
+    const c = getCounts();
+    const pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+    document.getElementById("resDone").textContent = c.done;
+    document.getElementById("resTodo").textContent = c.todo;
+    document.getElementById("donutPct").textContent = pct + "%";
+    // 도넛 그래프: 둘레(314.16) 중 완료 비율만큼 색칠
+    document.getElementById("donutRing").style.strokeDashoffset = 314.16 * (1 - pct / 100);
+
+    // 응원 문구
+    let emoji, text;
+    if (c.total === 0)      { emoji = "🗒️"; text = "아직 등록된 과제가 없어요. 첫 과제를 추가해 볼까요?"; }
+    else if (pct === 100)   { emoji = "🏆"; text = "모든 과제 완료! 정말 수고 많았어요. 오늘은 마음껏 쉬어요!"; }
+    else if (pct >= 70)     { emoji = "🚀"; text = "거의 다 왔어요! 남은 " + c.todo + "개만 끝내면 완벽해요."; }
+    else if (pct >= 30)     { emoji = "💪"; text = "좋은 흐름이에요! 마감이 가까운 과제부터 하나씩 해 봐요."; }
+    else                    { emoji = "🌱"; text = "시작이 반이에요! 오늘 할 과제 하나만 골라서 끝내 볼까요?"; }
+    document.getElementById("cheerEmoji").textContent = emoji;
+    document.getElementById("cheerText").textContent = text;
+
+    // 끝낸 과제 목록
+    const doneTasks = tasks.filter(function (t) { return t.done; });
+    document.getElementById("doneListCount").textContent = doneTasks.length + "건";
+    document.getElementById("doneList").innerHTML = doneTasks.length === 0
+      ? '<li class="empty" style="border:none;display:block">아직 완료한 과제가 없어요 🙂</li>'
+      : doneTasks.map(function (t) {
+          return '<li><span class="tick">✓</span>' + escapeHtml(t.title) + '<span class="sub">' + escapeHtml(t.subject) + '</span></li>';
+        }).join("");
+  }
+
+  // 전체 다시 그리기
+  function renderAll() {
+    renderHome();
+    renderList();
+    renderResult();
+    const todo = getCounts().todo;
+    const tabBadge = document.getElementById("tabBadge");
+    tabBadge.textContent = todo;
+    tabBadge.hidden = todo === 0;
+  }
+
+  // 화면 이동
+  function showScreen(name) {
+    document.querySelectorAll(".screen").forEach(function (s) { s.classList.remove("active"); });
+    document.getElementById("screen-" + name).classList.add("active");
+    document.querySelectorAll(".tab").forEach(function (t) {
+      t.classList.toggle("active", t.dataset.go === name);
+    });
+    if (name === "result") {
+      // 도넛이 0부터 차오르는 효과
+      const ring = document.getElementById("donutRing");
+      ring.style.strokeDashoffset = 314.16;
+      requestAnimationFrame(function () { requestAnimationFrame(renderResult); });
+    }
+    window.scrollTo(0, 0);
+  }
+
+  // 과제 추가
+  function addTask() {
+    const titleEl = document.getElementById("inTitle");
+    const subjectEl = document.getElementById("inSubject");
+    const dueEl = document.getElementById("inDue");
+    const title = titleEl.value.trim();
+    const subject = subjectEl.value.trim();
+    const due = dueEl.value;
+
+    // 빈 칸 확인
+    let firstEmpty = null;
+    [titleEl, subjectEl, dueEl].forEach(function (el) {
+      el.classList.remove("error");
+      if (!el.value.trim()) {
+        void el.offsetWidth;          // 흔들림 애니메이션 다시 시작
+        el.classList.add("error");
+        if (!firstEmpty) firstEmpty = el;
+      }
+    });
+    if (firstEmpty) {
+      showToast("과제명, 과목명, 제출 기한을 모두 입력해 주세요 🙏");
+      firstEmpty.focus();
+      return;
+    }
+
+    const customSteps = document.getElementById('inSteps').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 20);
+    tasks.push({ id: Date.now(), title: title, subject: subject, due: due, done: false,
+      prompt: document.getElementById('inPrompt').value.trim(),
+      steps: customSteps.length ? customSteps.map(text => ({ text: text, done: false })) : undefined,
+      draft: '' });
+    saveTasks();
+    titleEl.value = "";
+    subjectEl.value = "";
+    dueEl.value = "";
+    document.getElementById('inPrompt').value = '';
+    document.getElementById('inSteps').value = '';
+    currentFilter = "all";
+    updateChips();
+    renderAll();
+    showToast("📌 '" + (title.length > 12 ? title.slice(0, 12) + "…" : title) + "' 추가 완료!");
+  }
+
+  // 완료 체크 / 취소
+  function toggleTask(id, li) {
+    const task = tasks.find(function (t) { return t.id === id; });
+    if (!task) return;
+    task.done = !task.done;
+    getSteps(task).forEach(step => { step.done = task.done; });
+    saveTasks();
+
+    if (task.done) {
+      li.classList.add("done", "pop");
+      li.querySelector(".check").textContent = "✓";
+      const rect = li.querySelector(".check").getBoundingClientRect();
+      popConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      const left = getCounts().todo;
+      showToast(left === 0 ? "🏆 모든 과제 끝! 최고예요!" : "🎉 잘했어요! 남은 과제 " + left + "개");
+    } else {
+      showToast("↩️ 미완료로 되돌렸어요");
+    }
+    // 잠깐 반응을 보여 준 뒤 순서 다시 정렬
+    setTimeout(renderAll, 450);
+  }
+
+  // 과제 삭제 (되돌리기 가능)
+  function deleteTask(id, li) {
+    const index = tasks.findIndex(function (t) { return t.id === id; });
+    if (index === -1) return;
+    lastDeleted = { task: tasks[index], index: index };
+    tasks.splice(index, 1);
+    saveTasks();
+    li.classList.add("removing");
+    setTimeout(renderAll, 280);
+    showToast("🗑 삭제했어요", true);
+  }
+  function undoDelete() {
+    if (!lastDeleted) return;
+    tasks.splice(lastDeleted.index, 0, lastDeleted.task);
+    lastDeleted = null;
+    saveTasks();
+    renderAll();
+    showToast("✨ 다시 살려 냈어요");
+  }
+
+  // 아래쪽 알림 메시지
+  function showToast(msg, withUndo) {
+    const toast = document.getElementById("toast");
+    document.getElementById("toastText").textContent = msg;
+    document.getElementById("undoBtn").hidden = !withUndo;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, withUndo ? 3500 : 2000);
+  }
+
+  // 체크했을 때 이모지가 톡톡 튀는 효과
+  function popConfetti(x, y) {
+    const items = ["🎉", "⭐", "💖", "✨", "🌸", "💜"];
+    for (let i = 0; i < 8; i++) {
+      const s = document.createElement("span");
+      s.className = "confetti";
+      s.textContent = items[i % items.length];
+      const angle = (Math.PI * 2 / 8) * i;
+      s.style.left = (x - 9) + "px";
+      s.style.top = (y - 11) + "px";
+      s.style.setProperty("--dx", Math.cos(angle) * 55 + "px");
+      s.style.setProperty("--dy", Math.sin(angle) * 55 - 20 + "px");
+      document.body.appendChild(s);
+      setTimeout(function () { s.remove(); }, 950);
+    }
+  }
+
+  // 필터 버튼 모양 맞추기
+  function updateChips() {
+    document.querySelectorAll(".chip").forEach(function (c) {
+      c.classList.toggle("active", c.dataset.filter === currentFilter);
+    });
+  }
+
+  // 오늘 날짜 표시
+  function showToday() {
+    const d = new Date();
+    const text = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WEEKDAYS[d.getDay()] + "요일";
+    document.getElementById("todayChip").textContent = "📅 " + (d.getMonth() + 1) + "/" + d.getDate() + " (" + WEEKDAYS[d.getDay()] + ")";
+    document.getElementById("greetDate").textContent = text;
+    document.getElementById("resultDate").textContent = text + " 기준";
+  }
+
+  // PC에서는 탭바를 상단으로 옮기기
+  function placeTabbar() {
+    const tabbar = document.getElementById("tabbar");
+    const wide = window.matchMedia("(min-width: 900px)").matches;
+    const target = wide ? document.getElementById("navSlot") : document.querySelector(".app");
+    if (tabbar.parentElement !== target) target.appendChild(tabbar);
+  }
+
+  // ---------- 3-4. 이벤트 연결 ----------
+
+  // data-go 속성이 있는 버튼 → 화면 이동
+  document.addEventListener("click", function (e) {
+    const goBtn = e.target.closest("[data-go]");
+    if (goBtn) {
+      if (goBtn.dataset.openTask) {
+        const id = Number(goBtn.dataset.openTask);
+        expandedTasks.add(id);
+        currentFilter = 'todo';
+        updateChips();
+        renderList();
+      }
+      showScreen(goBtn.dataset.go);
+      if (goBtn.dataset.openTask) {
+        const help = document.querySelector('.study-help[data-task-id="' + goBtn.dataset.openTask + '"]');
+        if (help) { help.scrollIntoView({ block: 'center' }); help.querySelector('summary').focus({ preventScroll: true }); }
+      }
+    }
+  });
+  document.getElementById('urgentList').addEventListener('keydown', function(e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-open-task]')) { e.preventDefault(); e.target.click(); }
+  });
+  document.getElementById('taskList').addEventListener('toggle', function(e) {
+    if (e.target.matches('.photo-grade')) {
+      const id = Number(e.target.dataset.photoPanel);
+      if (e.target.open) photoOpen.add(id); else photoOpen.delete(id);
+      return;
+    }
+    if (!e.target.matches('.study-help')) return;
+    const id = Number(e.target.dataset.taskId);
+    if (e.target.open) expandedTasks.add(id); else expandedTasks.delete(id);
+  }, true);
+  document.getElementById('taskList').addEventListener('change', function(e) {
+    if (e.target.matches('[data-photo]')) { void selectGradingPhoto(e.target); return; }
+    if (!e.target.matches('[data-step]')) return;
+    const task = tasks.find(t => t.id === Number(e.target.dataset.taskId));
+    if (!task) return;
+    const index = Number(e.target.dataset.step);
+    getSteps(task)[index].done = e.target.checked;
+    if (!e.target.checked) task.done = false;
+    expandedTasks.add(task.id);
+    saveTasks();
+    renderAll();
+    const checkbox = document.querySelector('.study-help[data-task-id="' + task.id + '"] [data-step="' + index + '"]');
+    if (checkbox) checkbox.focus({ preventScroll: true });
+  });
+  document.getElementById('taskList').addEventListener('input', function(e) {
+    if (e.target.matches('[data-rubric]')) {
+      const task = tasks.find(t => t.id === Number(e.target.dataset.rubric));
+      if (task) { task.rubric = e.target.value; saveTasks(); }
+      return;
+    }
+    if (e.target.matches('[data-prompt]')) {
+      const task = tasks.find(t => t.id === Number(e.target.dataset.prompt));
+      if (task) {
+        task.prompt = e.target.value;
+        document.querySelectorAll('[data-prompt="' + task.id + '"]').forEach(el => { if (el !== e.target) el.value = task.prompt; });
+        saveTasks();
+      }
+      return;
+    }
+    if (!e.target.matches('[data-draft]')) return;
+    const task = tasks.find(t => t.id === Number(e.target.dataset.draft));
+    if (!task) return;
+    task.draft = e.target.value;
+    const saved = saveTasks();
+    e.target.nextElementSibling.textContent = saved ? '지금 이 브라우저에 저장했어요.' : '저장하지 못했어요. 내용을 따로 복사해 주세요.';
+  });
+  document.getElementById('taskList').addEventListener('click', function(e) {
+    const remove = e.target.closest('[data-photo-remove]');
+    if (remove) {
+      const id = Number(remove.dataset.photoRemove);
+      if (aiRuns.has(id) || photoLoading.has(id)) return;
+      photos.delete(id);
+      document.getElementById('photo-preview-' + id).innerHTML = '';
+      document.getElementById('photo-' + id).value = '';
+      const status = document.getElementById('grade-status-' + id);
+      status.textContent = '사진을 지웠어요. 새 사진을 선택해 주세요. 이전 채점 결과는 그대로예요.';
+      status.classList.remove('ai-error');
+      return;
+    }
+    const button = e.target.closest('[data-ai]');
+    if (button) void askStudyAI(Number(button.dataset.taskId), button.dataset.ai);
+  });
+
+  // 추가 버튼 + 엔터키
+  document.getElementById("addBtn").addEventListener("click", addTask);
+  ["inTitle", "inSubject", "inDue"].forEach(function (id) {
+    const el = document.getElementById(id);
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter") addTask(); });
+    el.addEventListener("input", function () { el.classList.remove("error"); });
+  });
+
+  // 목록 안의 체크 / 삭제 버튼
+  document.getElementById("taskList").addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    const li = btn.closest(".task");
+    const id = Number(li.dataset.id);
+    if (btn.dataset.action === "toggle") toggleTask(id, li);
+    if (btn.dataset.action === "delete") deleteTask(id, li);
+  });
+
+  // 필터 버튼
+  document.querySelectorAll(".chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      currentFilter = chip.dataset.filter;
+      updateChips();
+      renderList();
+    });
+  });
+
+  document.getElementById("undoBtn").addEventListener("click", undoDelete);
+  window.addEventListener("resize", placeTabbar);
+
+  // ---------- 시작! ----------
+  loadTasks();
+  showToday();
+  placeTabbar();
+  renderAll();
+</script>
+</body>
+</html>

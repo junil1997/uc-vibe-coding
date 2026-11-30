@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Place · 대륙별 여행지 추천</title>
+<meta name="description" content="대륙, 나라, 도시를 차례로 골라 꼭 가 볼 명소를 추천받는 여행지 안내">
+<meta property="og:title" content="Travel Place · 대륙별 여행지 추천">
+<meta property="og:description" content="대륙, 나라, 도시를 차례로 골라 꼭 가 볼 명소를 추천받는 여행지 안내">
+<style>
+/* =========================================================
+   1. 기본 색상 · 글꼴 (디자인 토큰)
+   ========================================================= */
+:root{
+  --bg:#F5F7FB; --card:#FFFFFF; --ink:#141B2D; --sub:#5C667A; --mute:#8A93A6;
+  --line:#E4E8F0; --brand:#2F6BFF; --brand-d:#1F55DB; --brand-l:#EAF0FF;
+  --mint:#00B8A9; --heart:#FF4D6A; --radius:18px;
+  --shadow:0 1px 2px rgba(20,27,45,.05),0 6px 20px rgba(20,27,45,.06);
+  --shadow-h:0 2px 4px rgba(20,27,45,.06),0 14px 32px rgba(20,27,45,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.5; overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* =========================================================
+   2. 상단 헤더
+   ========================================================= */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);
+  backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.3px}
+.logo .mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#16C1F5);
+  display:grid;place-items:center;box-shadow:0 4px 10px rgba(47,107,255,.35)}
+.logo b{color:var(--brand)}
+.fav-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff;
+  border:1px solid var(--line);font-weight:700;font-size:14px;transition:.2s}
+.fav-btn:hover{border-color:var(--heart);color:var(--heart)}
+.fav-btn:active{transform:scale(.96)}
+.fav-btn .n{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--heart);color:#fff;
+  font-size:12px;display:grid;place-items:center}
+
+/* =========================================================
+   3. 히어로 (검색창)
+   ========================================================= */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(135deg,#2F6BFF 0%,#2C8BFF 45%,#13C2E8 100%)}
+.hero .deco{position:absolute;inset:0;pointer-events:none}
+.hero .wrap{position:relative;padding-top:28px;padding-bottom:30px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;
+  background:rgba(255,255,255,.18);padding:5px 11px;border-radius:999px;letter-spacing:.2px}
+.hero h1{font-size:27px;line-height:1.3;font-weight:800;letter-spacing:-.6px;margin:12px 0 6px}
+.hero p.lead{font-size:14.5px;opacity:.92}
+.search{margin-top:18px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;
+  padding:0 8px 0 16px;height:54px;box-shadow:0 10px 30px rgba(10,30,90,.25);color:var(--ink)}
+.search svg{flex:none}
+.search input{flex:1;min-width:0;border:0;outline:0;font-size:15.5px;height:100%;background:transparent}
+.search input::placeholder{color:var(--mute)}
+.search .clear{width:34px;height:34px;border-radius:10px;display:none;place-items:center;color:var(--mute);font-size:18px}
+.search .clear.show{display:grid}
+.search .clear:hover{background:var(--bg)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quick button{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);transition:.2s}
+.quick button:hover{background:rgba(255,255,255,.3)}
+.quick button:active{transform:scale(.95)}
+
+/* =========================================================
+   4. 섹션 공통 · 단계(STEP) 제목
+   ========================================================= */
+section.block{margin-top:26px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sec-head h2{font-size:18px;font-weight:800;letter-spacing:-.4px;display:flex;align-items:center;gap:8px}
+.step{font-size:11px;font-weight:800;color:var(--brand);background:var(--brand-l);padding:3px 8px;border-radius:6px;letter-spacing:.5px}
+.sec-head .side{font-size:13px;color:var(--mute);white-space:nowrap}
+.link-btn{font-size:13px;font-weight:700;color:var(--brand);padding:4px 2px}
+.link-btn:hover{text-decoration:underline}
+
+/* 대륙 카드 */
+.continents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.continent{position:relative;background:var(--card);border:2px solid transparent;border-radius:16px;padding:12px 4px 10px;
+  text-align:center;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s,background .2s}
+.continent:hover{transform:translateY(-2px);box-shadow:var(--shadow-h)}
+.continent:active{transform:scale(.97)}
+.continent .em{font-size:26px;line-height:1;display:block;margin-bottom:5px}
+.continent .nm{font-weight:800;font-size:14px;letter-spacing:-.3px;word-break:keep-all}
+.continent .ct{font-size:11.5px;color:var(--mute);font-weight:600;margin-top:1px}
+.continent.on{border-color:var(--brand);background:var(--brand);color:#fff}
+.continent.on .ct{color:rgba(255,255,255,.8)}
+.continent.has:not(.on)::after{content:"";position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+
+/* 대륙을 누르면 펼쳐지는 나라 목록 */
+.country-panel{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 12px 12px;
+  animation:panelIn .28s ease}
+.country-panel:empty{display:none}
+@keyframes panelIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.cp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cp-head b{font-size:15px;font-weight:800}
+.cp-head small{font-size:12.5px;color:var(--mute);font-weight:600;margin-left:4px}
+.cp-close{font-size:12.5px;font-weight:700;color:var(--mute);padding:4px 8px;border-radius:8px}
+.cp-close:hover{background:var(--bg);color:var(--ink)}
+.region + .region{margin-top:12px}
+.region-nm{font-size:12px;font-weight:800;color:var(--sub);margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.region-nm::after{content:"";flex:1;height:1px;background:var(--line)}
+.cp-hint{font-size:12.5px;color:var(--mute);margin-top:10px;text-align:center}
+
+/* 한국에서 가려면 (나라별 준비물) */
+.prep{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:hidden}
+.prep:empty{display:none}
+.prep summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
+.prep summary::-webkit-details-marker{display:none}
+.prep summary b{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.prep summary .visa{display:inline-block;margin-left:6px;font-size:12.5px;font-weight:800;color:#007A70;background:#E6F8F6;padding:3px 9px;border-radius:999px;vertical-align:1px}
+.prep summary .visa.warn{color:#B54708;background:#FEF0C7}
+.prep summary .tg{font-size:12.5px;color:var(--mute);font-weight:700;white-space:nowrap}
+.prep summary .tg::after{content:" ▼"}
+.prep[open] summary .tg::after{content:" ▲"}
+.prep-body{display:grid;gap:10px;padding:0 16px 14px}
+.prep-col{background:var(--bg);border-radius:14px;padding:12px 14px}
+.prep-col h4{font-size:13.5px;font-weight:800;margin-bottom:7px}
+.prep-col ul{list-style:none;display:grid;gap:6px}
+.prep-col li{font-size:13.5px;color:var(--sub);line-height:1.55;padding-left:14px;position:relative;word-break:keep-all}
+.prep-col li::before{content:"";position:absolute;left:2px;top:.65em;width:5px;height:5px;border-radius:50%;background:var(--brand)}
+.prep-note{font-size:12px;color:var(--mute);padding:0 16px 14px;line-height:1.5;word-break:keep-all}
+.prep summary .fly{display:inline-block;margin-left:4px;font-size:12.5px;font-weight:800;color:var(--brand);background:var(--brand-l);padding:3px 9px;border-radius:999px;vertical-align:1px}
+.prep summary .fly.no{color:var(--sub);background:#EEF1F6}
+.prep-fly{grid-column:1/-1;background:linear-gradient(135deg,#EAF0FF,#F3FBFF);border-radius:14px;padding:12px 14px}
+.prep-fly h4{font-size:13.5px;font-weight:800;margin-bottom:8px}
+.fly-routes{display:flex;flex-wrap:wrap;gap:8px}
+.fly-row + .fly-row{margin-top:10px;padding-top:10px;border-top:1px dashed #C9D6F5}
+.fly-from{font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.fly-from em{font-style:normal;font-size:11.5px;font-weight:800;color:#007A70;background:#E6F8F6;padding:2px 7px;border-radius:999px}
+.fly-from em.no{color:var(--sub);background:#EEF1F6}
+.fly-none{font-size:13px;color:var(--sub);line-height:1.5;word-break:keep-all}
+.prep summary .fly.pus{color:#6D28D9;background:#F1E9FF}
+.fly-route{background:#fff;border:1px solid #D9E3FB;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:8px;font-size:13.5px}
+.fly-route .to{font-weight:800}
+.fly-route .arr{color:var(--brand);font-weight:800}
+.fly-route .tm{color:var(--sub);font-weight:600}
+.fly-note{font-size:12.5px;color:var(--sub);margin-top:8px;line-height:1.5;word-break:keep-all}
+.map-link{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:13px;font-weight:800;color:var(--brand);background:var(--brand-l);padding:7px 11px;border-radius:999px;text-decoration:none}
+.map-link:hover{filter:brightness(.96)}
+.map-link:focus-visible,.map-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.d-map{display:block;width:100%;height:220px;border:0;border-radius:12px;margin-top:10px;background:#EEF1F6}
+.map-btn{display:flex;align-items:center;justify-content:center;margin-top:10px;height:46px;text-decoration:none;width:100%}
+.prep-col.law{background:#FFF6EC}
+.prep-col.law li::before{background:#E8730C}
+.prep-col.back{background:#F1F4F9}
+.prep-col.back p{font-size:13.5px;color:var(--sub);line-height:1.6;word-break:keep-all}
+@media (min-width:720px){.prep-body{grid-template-columns:repeat(3,1fr)}.prep-col.back{grid-column:span 2}}
+
+/* 나라 카드 */
+.countries{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.country-panel .country{box-shadow:none;border-color:var(--line);background:#FAFBFD}
+.country-panel .country.on{border-color:var(--brand)}
+.country .ct{font-size:11px;color:var(--mute);font-weight:600;margin-top:2px}
+.country{position:relative;background:var(--card);border:2px solid transparent;border-radius:16px;padding:14px 8px 12px;
+  text-align:center;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}
+.country:hover{transform:translateY(-2px);box-shadow:var(--shadow-h)}
+.country:active{transform:scale(.97)}
+.country .em{font-size:30px;line-height:1;display:block;margin-bottom:6px}
+.country .nm{font-weight:800;font-size:15px}
+.country .en{font-size:11.5px;color:var(--mute);font-weight:600;letter-spacing:.3px}
+.country.on{border-color:var(--brand);background:linear-gradient(180deg,#fff, #F3F7FF)}
+.country.on::after{content:"✓";position:absolute;top:8px;right:9px;width:18px;height:18px;border-radius:50%;
+  background:var(--brand);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+
+/* 도시 칩 (가로 스크롤 — 칩 영역 안에서만) */
+.cities{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -16px;padding-left:16px;padding-right:16px;
+  scrollbar-width:none;scroll-snap-type:x proximity}
+.cities::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;padding:9px 15px;border-radius:999px;background:#fff;border:1px solid var(--line);
+  font-size:14px;font-weight:700;color:var(--sub);transition:.2s;white-space:nowrap}
+.chip:hover{border-color:#B9C8F5;color:var(--ink)}
+.chip:active{transform:scale(.95)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip small{font-weight:600;opacity:.7;margin-left:3px}
+
+.city-info{margin-top:6px;display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:12px 14px;
+  border:1px solid var(--line)}
+.city-info .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:var(--brand-l)}
+.city-info b{font-size:15px}
+.city-info .en{font-size:12px;color:var(--mute);margin-left:4px;font-weight:600}
+.city-info p{font-size:13px;color:var(--sub);line-height:1.45}
+
+/* 취향 태그 */
+.tags-row{display:flex;flex-wrap:wrap;gap:8px}
+.tag-btn{padding:8px 13px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:700;
+  color:var(--sub);transition:.2s;display:flex;align-items:center;gap:5px}
+.tag-btn:hover{border-color:#9DD8D1;color:var(--ink)}
+.tag-btn:active{transform:scale(.95)}
+.tag-btn.on{background:#E6F8F6;border-color:var(--mint);color:#007A70}
+.scope{display:none;margin-top:10px;background:#E9EDF4;border-radius:12px;padding:4px;gap:4px;width:max-content;max-width:100%}
+.scope.show{display:flex}
+.scope button{padding:7px 14px;border-radius:9px;font-size:13px;font-weight:700;color:var(--sub);transition:.2s}
+.scope button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+/* =========================================================
+   5. 관광지 사진 카드
+   ========================================================= */
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.crumb{font-size:12.5px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.result-head h2{font-size:19px;font-weight:800;letter-spacing:-.4px}
+.result-head h2 .cnt{color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;
+  transition:transform .25s,box-shadow .25s;animation:rise .45s both;animation-delay:calc(var(--i,0) * 45ms);
+  display:flex;flex-direction:column;text-align:left}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-h)}
+.card:active{transform:scale(.98)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.photo{position:relative;aspect-ratio:1/1;background:linear-gradient(150deg,var(--g1),var(--g2));overflow:hidden;display:grid;place-items:center}
+.photo svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.photo .big{position:relative;font-size:56px;line-height:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.22));transition:transform .35s}
+.card:hover .photo .big{transform:scale(1.08) rotate(-3deg)}
+.photo .where{position:absolute;left:10px;bottom:10px;font-size:11.5px;font-weight:700;color:#fff;
+  background:rgba(10,15,30,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:4px 9px;border-radius:999px}
+.photo .match{position:absolute;left:10px;top:10px;font-size:11px;font-weight:800;color:#007A70;background:#fff;padding:3px 8px;border-radius:999px}
+.heart{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .2s}
+.heart:hover{transform:scale(1.1)}
+.heart:active{transform:scale(.88)}
+.heart svg{width:19px;height:19px;fill:none;stroke:#5C667A;stroke-width:2;transition:.2s}
+.heart.on svg{fill:var(--heart);stroke:var(--heart)}
+.heart.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.3)}}
+
+.card-body{padding:11px 12px 13px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card-body h3{font-size:15px;font-weight:800;letter-spacing:-.3px;line-height:1.3}
+.card-body .en{font-size:11.5px;color:var(--mute);font-weight:600}
+.card-body .sum{font-size:12.5px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto;padding-top:4px}
+.mini-tags span{font-size:11px;font-weight:700;color:var(--sub);background:#F1F3F8;padding:2px 7px;border-radius:6px}
+
+.empty{grid-column:1/-1;text-align:center;background:#fff;border-radius:var(--radius);padding:34px 18px;border:1px dashed #CBD3E1}
+.empty .e{font-size:40px}
+.empty b{display:block;margin:6px 0 4px;font-size:16px}
+.empty p{font-size:13.5px;color:var(--sub)}
+.empty .btns{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{padding:11px 18px;border-radius:12px;font-weight:800;font-size:14px;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-d)}
+.btn.ghost{background:#fff;border:1px solid var(--line)}
+.btn.ghost:hover{border-color:#B9C8F5}
+.btn:active{transform:scale(.97)}
+
+footer{margin:40px 0 0;padding:22px 0 30px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--mute)}
+footer .credit{margin-top:4px;font-size:11px;opacity:.85}
+
+/* =========================================================
+   6. 상세 정보 시트(모달) · 찜 목록
+   ========================================================= */
+.dim{position:fixed;inset:0;z-index:50;background:rgba(10,15,30,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.dim.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:60;left:0;right:0;bottom:0;max-height:92vh;background:#fff;border-radius:24px 24px 0 0;
+  transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;overflow:hidden}
+.sheet.show{transform:none}
+.sheet .scroll{overflow-y:auto;overscroll-behavior:contain}
+.sheet .grab{position:absolute;top:8px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:rgba(255,255,255,.7);z-index:3}
+
+.d-photo{position:relative;height:250px;background:linear-gradient(150deg,var(--g1),var(--g2));display:grid;place-items:center;overflow:hidden}
+.d-photo svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.d-photo .big{position:relative;font-size:96px;line-height:1;filter:drop-shadow(0 12px 20px rgba(0,0,0,.25));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.d-photo .where{position:absolute;left:16px;bottom:14px;font-size:12.5px;font-weight:700;color:#fff;background:rgba(10,15,30,.4);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:5px 11px;border-radius:999px}
+.round{position:absolute;top:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;
+  box-shadow:0 2px 10px rgba(0,0,0,.15);transition:transform .2s;font-size:18px;font-weight:700;z-index:2}
+.round:hover{transform:scale(1.08)}
+.round:active{transform:scale(.9)}
+.round.close{left:14px}
+.d-photo .heart{right:14px;top:14px;width:40px;height:40px}
+.d-body{padding:18px 18px 8px}
+.d-body h2{font-size:23px;font-weight:800;letter-spacing:-.6px;line-height:1.25}
+.d-body .en{font-size:13px;color:var(--mute);font-weight:600;margin-top:2px}
+.d-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.d-tags span{font-size:12.5px;font-weight:700;color:#007A70;background:#E6F8F6;padding:4px 10px;border-radius:8px}
+.d-sum{font-size:15px;color:var(--ink);line-height:1.6}
+.box{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+.box h4{font-size:13px;font-weight:800;color:var(--sub);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.loc-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px;font-weight:700}
+.loc-line .arr{color:var(--mute);font-weight:400}
+.loc-desc{font-size:13.5px;color:var(--sub);margin-top:6px}
+.feat{list-style:none;display:flex;flex-direction:column;gap:9px}
+.feat li{display:flex;gap:10px;font-size:14px;line-height:1.5}
+.feat li .no{flex:none;width:22px;height:22px;border-radius:7px;background:var(--brand);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.two{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.two .box{margin-top:0;background:#FAFBFD}
+.two .box p{font-size:14px;line-height:1.5}
+.more{margin-top:18px}
+.more h4{font-size:14px;font-weight:800;margin-bottom:10px}
+.more-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.more-row::-webkit-scrollbar{display:none}
+.mini{flex:none;width:128px;text-align:left;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);transition:.2s}
+.mini:hover{border-color:#B9C8F5;transform:translateY(-2px)}
+.mini .ph{height:76px;display:grid;place-items:center;font-size:34px;background:linear-gradient(150deg,var(--g1),var(--g2))}
+.mini b{display:block;font-size:12.5px;padding:7px 9px 0;line-height:1.3}
+.mini small{display:block;font-size:11px;color:var(--mute);padding:0 9px 8px}
+.d-actions{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
+.d-actions .btn{flex:1;height:50px}
+.btn.save.on{background:#FFF0F3;color:var(--heart);border:1px solid #FFC6D1}
+
+/* 찜 목록 */
+.fav-list{padding:22px 18px 18px}
+.fav-list h3{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.fav-list .s{font-size:13px;color:var(--sub);margin:2px 0 14px}
+.fav-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;border:1px solid var(--line);margin-bottom:8px;cursor:pointer;transition:.2s}
+.fav-item:hover{border-color:#B9C8F5;background:#FAFBFF}
+.fav-item .ph{flex:none;width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-size:28px;background:linear-gradient(150deg,var(--g1),var(--g2))}
+.fav-item .t{flex:1;min-width:0}
+.fav-item .t b{display:block;font-size:14.5px}
+.fav-item .t small{font-size:12px;color:var(--mute)}
+.fav-item .rm{flex:none;width:34px;height:34px;border-radius:10px;color:var(--mute);font-size:16px}
+.fav-item .rm:hover{background:#FFF0F3;color:var(--heart)}
+
+/* 알림 토스트 */
+.toast{position:fixed;left:50%;bottom:28px;z-index:80;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;
+  padding:11px 18px;border-radius:12px;font-size:14px;font-weight:700;transition:.3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* =========================================================
+   7. 반응형 (태블릿 · PC)
+   ========================================================= */
+@media (min-width:720px){
+  .hero .wrap{padding-top:52px;padding-bottom:56px}
+  .hero h1{font-size:40px}
+  .hero p.lead{font-size:17px}
+  .search{max-width:640px;height:60px}
+  .countries{grid-template-columns:repeat(5,1fr);gap:12px}
+  .continent .em{font-size:30px}
+  .continent .nm{font-size:15px}
+  .country{padding:18px 8px 14px}
+  .country .em{font-size:36px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:16px}
+  .cities{margin:0;padding-left:2px;padding-right:2px;flex-wrap:wrap}
+  .sheet{left:50%;right:auto;bottom:auto;top:50%;width:620px;max-height:88vh;border-radius:24px;
+    transform:translate(-50%,-46%) scale(.97);opacity:0;transition:transform .3s,opacity .25s;pointer-events:none}
+  .sheet.show{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .sheet .grab{display:none}
+  .d-photo{height:280px}
+  .two{grid-template-columns:1fr 1fr}
+  .toast{bottom:36px}
+}
+@media (min-width:1080px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .layout{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start}
+  .layout .filters{position:sticky;top:78px}
+  .layout .filters .countries{grid-template-columns:repeat(3,1fr)}
+  .layout .filters .cities{flex-wrap:wrap}
+  .layout #results{margin-top:26px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     화면 ① 헤더
+     ========================================================= -->
+<header class="top">
+  <div class="wrap">
+    <div class="logo">
+      <span class="mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      </span>
+      Travel <b>Place</b>
+    </div>
+    <button class="fav-btn" id="favOpen" aria-label="찜 목록 열기">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="#FF4D6A"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8 3 4 6.9 4c2.2 0 3.6 1.2 5.1 3 1.5-1.8 2.9-3 5.1-3C21 4 23.1 8 21.6 11.6 19.5 16.4 12 21 12 21z"/></svg>
+      찜 <span class="n" id="favCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- =========================================================
+     화면 ② 히어로 + 검색 (핵심① 정보 검색)
+     ========================================================= -->
+<div class="hero">
+  <svg class="deco" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="350" cy="30" r="70" fill="rgba(255,255,255,.08)"/>
+    <circle cx="380" cy="170" r="40" fill="rgba(255,255,255,.06)"/>
+    <path d="M-10 190 C 90 120, 200 210, 300 120 S 420 60, 430 50" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.6" stroke-dasharray="4 7"/>
+    <text x="318" y="66" font-size="22" transform="rotate(-25 330 60)">✈️</text>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow" id="stats">🌏 대륙 · 나라 · 도시 · 명소</span>
+    <h1>어디로 떠나볼까요?</h1>
+    <p class="lead">대륙 → 나라 → 도시 순서로 고르면 꼭 가 볼 명소를 추천해 드려요.</p>
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="대륙, 나라, 도시, 관광지 이름 검색" autocomplete="off" aria-label="여행지 검색">
+      <button class="clear" id="qClear" type="button" aria-label="검색어 지우기">✕</button>
+    </label>
+    <div class="quick" id="quick">
+      <button data-q="교토">#교토</button>
+      <button data-q="해변">#해변</button>
+      <button data-q="세계유산">#세계유산</button>
+      <button data-q="파리">#파리</button>
+      <button data-q="런던">#런던</button>
+      <button data-q="유럽">#유럽</button>
+      <button data-q="야시장">#야시장</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     화면 ③ 메인: 대륙 → 나라 → 도시 → 취향 → 관광지 카드
+     ========================================================= -->
+<main class="wrap">
+  <div class="layout">
+    <div class="filters">
+      <!-- STEP 1 나라 선택 -->
+      <section class="block" id="secCountry">
+        <div class="sec-head">
+          <h2><span class="step">STEP 1</span>대륙 · 나라 선택</h2>
+          <span class="side" id="nowCountry"></span>
+        </div>
+        <div class="continents" id="continents"></div>
+        <div class="country-panel" id="countries"></div>
+      </section>
+
+      <!-- STEP 2 도시 선택 (나라별 5개) -->
+      <section class="block" id="secCity">
+        <div class="sec-head">
+          <h2><span class="step">STEP 2</span>도시 선택</h2>
+          <span class="side" id="cityCount"></span>
+        </div>
+        <div class="cities" id="cities"></div>
+        <div class="city-info" id="cityInfo"></div>
+      </section>
+
+      <!-- STEP 3 취향 필터 (핵심② 취향별 추천) -->
+      <section class="block" id="secTaste">
+        <div class="sec-head">
+          <h2><span class="step">STEP 3</span>내 취향은?</h2>
+          <button class="link-btn" id="tagReset" type="button">초기화</button>
+        </div>
+        <div class="tags-row" id="tags"></div>
+        <div class="scope" id="scope">
+          <button data-scope="country" class="on" type="button">선택한 나라에서</button>
+          <button data-scope="world" type="button">전 세계에서</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 추천 관광지 카드 목록 -->
+    <section class="block" id="results">
+      <div class="result-head">
+        <div>
+          <div class="crumb" id="crumb"></div>
+          <h2 id="resultTitle"></h2>
+        </div>
+      </div>
+      <details class="prep" id="prep" open></details>
+      <div class="grid" id="grid"></div>
+    </section>
+  </div>
+
+  <footer>
+    관광지 정보는 대표적인 내용을 요약한 것으로, 운영 시간·요금은 방문 전 공식 안내를 확인하세요.
+    <div class="credit">V1 · 기획: 남수홍 · 기획서 프롬프트로 제작</div>
+  </footer>
+</main>
+
+<!-- =========================================================
+     화면 ④ 상세 정보 시트 (핵심③ 위치 · 명소 특징)
+     ========================================================= -->
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="관광지 상세 정보">
+  <span class="grab"></span>
+  <div class="scroll" id="sheetBody"></div>
+</div>
+
+<!-- 화면 ⑤ 찜 목록 시트 -->
+<div class="sheet" id="favSheet" role="dialog" aria-modal="true" aria-label="찜 목록">
+  <div class="scroll" id="favBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   [1] 데이터 — 대륙 4개 › 지역 › 나라 › 도시
+   ========================================================= */
+const COUNTRIES = [
+  { id:"br", name:"브라질", en:"BRAZIL", em:"⚽", cities:[
+    { id:"rio",     name:"리우데자네이루", en:"Rio de Janeiro", em:"🏖️", desc:"거대한 예수상과 해변, 삼바 축제로 유명한 브라질의 대표 도시예요." },
+    { id:"iguacu",  name:"포스두이구아수", en:"Foz do Iguaçu",  em:"💦", desc:"세계 최대 규모 폭포 이구아수를 브라질 쪽에서 보는 도시예요." } ]},
+  { id:"ar", name:"아르헨티나", en:"ARGENTINA", em:"💃", cities:[
+    { id:"buenosaires", name:"부에노스아이레스", en:"Buenos Aires", em:"🎶", desc:"‘남미의 파리’라 불리는 탱고의 고향이에요." },
+    { id:"calafate",    name:"엘칼라파테",       en:"El Calafate",  em:"🧊", desc:"파타고니아 빙하 여행의 출발점이 되는 작은 마을이에요." } ]},
+  { id:"pe", name:"페루", en:"PERU", em:"🦙", cities:[
+    { id:"cusco", name:"쿠스코", en:"Cusco", em:"⛰️", desc:"해발 약 3,400m, 잉카 제국의 수도였던 도시. 마추픽추로 가는 관문이에요." },
+    { id:"lima",  name:"리마",   en:"Lima",  em:"🌊", desc:"태평양을 낀 페루의 수도. 남미 최고의 미식 도시로 꼽혀요." } ]},
+  { id:"cl", name:"칠레", en:"CHILE", em:"🍷", cities:[
+    { id:"santiago", name:"산티아고",       en:"Santiago",       em:"🏔️", desc:"안데스산맥을 등에 진 칠레의 수도예요." },
+    { id:"natales",  name:"푸에르토나탈레스", en:"Puerto Natales", em:"🗻", desc:"토레스 델 파이네 국립공원으로 가는 파타고니아의 항구 마을이에요." } ]},
+  { id:"co", name:"콜롬비아", en:"COLOMBIA", em:"☕", cities:[
+    { id:"cartagena", name:"카르타헤나", en:"Cartagena", em:"🏰", desc:"카리브해의 성벽 도시. 알록달록한 식민지 시대 골목이 남아 있어요." },
+    { id:"bogota",    name:"보고타",     en:"Bogotá",    em:"🏙️", desc:"해발 약 2,600m 고원에 있는 콜롬비아의 수도예요." } ]},
+  { id:"eg", name:"이집트", en:"EGYPT", em:"🐫", cities:[
+    { id:"cairo", name:"카이로·기자", en:"Cairo",  em:"🔺", desc:"피라미드와 스핑크스가 있는 아프리카 최대 도시예요." },
+    { id:"luxor", name:"룩소르",     en:"Luxor",  em:"🏛️", desc:"고대 이집트의 수도 테베가 있던 곳. 신전과 왕의 무덤이 모여 있어요." } ]},
+  { id:"ma", name:"모로코", en:"MOROCCO", em:"🕌", cities:[
+    { id:"marrakech", name:"마라케시", en:"Marrakech", em:"🧡", desc:"붉은 성벽 안에 시장과 광장이 미로처럼 이어진 도시예요." },
+    { id:"fes",       name:"페스",     en:"Fes",       em:"🏺", desc:"천 년 넘은 옛 시가지가 그대로 남은 모로코의 전통 도시예요." } ]},
+  { id:"za", name:"남아프리카공화국", en:"SOUTH AFRICA", em:"🦁", cities:[
+    { id:"capetown", name:"케이프타운", en:"Cape Town", em:"⛰️", desc:"테이블 마운틴과 두 바다가 만나는 남아공의 대표 관광 도시예요." },
+    { id:"kruger",   name:"크루거 일대", en:"Kruger",    em:"🐘", desc:"‘빅5’ 동물을 볼 수 있는 남아공 최대 사파리 지역이에요." } ]},
+  { id:"ke", name:"케냐", en:"KENYA", em:"🦒", cities:[
+    { id:"nairobi", name:"나이로비", en:"Nairobi",     em:"🏙️", desc:"도시 바로 옆에 국립공원이 있는 동아프리카의 중심 도시예요." },
+    { id:"mara",    name:"마사이마라", en:"Maasai Mara", em:"🐃", desc:"누 떼의 대이동으로 유명한 케냐 최고의 사파리 지역이에요." } ]},
+  { id:"tz", name:"탄자니아", en:"TANZANIA", em:"🦓", cities:[
+    { id:"serengeti", name:"세렝게티",   en:"Serengeti", em:"🌅", desc:"끝없는 초원에 야생동물이 가득한 탄자니아 북부의 사파리 지역이에요." },
+    { id:"zanzibar",  name:"잔지바르",   en:"Zanzibar",  em:"🏝️", desc:"인도양의 섬. 하얀 해변과 향신료 무역의 옛 도시가 있어요." } ]},
+  { id:"jp", name:"일본", en:"JAPAN", em:"🗻", cities:[
+    { id:"tokyo",   name:"도쿄",   en:"Tokyo",   em:"🏙️", desc:"일본의 수도. 초고층 전망대와 오래된 사찰이 함께 있는 도시예요." },
+    { id:"kyoto",   name:"교토",   en:"Kyoto",   em:"⛩️", desc:"천 년 넘게 일본의 수도였던 전통 문화의 도시예요." },
+    { id:"osaka",   name:"오사카", en:"Osaka",   em:"🐙", desc:"‘먹다가 망한다(구이다오레)’는 말이 있을 만큼 먹거리가 유명한 도시예요." },
+    { id:"nara",    name:"나라",   en:"Nara",    em:"🦌", desc:"8세기 일본의 수도였던 고도(古都). 사슴과 고대 사찰을 만날 수 있어요." },
+    { id:"sapporo", name:"삿포로", en:"Sapporo", em:"❄️", desc:"홋카이도 최대 도시. 겨울 눈축제로 유명해요." } ]},
+  { id:"fr", name:"프랑스", en:"FRANCE", em:"🥐", cities:[
+    { id:"paris",    name:"파리",     en:"Paris",     em:"🗼", desc:"예술과 낭만의 수도. 세계적인 미술관과 랜드마크가 가득해요." },
+    { id:"nice",     name:"니스",     en:"Nice",      em:"🏖️", desc:"지중해 코트다쥐르 지방의 대표 휴양 도시예요." },
+    { id:"normandy", name:"노르망디", en:"Normandy",  em:"🏰", desc:"프랑스 북서부 해안 지방. 바다 위 수도원과 하얀 절벽이 있어요." },
+    { id:"lyon",     name:"리옹",     en:"Lyon",      em:"🍷", desc:"‘미식의 수도’라 불리는 프랑스 제3의 도시예요." },
+    { id:"bordeaux", name:"보르도",   en:"Bordeaux",  em:"🍇", desc:"세계적인 와인 산지의 중심 도시예요." } ]},
+  { id:"it", name:"이탈리아", en:"ITALY", em:"🍕", cities:[
+    { id:"rome",     name:"로마",       en:"Rome",            em:"🏛️", desc:"고대 로마 제국의 수도. 도시 전체가 거대한 박물관 같아요." },
+    { id:"florence", name:"피렌체",     en:"Florence",        em:"🎨", desc:"르네상스 예술이 꽃핀 도시예요." },
+    { id:"venice",   name:"베네치아",   en:"Venice",          em:"🚣", desc:"100개가 넘는 섬을 운하와 다리로 이은 물의 도시예요." },
+    { id:"milan",    name:"밀라노",     en:"Milan",           em:"👗", desc:"패션과 디자인의 도시. 이탈리아 경제의 중심이에요." },
+    { id:"naples",   name:"나폴리·아말피", en:"Naples & Amalfi", em:"🍋", desc:"피자의 고향 나폴리와 그림 같은 아말피 해안 마을들이 있어요." } ]},
+  { id:"us", name:"미국", en:"USA", em:"🗽", cities:[
+    { id:"newyork",  name:"뉴욕",         en:"New York",      em:"🌃", desc:"세계 경제·문화의 중심. ‘잠들지 않는 도시’로 불려요." },
+    { id:"sf",       name:"샌프란시스코", en:"San Francisco", em:"🌉", desc:"언덕과 케이블카, 안개가 매력적인 항구 도시예요." },
+    { id:"la",       name:"로스앤젤레스", en:"Los Angeles",   em:"🎬", desc:"할리우드 영화 산업의 중심 도시예요." },
+    { id:"vegas",    name:"라스베이거스", en:"Las Vegas",     em:"🎰", desc:"사막 한가운데 세워진 엔터테인먼트 도시예요." },
+    { id:"honolulu", name:"호놀룰루",     en:"Honolulu",      em:"🌺", desc:"하와이 오아후섬에 있는 하와이주의 중심 도시예요." } ]},
+  { id:"th", name:"태국", en:"THAILAND", em:"🐘", cities:[
+    { id:"bangkok",   name:"방콕",     en:"Bangkok",    em:"🛕", desc:"화려한 사원과 길거리 음식이 가득한 태국의 수도예요." },
+    { id:"chiangmai", name:"치앙마이", en:"Chiang Mai", em:"⛰️", desc:"산으로 둘러싸인 태국 북부의 문화 도시예요." },
+    { id:"ayutthaya", name:"아유타야", en:"Ayutthaya",  em:"🧱", desc:"약 400년 동안 번성한 아유타야 왕국의 옛 수도예요." },
+    { id:"phuket",    name:"푸껫",     en:"Phuket",     em:"🌴", desc:"태국에서 가장 큰 섬이자 대표 해변 휴양지예요." },
+    { id:"krabi",     name:"끄라비",   en:"Krabi",      em:"🏝️", desc:"석회암 절벽과 섬들이 아름다운 태국 남부 해안이에요." } ]},
+  { id:"vn", name:"베트남", en:"VIETNAM", em:"🍜", cities:[
+    { id:"hanoi",  name:"하노이",   en:"Hanoi",         em:"🛵", desc:"천 년 역사를 가진 베트남의 수도. 쌀국수의 본고장이에요." },
+    { id:"halong", name:"하롱베이", en:"Ha Long Bay",   em:"🛳️", desc:"바다 위에 솟은 석회암 섬들이 만든 절경이에요." },
+    { id:"danang", name:"다낭",     en:"Da Nang",       em:"🌅", desc:"해변과 산이 가까운 베트남 중부의 휴양 도시예요." },
+    { id:"hoian",  name:"호이안",   en:"Hoi An",        em:"🏮", desc:"밤마다 등불이 밝히는 옛 무역항 마을이에요." },
+    { id:"hcmc",   name:"호찌민",   en:"Ho Chi Minh City", em:"🏢", desc:"베트남 최대의 경제 도시. 옛 이름은 사이공이에요." } ]},
+  { id:"kr", name:"대한민국", en:"KOREA", em:"🇰🇷", cities:[
+    { id:"seoul",   name:"서울", en:"Seoul",   em:"🏯", desc:"600년 넘게 수도였던 도시. 조선 궁궐과 초고층 빌딩이 함께 있어요." },
+    { id:"busan",   name:"부산", en:"Busan",   em:"🌊", desc:"바다를 끼고 있는 한국 제2의 도시. 해변과 항구 먹거리가 유명해요." },
+    { id:"gyeongju", name:"경주", en:"Gyeongju", em:"🛕", desc:"약 천 년 동안 신라의 수도였던 ‘지붕 없는 박물관’이에요." },
+    { id:"jeju",    name:"제주", en:"Jeju",    em:"🍊", desc:"화산이 만든 섬. 오름과 해안 절경, 감귤로 유명해요." } ]},
+  { id:"tw", name:"대만", en:"TAIWAN", em:"🧋", cities:[
+    { id:"taipei",   name:"타이베이", en:"Taipei",      em:"🏙️", desc:"대만의 수도. 초고층 빌딩과 밤마다 열리는 야시장이 함께 있는 도시예요." },
+    { id:"newtaipei", name:"신베이",  en:"New Taipei",  em:"🏮", desc:"타이베이를 둘러싼 도시. 옛 금광 마을과 바닷가 기암괴석이 있어요." },
+    { id:"tainan",   name:"타이난",   en:"Tainan",      em:"🏯", desc:"대만에서 가장 오래된 도시. 옛 성곽과 전통 먹거리로 유명해요." } ]},
+  { id:"sg", name:"싱가포르", en:"SINGAPORE", em:"🦁", cities:[
+    { id:"marina",   name:"마리나 베이", en:"Marina Bay", em:"🌃", desc:"싱가포르의 상징적인 야경이 펼쳐지는 도심 해안 지역이에요." },
+    { id:"sentosa",  name:"센토사",     en:"Sentosa",     em:"🎢", desc:"테마파크와 해변이 모인 싱가포르 남쪽의 휴양 섬이에요." },
+    { id:"chinatown", name:"차이나타운", en:"Chinatown",  em:"🏮", desc:"사원과 호커센터(야외 푸드코트)가 모인 옛 거리예요." } ]},
+  { id:"es", name:"스페인", en:"SPAIN", em:"💃", cities:[
+    { id:"barcelona", name:"바르셀로나", en:"Barcelona", em:"⛪", desc:"건축가 가우디의 작품이 도시 곳곳에 남아 있는 지중해 도시예요." },
+    { id:"madrid",   name:"마드리드",   en:"Madrid",    em:"🖼️", desc:"스페인의 수도. 세계적인 미술관과 활기찬 광장이 많아요." },
+    { id:"seville",  name:"세비야",     en:"Seville",   em:"🌞", desc:"플라멩코의 본고장. 이슬람과 유럽 양식이 섞인 건축이 아름다워요." } ]},
+  { id:"gb", name:"영국", en:"UK", em:"💂", cities:[
+    { id:"london",    name:"런던",     en:"London",    em:"🎡", desc:"영국의 수도. 오래된 왕실 건축과 무료 박물관이 가득해요." },
+    { id:"edinburgh", name:"에든버러", en:"Edinburgh", em:"🏰", desc:"스코틀랜드의 수도. 언덕 위의 성과 중세 골목이 남아 있어요." },
+    { id:"bath",      name:"바스",     en:"Bath",      em:"♨️", desc:"로마 시대 온천과 우아한 18세기 건물이 있는 도시예요." } ]},
+  { id:"ca", name:"캐나다", en:"CANADA", em:"🍁", cities:[
+    { id:"vancouver", name:"밴쿠버",   en:"Vancouver",   em:"🌲", desc:"바다와 산이 가까운 캐나다 서부의 대표 도시예요." },
+    { id:"banff",     name:"밴프",     en:"Banff",       em:"🏔️", desc:"캐나다 로키산맥의 중심. 에메랄드빛 호수가 유명해요." },
+    { id:"quebec",    name:"퀘벡시티", en:"Quebec City", em:"🏰", desc:"프랑스어를 쓰는 성벽 도시. 유럽 같은 분위기를 느낄 수 있어요." } ]},
+  { id:"au", name:"호주", en:"AUSTRALIA", em:"🦘", cities:[
+    { id:"sydney",    name:"시드니",   en:"Sydney",    em:"🎭", desc:"오페라 하우스와 아름다운 항구, 해변이 있는 호주 최대 도시예요." },
+    { id:"melbourne", name:"멜버른",   en:"Melbourne", em:"☕", desc:"카페와 골목 예술로 유명한 호주의 문화 도시예요." },
+    { id:"cairns",    name:"케언스",   en:"Cairns",    em:"🐠", desc:"산호초와 열대우림으로 가는 호주 북동부의 관문이에요." } ]},
+  { id:"nz", name:"뉴질랜드", en:"NEW ZEALAND", em:"🥝", cities:[
+    { id:"auckland",   name:"오클랜드",   en:"Auckland",   em:"⛵", desc:"항구와 화산 언덕이 어우러진 뉴질랜드 최대 도시예요." },
+    { id:"queenstown", name:"퀸스타운",   en:"Queenstown", em:"🪂", desc:"호수와 산으로 둘러싸인 액티비티의 도시예요." },
+    { id:"rotorua",    name:"로토루아",   en:"Rotorua",    em:"♨️", desc:"땅에서 김이 솟는 지열 지대이자 마오리 문화의 중심지예요." } ]},
+  { id:"mx", name:"멕시코", en:"MEXICO", em:"🌮", cities:[
+    { id:"mexicocity", name:"멕시코시티", en:"Mexico City", em:"🏛️", desc:"해발 약 2,240m 고원에 있는 멕시코의 수도. 고대 유적과 미술관이 많아요." },
+    { id:"cancun",     name:"칸쿤",       en:"Cancún",      em:"🏖️", desc:"카리브해의 에메랄드빛 바다와 마야 유적으로 가는 휴양 도시예요." },
+    { id:"guanajuato", name:"과나후아토", en:"Guanajuato",  em:"🎨", desc:"알록달록한 집들이 언덕을 덮은 옛 은광 도시예요." } ]},
+  { id:"cu", name:"쿠바", en:"CUBA", em:"🚗", cities:[
+    { id:"havana",   name:"아바나",     en:"Havana",    em:"🚙", desc:"올드카가 달리는 쿠바의 수도. 스페인 식민지 시절 건물이 남아 있어요." },
+    { id:"varadero", name:"바라데로",   en:"Varadero",  em:"🏝️", desc:"길게 뻗은 하얀 모래 해변이 있는 쿠바의 대표 휴양지예요." },
+    { id:"trinidad", name:"트리니다드", en:"Trinidad",  em:"🧱", desc:"돌길과 파스텔색 집이 그대로 남은 작은 식민지 시대 마을이에요." } ]},
+  { id:"gu", name:"괌", en:"GUAM", em:"🏝️", cities:[
+    { id:"tumon",   name:"투몬",   en:"Tumon",   em:"🌊", desc:"호텔과 쇼핑몰이 모인 괌의 대표 해변 지역이에요." },
+    { id:"hagatna", name:"하갓냐", en:"Hagåtña", em:"⛪", desc:"괌의 행정 중심지. 스페인 시대 유적과 차모로 문화가 남아 있어요." } ]},
+  { id:"mp", name:"사이판", en:"SAIPAN", em:"🐢", cities:[
+    { id:"garapan",    name:"가라판·서해안", en:"Garapan",     em:"🏖️", desc:"리조트와 상점이 모인 사이판의 중심 지역이에요." },
+    { id:"northsaipan", name:"북부 해안",   en:"North Saipan", em:"🌊", desc:"깎아지른 절벽과 다이빙 명소가 있는 사이판 북쪽 지역이에요." } ]},
+  { id:"fj", name:"피지", en:"FIJI", em:"🥥", cities:[
+    { id:"nadi",     name:"난디",         en:"Nadi",          em:"🌺", desc:"국제공항이 있는 피지 여행의 관문 도시예요." },
+    { id:"mamanuca", name:"마마누카 제도", en:"Mamanuca Islands", em:"🐠", desc:"난디 앞바다에 흩어진 작은 섬들. 스노클링과 섬 투어로 유명해요." } ]}
+];
+
+/* 대륙 → 지역 → 나라 (나라 id 목록) */
+const CONTINENTS = [
+  { id:"asia",    name:"아시아",     en:"ASIA",          em:"🌏", regions:[
+    { name:"동아시아",   countries:["kr","jp","tw"] },
+    { name:"동남아시아", countries:["th","vn","sg"] } ]},
+  { id:"europe",  name:"유럽",       en:"EUROPE",        em:"🏰", regions:[
+    { name:"서유럽",     countries:["fr","gb"] },
+    { name:"남유럽",     countries:["it","es"] } ]},
+  { id:"namerica", name:"북아메리카", en:"NORTH AMERICA", em:"🗽", regions:[
+    { name:"북미",         countries:["us","ca"] },
+    { name:"중미·카리브",  countries:["mx","cu"] } ]},
+  { id:"oceania", name:"오세아니아", en:"OCEANIA",       em:"🐨", regions:[
+    { name:"호주·뉴질랜드", countries:["au","nz"] },
+    { name:"미크로네시아",  countries:["gu","mp"] },
+    { name:"멜라네시아",    countries:["fj"] } ]},
+  { id:"samerica", name:"남아메리카", en:"SOUTH AMERICA", em:"🦙", regions:[
+    { name:"브라질·남미 남부", countries:["br","ar","cl"] },
+    { name:"안데스·카리브 해안", countries:["pe","co"] } ]},
+  { id:"africa",  name:"아프리카",   en:"AFRICA",        em:"🦒", regions:[
+    { name:"북아프리카",   countries:["eg","ma"] },
+    { name:"동아프리카",   countries:["ke","tz"] },
+    { name:"남부 아프리카", countries:["za"] } ]}
+];
+
+/* =========================================================
+   [1-2] 한국에서 갈 때 준비할 것 (나라별)
+   visa: 입국 조건 · todo: 출발 전 할 일 · plug: 전압·플러그 · money: 돈 · pack: 챙길 것
+   2026년 11월 기준 — 외교부 해외안전여행·각국 공식 안내를 요약
+   ========================================================= */
+const PREP_DATE = "2026년 11월";
+
+/* 김해공항(부산) 출발 직항 — 2026년 동계(2026.10.25~2027.3.27) 국토교통부 인가 취항지 기준, 비행시간은 대략 */
+const PUS_FLIGHTS = {
+  jp: [["후쿠오카","약 1시간"],["오사카","약 1시간 30분"],["나고야","약 1시간 40분"],["도쿄(나리타)","약 2시간 10분"],["삿포로","약 2시간 30분"],["오키나와","약 2시간 10분"]],
+  tw: [["타이베이","약 2시간 20분"],["가오슝","약 2시간 40분"],["타이중","약 2시간 30분"]],
+  th: [["방콕","약 5시간 40분"],["치앙마이","약 5시간 30분"]],
+  vn: [["하노이","약 4시간 20분"],["다낭","약 4시간 20분"],["나트랑","약 5시간"],["호찌민","약 5시간 20분"],["푸꾸옥","약 5시간 40분"]],
+  sg: [["싱가포르","약 6시간 20분"]],
+  gu: [["괌","약 4시간 10분"]]
+};
+
+/* 인천에서 가는 항공편 — direct: 직항 여부, routes: [도착 도시, 비행시간], note: 덧붙임 */
+const FLIGHTS = {
+  br: { direct:false, routes:[["상파울루·리우","갈아타는 시간 포함 보통 25~30시간"]], note:"미국(로스앤젤레스·댈러스·애틀랜타 등)이나 유럽·중동에서 갈아타요. 미국을 거치면 경유만 해도 ESTA가 필요해요" },
+  ar: { direct:false, routes:[["부에노스아이레스","갈아타는 시간 포함 보통 27~32시간"]], note:"미국(로스앤젤레스·댈러스·애틀랜타 등)이나 유럽·중동에서 갈아타요. 미국을 거치면 경유만 해도 ESTA가 필요해요. 엘칼라파테는 부에노스아이레스에서 국내선으로 약 3시간 20분" },
+  pe: { direct:false, routes:[["리마","갈아타는 시간 포함 보통 22~26시간"]], note:"미국(로스앤젤레스·댈러스·애틀랜타 등)이나 유럽·중동에서 갈아타요. 미국을 거치면 경유만 해도 ESTA가 필요해요. 쿠스코는 리마에서 국내선으로 약 1시간 20분" },
+  cl: { direct:false, routes:[["산티아고","갈아타는 시간 포함 보통 25~30시간"]], note:"미국(로스앤젤레스·댈러스·애틀랜타 등)이나 유럽·중동에서 갈아타요. 미국을 거치면 경유만 해도 ESTA가 필요해요. 푸에르토나탈레스는 산티아고에서 국내선으로 약 3시간 30분" },
+  co: { direct:false, routes:[["보고타","갈아타는 시간 포함 보통 22~26시간"]], note:"미국(로스앤젤레스·댈러스·애틀랜타 등)이나 유럽·중동에서 갈아타요. 미국을 거치면 경유만 해도 ESTA가 필요해요. 카르타헤나는 보고타에서 국내선으로 약 1시간 30분" },
+  eg: { direct:false, routes:[["카이로","갈아타는 시간 포함 보통 15~19시간"]], note:"두바이·도하·이스탄불·아디스아바바 등에서 갈아타요. 룩소르는 카이로에서 국내선 약 1시간" },
+  ma: { direct:false, routes:[["카사블랑카·마라케시","갈아타는 시간 포함 보통 18~22시간"]], note:"도하·두바이·이스탄불이나 파리 등 유럽에서 갈아타요" },
+  za: { direct:false, routes:[["요하네스버그·케이프타운","갈아타는 시간 포함 보통 19~24시간"]], note:"에티오피아항공(아디스아바바), 카타르항공(도하), 에미레이트(두바이), 홍콩·싱가포르 등을 거쳐 가요" },
+  ke: { direct:false, routes:[["나이로비","갈아타는 시간 포함 보통 15~18시간"]], note:"에티오피아항공이 인천→아디스아바바(약 11시간 30분)를 운항해 한 번만 갈아타면 돼요. 도하·두바이 경유도 많아요" },
+  tz: { direct:false, routes:[["킬리만자로·잔지바르","갈아타는 시간 포함 보통 16~20시간"]], note:"아디스아바바·도하·두바이 등에서 갈아타요. 세렝게티는 아루샤에서 경비행기나 차로 들어가요" },
+  jp: { direct:true, routes:[["도쿄","약 2시간 20분"],["오사카","약 1시간 50분"],["삿포로","약 2시간 50분"]], note:"김포·청주·대구 등 다른 지방공항에서도 직항이 많아요" },
+  tw: { direct:true, routes:[["타이베이","약 2시간 40분"],["가오슝","약 3시간 10분"]], note:"김포에서도 타이베이 직항이 있어요" },
+  th: { direct:true, routes:[["방콕","약 6시간"],["푸껫","약 6시간 30분"],["치앙마이","약 5시간 30분"]] },
+  vn: { direct:true, routes:[["하노이","약 4시간 30분"],["다낭","약 4시간 30분"],["호찌민","약 5시간 30분"]] },
+  sg: { direct:true, routes:[["싱가포르","약 6시간 30분"]] },
+  fr: { direct:true, routes:[["파리","약 14시간 30분"]], note:"러시아 하늘길을 돌아가서 예전보다 1~2시간 더 걸려요" },
+  it: { direct:true, routes:[["로마","약 13시간 30분"],["밀라노","약 14시간"]], note:"러시아 하늘길을 돌아가서 예전보다 1~2시간 더 걸려요" },
+  es: { direct:true, routes:[["바르셀로나","약 14시간 30분"],["마드리드","약 15시간"]], note:"러시아 하늘길을 돌아가서 예전보다 1~2시간 더 걸려요" },
+  gb: { direct:true, routes:[["런던","약 14시간 30분"]], note:"러시아 하늘길을 돌아가서 예전보다 1~2시간 더 걸려요" },
+  us: { direct:true, routes:[["로스앤젤레스","약 11시간"],["샌프란시스코","약 10시간 30분"],["뉴욕","약 14시간"],["호놀룰루","약 8시간 30분"]] },
+  ca: { direct:true, routes:[["밴쿠버","약 10시간"],["토론토","약 13시간"]], note:"밴프는 캘거리까지 가서 차로 약 1시간 30분" },
+  mx: { direct:true, routes:[["멕시코시티","약 14시간"]], note:"아에로멕시코가 직항을 운항해요. 칸쿤은 멕시코시티에서 갈아타요" },
+  cu: { direct:false, routes:[["아바나","갈아타는 시간 포함 보통 20시간 이상"]], note:"멕시코시티·칸쿤·토론토 등을 거쳐 가요" },
+  au: { direct:true, routes:[["시드니","약 10시간 30분"],["브리즈번","약 10시간"],["멜버른","약 11시간 (12~3월 계절 운항)"]], note:"케언스는 시드니·브리즈번에서 국내선으로 갈아타요" },
+  nz: { direct:true, routes:[["오클랜드","약 11시간 30분"]], note:"대한항공 직항 — 여름(10~3월)엔 매일, 그 밖엔 주 4회 정도. 퀸스타운은 오클랜드에서 갈아타요" },
+  gu: { direct:true, routes:[["괌","약 4시간 30분"]] },
+  mp: { direct:true, routes:[["사이판","약 4시간 30분"]] },
+  fj: { direct:false, routes:[["난디","갈아타는 시간 포함 보통 20시간 이상"]], note:"도쿄 나리타·홍콩·시드니·브리즈번 등을 거쳐 가요" }
+};
+const EU_TODO = ["솅겐 지역은 180일 중 최대 90일까지 머물 수 있어요",
+  "처음 입국할 때 얼굴 사진·지문을 등록(EES)해서 심사가 길어질 수 있어요",
+  "유럽 사전여행허가(ETIAS)는 아직 시행 전이에요. 신청을 받는 사이트는 가짜예요"];
+const PREP = {
+  br: { visa:"무비자 90일", todo:["입국 때 따로 신청할 서류는 없어요", "아마존·이구아수 쪽에 가면 황열 예방접종을 출발 10일 전까지 맞는 게 좋아요(검역소 접종)"],
+        plug:"C·N타입 · 지역마다 127V/220V — 멀티 어댑터 추천", money:"헤알(BRL) · 카드는 잘 되지만 노점·버스용 소액 현금",
+        pack:["눈에 띄지 않는 작은 가방·가짜 지갑(날치기 대비)", "선크림·모기 기피제"] },
+  ar: { visa:"무비자 90일", todo:["입국 때 따로 신청할 서류는 없어요", "물가·환율이 자주 바뀌어요. 깨끗한 미국 달러 현금을 챙기면 유리하게 바꿀 수 있어요"],
+        plug:"C·I타입 · 220V — I타입 어댑터 필요", money:"페소(ARS) · 달러 현금을 공식 환전소에서 바꾸면 유리",
+        pack:["파타고니아용 방풍·방수 겉옷", "선글라스(빙하 반사광)"] },
+  pe: { visa:"무비자 90일", todo:["마추픽추 입장권과 기차표를 미리 예약해요(하루 입장 인원이 정해져 있어요)", "쿠스코는 고산이라 고산병 약을 처방받아 가면 좋아요"],
+        plug:"A·B·C 혼용 · 220V — 한국 플러그 대부분 사용 가능", money:"솔(PEN) · 시장·택시는 현금",
+        pack:["고산병 약·보온 겉옷(쿠스코는 아침저녁이 추워요)", "여권 원본(마추픽추 입장 때 확인해요)"] },
+  cl: { visa:"무비자 90일", todo:["음식·씨앗·과일은 입국 신고서에 꼭 신고해요(농축산물 검역이 엄격해요)", "토레스 델 파이네 산장·캠핑장은 미리 예약해요"],
+        plug:"C·L타입 · 220V — L타입 어댑터 필요", money:"페소(CLP) · 0이 많아 계산 주의",
+        pack:["파타고니아용 방풍·방수 겉옷·등산화", "선크림·선글라스"] },
+  co: { visa:"무비자 90일", todo:["출발 72시간~1시간 전에 온라인 입국신고서(Check-MIG)를 작성해요", "아마존 등 열대 지역에 가면 황열 예방접종을 권해요"],
+        plug:"A·B타입 · 110V — 어댑터 필요", money:"페소(COP) · 단위가 커서 0 개수 확인",
+        pack:["보고타용 긴 옷·재킷(고산이라 서늘해요)", "카리브 해안용 가벼운 옷·선크림"] },
+  eg: { visa:"비자 필요 (전자비자·도착비자)", todo:["전자비자(e-Visa)를 공식 사이트(visa2egypt.gov.eg)에서 미리 받아요(단수 30달러·30일 체류)", "도착비자도 공항에서 살 수 있어요. 미국 달러 현금을 준비해요"],
+        plug:"C·F타입 · 220V — 한국 플러그 그대로 사용 가능", money:"이집트 파운드(EGP) · 팁(박시시)용 소액권",
+        pack:["어깨·무릎을 가리는 얇은 긴 옷", "선크림·모자·선글라스(햇볕이 강해요)"] },
+  ma: { visa:"무비자 90일", todo:["입국 때 따로 신청할 서류는 없어요", "모로코 돈은 한국에서 못 바꿔요. 유로·달러를 가져가 현지에서 바꿔요"],
+        plug:"C·E타입 · 220V — 한국 플러그 대부분 사용 가능", money:"디르함(MAD) · 시장은 현금",
+        pack:["어깨·무릎을 가리는 옷·스카프", "사막 투어용 겉옷(밤엔 추워요)"] },
+  za: { visa:"무비자 30일", todo:["여권에 빈 면이 2쪽 이상 꼭 있어야 해요(없으면 탑승·입국이 거부될 수 있어요)", "사파리를 가면 말라리아 예방약을 병원에서 상담받아요"],
+        plug:"M·N타입 · 230V — 전용 어댑터 필요(크고 둥근 3핀)", money:"랜드(ZAR) · 카드는 잘 돼요",
+        pack:["사파리용 흙색·카키색 옷과 쌍안경", "겹쳐 입을 옷(아침저녁이 쌀쌀해요)"] },
+  ke: { visa:"전자여행허가(eTA) 필요", todo:["전자여행허가(eTA)를 공식 사이트(etakenya.go.ke)에서 출발 3일 전까지 받아요(일반 30달러)", "2026년 10월부터 케냐 정부 여행자 보험이 의무예요. eTA 신청할 때 함께 사요(개인 보험으로 대신 안 돼요)", "말라리아 예방약·황열 예방접종을 출발 전에 상담받아요"],
+        plug:"G타입 · 240V — 어댑터 필요(영국식 네모 3핀)", money:"실링(KES) · 소액은 현금",
+        pack:["비닐봉지는 가져가지 마세요(반입 금지)", "사파리용 쌍안경·흙색 옷·모기 기피제"] },
+  tz: { visa:"비자 필요 (전자비자)", todo:["전자비자(e-Visa)를 탄자니아 이민국 공식 사이트에서 미리 받아요", "2026년 10월부터 정부 지정 입국 여행보험(44달러·92일)을 꼭 사야 해요(잔지바르로 들어가면 잔지바르 보험)", "말라리아 예방약·황열 예방접종을 출발 전에 상담받아요"],
+        plug:"D·G타입 · 230V — 멀티 어댑터 필요", money:"실링(TZS) · 사파리 팁은 미국 달러도 많이 써요",
+        pack:["비닐봉지는 가져가지 마세요(반입 금지)", "사파리용 쌍안경·모기 기피제·선크림"] },
+  jp: { visa:"무비자 90일", todo:["Visit Japan Web에 입국·세관 정보를 미리 등록하면 공항에서 QR로 빨리 통과해요(선택)"],
+        plug:"A타입 · 100V — ‘돼지코’ 어댑터 필요", money:"엔화(JPY) · 현금을 쓰는 가게가 아직 많아요",
+        pack:["동전 지갑", "교통카드(스이카 등 휴대폰 앱도 가능)"] },
+  tw: { visa:"무비자 90일", todo:["대만 온라인 입국신고서(TWAC)를 도착 전에 작성해요(의무)"],
+        plug:"A타입 · 110V — 어댑터 필요", money:"대만달러(TWD) · 야시장은 현금",
+        pack:["교통카드 ‘이지카드’(현지 편의점에서 구매)", "우산(비가 자주 와요)"] },
+  th: { visa:"무비자 90일", todo:["태국 디지털 입국신고서(TDAC)를 도착 3일 안에 온라인으로 작성해요(무료·의무)"],
+        plug:"A·B·C 혼용 · 220V — 한국 플러그 대부분 사용 가능", money:"바트(THB)",
+        pack:["사원 방문용 긴 바지·어깨를 가리는 옷", "선크림·모기 기피제"] },
+  vn: { visa:"무비자 45일", todo:["45일보다 오래 머물면 전자비자(e-Visa)를 미리 받아야 해요"],
+        plug:"A·C 혼용 · 220V — 한국 플러그 대부분 사용 가능", money:"동(VND) · 단위가 커서 0 개수를 꼭 확인",
+        pack:["차량 호출 앱(그랩)", "우비(우기)·모기 기피제"] },
+  sg: { visa:"무비자 90일", todo:["SG Arrival Card를 도착 3일 안에 작성해요(무료·의무)"],
+        plug:"G타입 · 230V — 어댑터 필요", money:"싱가포르달러(SGD) · 카드 결제가 잘 돼요",
+        pack:["얇은 겉옷(실내 냉방이 강해요)", "껌·전자담배는 반입 금지예요"] },
+  fr: { visa:"무비자 90일", todo:EU_TODO,
+        plug:"C·E타입 · 230V — 한국 플러그 그대로 사용 가능", money:"유로(EUR)",
+        pack:["소매치기 대비 지퍼 달린 크로스백", "오래 걸어도 편한 신발"] },
+  it: { visa:"무비자 90일", todo:EU_TODO,
+        plug:"C·F·L타입 · 230V — 한국 플러그 대부분 가능(L타입은 어댑터)", money:"유로(EUR)",
+        pack:["성당 입장용 어깨·무릎을 가리는 옷", "소매치기 대비 지퍼 달린 가방"] },
+  es: { visa:"무비자 90일", todo:EU_TODO,
+        plug:"C·F타입 · 230V — 한국 플러그 그대로 사용 가능", money:"유로(EUR)",
+        pack:["선크림·모자(남부는 여름에 무척 더워요)", "소매치기 대비 지퍼 달린 가방"] },
+  gb: { visa:"무비자 최대 6개월", todo:["영국 전자여행허가(ETA)를 출발 전에 신청해요(약 20파운드)"],
+        plug:"G타입 · 230V — 어댑터 필요", money:"파운드(GBP) · 대부분 카드·간편결제 가능",
+        pack:["접이식 우산·방수 겉옷", "교통은 비접촉 카드로 바로 탈 수 있어요"] },
+  us: { visa:"무비자 90일 (ESTA 필요)", todo:["전자여행허가(ESTA)를 출발 전에 신청해요(약 40달러, 전자여권 필수)", "경유만 해도 ESTA가 필요해요"],
+        plug:"A·B타입 · 120V — 어댑터 필요", money:"달러(USD) · 식당 팁 15~20%",
+        pack:["상비약은 영문 처방전과 함께", "여행자 보험(의료비가 비싸요)"] },
+  ca: { visa:"무비자 최대 6개월 (eTA 필요)", todo:["전자여행허가(eTA)를 출발 전에 신청해요(7캐나다달러)"],
+        plug:"A·B타입 · 120V — 어댑터 필요", money:"캐나다달러(CAD) · 식당 팁 15~20%",
+        pack:["여름에도 따뜻한 겉옷(로키산맥은 아침저녁이 추워요)", "여행자 보험"] },
+  mx: { visa:"무비자 최대 180일", todo:["입국 심사 때 돌아가는 항공권과 숙소 예약 내역을 보여 줄 수 있게 준비해요"],
+        plug:"A·B타입 · 127V — 어댑터 필요", money:"페소(MXN) · 작은 가게는 현금",
+        pack:["선크림·모자", "멕시코시티는 고지대라 두통약 같은 상비약"] },
+  cu: { visa:"비자 필요 (전자 관광비자)", todo:["쿠바 전자 관광비자(e-Visa)를 출발 전에 공식 사이트에서 받아요", "도착 7일 전부터 전자 입국신고서(D'Viajeros)를 작성하고 QR을 저장해요", "의료비를 보장하는 여행자 보험이 필요해요"],
+        plug:"A·B·C 혼용 · 110V/220V — 멀티 어댑터 추천", money:"쿠바 페소(CUP) · 카드가 안 되는 곳이 많아 현금을 넉넉히",
+        pack:["영문 여행자 보험 증서", "오프라인 지도(인터넷이 느려요)·상비약"] },
+  au: { visa:"무비자 90일 (ETA 필요)", todo:["전자여행허가(ETA)를 공식 앱 ‘AustralianETA’로 신청해요(20호주달러)", "음식·식물은 입국 신고서에 꼭 신고해요"],
+        plug:"I타입 · 230V — 어댑터 필요", money:"호주달러(AUD) · 카드 결제가 잘 돼요",
+        pack:["선크림·선글라스(자외선이 강해요)", "한국과 계절이 반대예요"] },
+  nz: { visa:"무비자 90일 (NZeTA 필요)", todo:["전자여행허가(NZeTA)를 신청해요(앱 17뉴질랜드달러 + 관광세 100뉴질랜드달러)", "출발 24시간 전부터 여행자 신고서(NZTD)를 작성해요"],
+        plug:"I타입 · 230V — 어댑터 필요", money:"뉴질랜드달러(NZD)",
+        pack:["바람막이·겹쳐 입을 옷", "등산화는 흙을 털어 가세요(검역이 엄격해요)"] },
+  gu: { visa:"무비자 45일 (G-CNMI ETA 필요)", todo:["괌·사이판 전자여행허가(G-CNMI ETA)를 출발 5일 전까지 신청해요(무료)", "ESTA가 있으면 최대 90일까지 머물 수 있어요", "괌 전자 세관신고서(EDF)를 도착 72시간 전부터 작성해요"],
+        plug:"A·B타입 · 110V — 어댑터 필요", money:"미국 달러(USD)",
+        pack:["래시가드·선크림", "아쿠아슈즈"] },
+  mp: { visa:"무비자 45일 (G-CNMI ETA 필요)", todo:["괌·사이판 전자여행허가(G-CNMI ETA)를 출발 5일 전까지 신청해요(무료)", "ESTA가 있으면 최대 90일까지 머물 수 있어요"],
+        plug:"A·B타입 · 110V — 어댑터 필요", money:"미국 달러(USD)",
+        pack:["래시가드·스노클 장비", "선크림"] },
+  fj: { visa:"무비자 4개월", todo:["여권 유효기간이 피지를 떠나는 날로부터 6개월 이상 남아 있어야 해요", "돌아가는 항공권을 준비해요"],
+        plug:"I타입 · 240V — 어댑터 필요", money:"피지달러(FJD) · 섬에서는 현금",
+        pack:["래시가드·선크림", "모기 기피제"] }
+};
+/* 나라별 자세한 안내 — docs: 챙길 서류, law: 꼭 지킬 규칙·벌금, culture: 문화·매너, eat: 식당·팁, back: 한국 돌아올 때
+   2026년 11월, 외교부 해외안전여행·각국 공식 안내와 여행 가이드(스마트래블 국가 가이드)를 함께 확인해 정리 */
+const GUIDE = {
+  br: { docs:["여권", "돌아가는 항공권·숙소 주소 캡처", "황열 예방접종 증명서(아마존 쪽 여행 때)", "미국을 거치면 ESTA 승인"],
+        law:["해변·대중교통에서 날치기가 많아요. 휴대폰·목걸이를 드러내지 않아요", "밤에는 짧은 거리도 걷지 말고 차량 호출 앱을 써요", "카드는 원화 말고 헤알로 결제해야 수수료를 아껴요"],
+        culture:["볼 인사(볼 키스)나 가벼운 포옹이 흔해요. 처음엔 악수로 충분해요", "엄지와 검지로 동그라미(OK 손짓)를 만들면 욕이에요", "축구 이야기를 아주 좋아해요"],
+        eat:["계산서에 10% 봉사료가 붙어 나오면 따로 팁은 안 줘도 돼요", "‘아 콘타, 포르 파보르’로 계산서를 달라고 해요", "노점 얼음·생과일주스는 조심해요"] },
+  ar: { docs:["여권", "돌아가는 항공권·숙소 주소 캡처", "미국을 거치면 ESTA 승인"],
+        law:["길거리 환전 호객은 위조지폐·사기가 많아요. 공식 환전소만 써요", "부에노스아이레스 라 보카 지역은 관광 거리 밖으로 나가지 않아요", "빙하 투어는 정해진 길과 안내를 따라요"],
+        culture:["친한 사이는 볼을 한 번 맞대며 인사해요", "마테차를 돌려 마시는 문화가 있어요. 그만 마시려면 ‘그라시아스’라고 해요", "축구 라이벌 팀 이야기는 조심해요"],
+        eat:["저녁은 밤 9~10시에 먹는 게 보통이에요", "자릿세(cubierto)가 붙는 식당이 있어요", "팁은 10% 정도를 현금으로 남기는 게 관례예요"] },
+  pe: { docs:["여권(마추픽추 입장 때 원본 확인)", "마추픽추 입장권·기차표", "돌아가는 항공권 캡처", "미국을 거치면 ESTA 승인"],
+        law:["코카잎·코카차는 현지에선 흔하지만 한국에 가져오면 마약류로 처벌받아요", "마추픽추는 정해진 동선으로만 다니고, 드론·큰 가방은 안 돼요", "길에서 잡는 택시 대신 앱 택시나 호텔이 불러 주는 택시를 타요"],
+        culture:["‘부에노스 디아스’로 인사하고 악수해요", "원주민·라마와 함께 사진을 찍으면 돈을 달라고 하는 경우가 있어요. 먼저 물어봐요", "성당과 안데스 마을은 보수적이라 노출을 줄여요"],
+        eat:["리마는 세비체(날생선 레몬 절임)가 유명해요. 점심에 먹는 음식이에요", "팁은 선택이고 만족하면 10% 정도예요", "수돗물은 마시지 않아요"] },
+  cl: { docs:["여권", "입국 때 받는 입국 기록 종이·전자 기록(호텔 세금 면제에 필요)", "돌아가는 항공권 캡처", "미국을 거치면 ESTA 승인"],
+        law:["과일·고기·꿀·씨앗을 신고하지 않으면 공항에서 큰 벌금을 물어요", "토레스 델 파이네는 정해진 곳 밖에서 불을 피우면 안 돼요(큰 산불이 난 적이 있어요)", "외국인이 달러로 내면 호텔 부가세(19%)가 면제돼요"],
+        culture:["볼을 한 번 맞대는 인사가 흔해요. 남성끼리는 악수", "정치·군사 정권 이야기는 조심해요", "사람·시위 현장은 찍기 전에 물어봐요"],
+        eat:["계산서에 ‘팁 제안 10%’가 붙어 나와요. 원하지 않으면 빼 달라고 할 수 있어요", "칠레 와인은 마트에서 싸게 살 수 있어요", "점심을 든든히, 저녁은 늦게 먹어요"] },
+  co: { docs:["여권", "온라인 입국신고서(Check-MIG) 완료 화면", "돌아가는 항공권 캡처", "미국을 거치면 ESTA 승인"],
+        law:["낯선 사람이 주는 음료·담배·사탕은 받지 않아요(약물을 넣어 터는 범죄가 있어요)", "길에서 잡는 택시 대신 앱 택시를 타요", "‘경찰’이라며 지갑을 보자고 하면 응하지 말고 123에 확인해요"],
+        culture:["‘포르 파보르’, ‘그라시아스’를 붙이면 대접이 달라져요", "마약왕·마약 이야기를 농담으로 하면 큰 실례예요", "보고타는 서늘해 긴 옷, 해안은 가벼운 옷을 입어요"],
+        eat:["계산서에 10% 봉사료가 붙어 나오는 경우가 많아요", "커피의 나라라 원두를 기념품으로 많이 사요", "노점에서는 얼음을 조심해요"] },
+  eg: { docs:["여권(6개월 이상)", "전자비자 승인서 출력본(또는 도착비자용 달러 현금)", "돌아가는 항공권·숙소 주소"],
+        law:["드론은 허가 없이 가져갈 수 없어요. 공항에서 압수돼요", "유물·골동품은 가지고 나갈 수 없어요. 기념품도 영수증을 챙겨요", "군사 시설·경찰·다리는 찍지 않아요", "‘공짜’라며 낙타·사진을 권하고 돈을 요구하는 호객을 조심해요"],
+        culture:["이슬람 문화라 어깨·무릎을 가리고, 모스크에선 여성은 머리도 가려요", "음식·돈은 오른손으로 건네요", "라마단 기간 낮에는 길에서 먹고 마시지 않는 게 예의예요"],
+        eat:["작은 서비스에도 팁(박시시)을 건네는 문화예요. 소액권을 챙겨요", "식당 팁은 5~10%예요", "물은 꼭 생수를 마셔요"] },
+  ma: { docs:["여권", "돌아가는 항공권·숙소(리아드) 주소", "유로·달러 현금"],
+        law:["드론은 허가 없이 가져갈 수 없어요. 공항에서 압수돼요", "모로코 디르함은 나라 밖으로 가지고 나갈 수 없어요. 출국 전에 다 써요", "길을 안내해 주겠다는 사람은 돈을 요구하는 경우가 많아요"],
+        culture:["‘살람 알라이쿰’으로 인사하고 오른손으로 악수해요", "사람, 특히 여성과 상인을 찍을 땐 먼저 물어봐요", "대부분의 모스크는 무슬림이 아니면 들어갈 수 없어요(카사블랑카 하산 2세 모스크는 가능)", "시장에서는 흥정이 기본이에요"],
+        eat:["음식은 오른손으로 먹고, 빵으로 소스를 찍어 먹어요", "민트차를 권하면 받는 게 예의예요", "팁은 5~10%, 물은 생수를 마셔요"] },
+  za: { docs:["여권(빈 면 2쪽 이상·6개월 이상)", "돌아가는 항공권 — 입국 때 꼭 확인해요", "숙소 주소", "황열 위험 국가를 거쳐 오면 황열 예방접종 증명서"],
+        law:["값비싼 휴대폰·시계를 길에서 드러내지 않아요", "밤 운전과 외진 길은 피하고, 차 문은 잠그고 다녀요", "차는 왼쪽으로 다녀요", "국립공원에선 차에서 내리면 안 되는 구역이 있어요"],
+        culture:["11개 공용어가 있는 다인종 나라예요. 인종 이야기는 조심해요", "주민 마을(타운십)이나 사람을 찍을 땐 꼭 먼저 물어봐요", "주차·주유를 도와준 사람에게 소액 팁을 줘요"],
+        eat:["식당 팁은 10~15%가 사실상 기본이에요", "빌통(육포)은 맛있지만 한국에 가져올 수 없어요", "케이프타운 근처 와인 농장이 유명해요"] },
+  ke: { docs:["여권(6개월 이상·빈 면 1쪽 이상)", "전자여행허가(eTA) 승인서", "케냐 정부 여행자 보험 증서", "황열 예방접종 증명서(위험 국가 경유 때)", "숙소·사파리 예약 확인서"],
+        law:["비닐봉지는 쓰거나 가지고만 있어도 큰 벌금이에요. 면세점 비닐도 버리고 들어가요", "상아·동물 가죽·뿔 제품은 사고팔거나 가져갈 수 없어요", "정부 건물·공항·경찰은 찍으면 안 돼요", "밤에 걷지 말고 차 안에서는 문을 잠가요"],
+        culture:["‘잠보’, ‘하바리’로 인사하고 악수해요. 어른을 공경해요", "마사이족 등 사람을 찍을 땐 꼭 먼저 허락을 받아요", "해안 지역은 무슬림이 많아 노출을 줄여요"],
+        eat:["사파리 가이드·운전기사에게 하루 10~20달러 정도 팁이 관례예요", "식당 팁은 5~10%예요", "물은 생수를 마셔요"] },
+  tz: { docs:["여권(6개월 이상)", "전자비자 승인서", "입국 여행보험 증서(본토 NIC·잔지바르 ZIC)", "황열 예방접종 증명서(위험 국가 경유 때)", "사파리 예약 확인서"],
+        law:["비닐봉지는 반입 금지예요. 짐에 든 비닐도 빼 두세요", "상아·거북 등딱지 제품은 사고팔거나 가져갈 수 없어요", "정부 건물·공항은 찍으면 안 돼요", "국립공원에서는 차에서 함부로 내리지 않아요"],
+        culture:["인사가 아주 중요해요. ‘잠보’로 먼저 인사하고 오른손으로 악수해요", "잔지바르는 무슬림이 많아 마을에선 어깨·무릎을 가려요", "라마단 기간 잔지바르에서는 낮에 길에서 먹고 마시지 않아요"],
+        eat:["사파리 가이드에게 하루 10~20달러 정도 팁이 관례예요", "봉사료가 없으면 식당 팁은 10% 정도예요", "서빙이 느긋해요. 재촉하지 않아요"] },
+  jp: { docs:["여권(호텔 체크인 때 외국인은 여권 제시·복사가 법적 의무)", "Visit Japan Web QR(입국 6시간 전까지 등록해 두면 편해요)", "왕복 항공권·숙소 주소 캡처"],
+        law:["길거리 흡연 금지 구역이 많아요. 지정 흡연소에서만 피우고, 어기면 과태료를 내요", "고기가 든 식품(육포·소시지 등)은 일본 반입이 안 돼요", "출국세가 2026년 7월부터 3,000엔으로 올랐어요(항공권에 포함)", "교토 등은 숙박세를 체크인 때 현금으로 따로 받는 곳이 있어요"],
+        culture:["전철·버스 안에서는 통화하지 않고 휴대폰은 무음으로 해요", "줄서기를 철저히 지켜요. 승강장 바닥 표시대로 서요", "료칸·사찰·일부 식당은 신발을 벗고, 다다미 가장자리는 밟지 않아요", "쓰레기통이 거의 없어요. 봉투에 모아 숙소에서 버려요"],
+        eat:["팁은 주지 않아요. ‘고치소사마데시타(잘 먹었습니다)’면 충분해요", "젓가락을 밥에 꽂거나 젓가락끼리 음식을 건네지 않아요", "라멘·소바는 소리 내서 먹어도 괜찮아요. 계산은 영수증을 들고 카운터에서"] },
+  tw: { docs:["여권", "온라인 입국신고서(TWAC) 작성 완료 화면 — 종이 신고서는 없어졌어요", "왕복 항공권·숙소 주소 캡처"],
+        law:["MRT 역·열차 안에서는 물·껌을 포함해 먹고 마시는 게 금지예요(벌금 1,500~7,500대만달러)", "돼지고기 등 육류 가공품(고기 든 라면 포함)은 대만 반입이 금지돼 큰 벌금을 물 수 있어요", "길거리 흡연 금지 구역이 많아요"],
+        culture:["MRT 박애좌석은 비어 있어도 노약자를 위해 비워 둬요", "사원에서는 조용히 하고 문지방을 밟지 않아요", "중국과의 관계 같은 정치 이야기는 꺼내지 않는 게 좋아요"],
+        eat:["야시장·식당은 먼저 주문표를 쓰고 선결제하는 곳이 많아요. 합석도 흔해요", "팁은 필요 없어요", "물티슈·기본 반찬이 유료인 곳이 있어 영수증을 확인해요"] },
+  th: { docs:["여권", "태국 디지털 입국신고서(TDAC) 완료 화면 — 아기·어린이도 각자 작성해요", "돌아가는 항공권·숙소 주소 캡처"],
+        law:["왕실을 비난하면 외국인도 무거운 징역형을 받아요(SNS 글 포함). 국왕 얼굴이 있는 지폐를 밟지 마세요", "전자담배는 반입·사용 자체가 불법이에요", "대마는 처방 없이 사면 처벌받고, 한국인은 외국에서 피워도 한국 법으로 처벌받아요", "담배는 1인 200개비(1보루)까지만 들여갈 수 있어요"],
+        culture:["사원에는 어깨·무릎을 가리고 들어가요. 불상을 만지거나 등지고 셀카를 찍지 않아요", "남의 머리를 만지거나 발로 사람·물건을 가리키지 않아요", "승려, 특히 여성은 스님 몸에 닿지 않게 조심해요", "합장 인사(와이)를 받으면 가볍게 답해요. 큰 소리로 다투지 않아요"],
+        eat:["밥은 오른손 숟가락·왼손 포크로 먹고, 젓가락은 국수에만 써요", "안 맵게는 ‘마이 펫’이라고 말해요", "길거리 음식은 사람이 줄 선 곳, 바로 조리하는 곳을 골라요"] },
+  vn: { docs:["여권 — 숙소가 체크인 때 여권을 맡아 두는 경우가 있어요. 퇴실 때 꼭 돌려받아요", "45일보다 오래 머물면 전자비자(e-Visa) 승인서", "돌아가는 항공권 캡처"],
+        law:["호찌민 주석 묘소에서는 모자·선글라스를 벗고 촬영·잡담을 하지 않아요", "오토바이 택시·렌트는 헬멧이 의무예요. 국제운전면허 없이 몰면 보험이 안 돼요", "주문 전에 가격을 꼭 확인해요(외국인에게 비싸게 부르는 곳이 있어요)"],
+        culture:["사찰은 민소매·반바지·짧은 치마로 들어갈 수 없어요", "아이 머리를 쓰다듬지 않고, 발바닥을 사람·불상 쪽으로 두지 않아요", "전쟁·정치 이야기나 비판은 피해요. 어른에게는 두 손으로 건네요"],
+        eat:["젓가락을 밥에 꽂지 않아요", "고수를 빼려면 ‘콩 자우 무이’라고 말해요", "물수건·티슈는 유료일 수 있어요. 얼음은 큰 식당에서만"] },
+  sg: { docs:["여권", "SG Arrival Card 완료 화면(도착 3일 전부터 무료 작성)", "돌아가는 항공권 캡처"],
+        law:["껌은 반입·판매 금지예요", "전자담배는 가지고만 있어도 불법이에요. 공항에서 버리고 들어가세요", "MRT에서 먹고 마시면 벌금(최대 500싱가포르달러), 두리안도 금지예요", "무단횡단·쓰레기 무단투기·지정 장소 밖 흡연도 벌금이에요", "마약은 외국인도 매우 무겁게 처벌해요. 남의 짐을 대신 들어 주지 마세요"],
+        culture:["줄서기와 내리는 사람 먼저를 잘 지켜요", "중국계·말레이계·인도계가 어울려 사는 나라라 종교 시설마다 복장 규정을 따라요", "모스크·힌두 사원은 신발을 벗고 들어가요"],
+        eat:["호커센터는 휴지를 올려 자리를 맡는 문화가 있어요", "다 먹은 식판은 반납대에 꼭 가져다 둬요(안 하면 벌금)", "팁은 필요 없어요(봉사료 포함)"] },
+  fr: { docs:["여권(셰겐 입국 때 지문·얼굴 등록)", "왕복 항공권·숙소 예약 확인서 — 심사 때 보여 달라고 할 수 있어요", "영문 여행자 보험 증서", "체류비를 낼 수 있음을 보여 줄 카드·잔액"],
+        law:["소매치기·휴대폰 날치기가 많아요. 가방은 몸 앞으로, 휴대폰은 테이블 위에 두지 않아요", "파업·시위가 잦아 교통이 멈출 수 있어요. 출발 전에 확인해요", "박물관 안은 플래시 촬영이 금지된 곳이 많아요"],
+        culture:["가게·식당에 들어가면 ‘봉주르’, 나올 때 ‘메르시, 오르부아’를 꼭 해요", "인사 없이 바로 용건을 말하면 무례하게 느껴요", "식당에서 큰 소리로 떠들지 않아요"],
+        eat:["수돗물은 ‘윈 카라프 도’라고 하면 무료로 줘요", "봉사료가 포함돼 팁은 의무가 아니에요(잔돈 정도)", "점심 12~14시 밖에는 주방을 닫는 곳이 많아요"] },
+  it: { docs:["여권(셰겐 입국 때 지문·얼굴 등록)", "왕복 항공권·숙소 예약 확인서", "영문 여행자 보험 증서", "바티칸·최후의 만찬 등 예약 확인서"],
+        law:["로마는 분수·유적에 앉거나 음식을 먹으면 벌금을 물 수 있어요", "베네치아는 일부 날짜에 당일 방문객이 미리 입장료를 내고 등록해야 해요", "숙소마다 도시 숙박세를 현장에서 따로 받아요", "가방은 몸 앞으로 메고 지퍼를 잠가요(소매치기)"],
+        culture:["성당·바티칸은 어깨·무릎을 가려야 들어갈 수 있어요", "가게에 들어가고 나올 때 ‘부온조르노’, ‘그라치에’ 인사를 해요", "시스티나 성당 등은 촬영 금지예요. 미사 중엔 관람을 피해요"],
+        eat:["자릿세(coperto)·봉사료가 붙었는지 영수증을 보고 팁을 정해요", "물은 생수를 주문해요(일반 naturale·탄산 frizzante)", "계산은 자리에서 ‘일 콘토, 페르 파보레’라고 요청해요"] },
+  es: { docs:["여권(셰겐 입국 때 지문·얼굴 등록)", "왕복 항공권·숙소 예약 확인서", "영문 여행자 보험 증서", "사그라다 파밀리아·알람브라 예약 확인서"],
+        law:["바르셀로나 등은 해변 밖에서 수영복·상의 탈의 차림이면 벌금을 물 수 있어요", "숙박세를 따로 받는 도시가 있어요(바르셀로나 등)", "관광지 소매치기가 많아요. 휴대폰은 뒷주머니에 넣지 않아요"],
+        culture:["점심은 오후 2~4시, 저녁은 밤 9시 이후가 보통이에요", "한낮엔 문을 닫는 가게가 있어요(시에스타)", "성당은 어깨·무릎을 가리고, 종교 행렬 앞을 가로지르지 않아요"],
+        eat:["계산서는 자리에서 ‘라 쿠엔타, 포르 파보르’라고 말해야 가져다줘요", "물은 생수로 주문해요. 빵·올리브도 유료일 수 있어요", "팁은 의무가 아니에요. 만족하면 잔돈이나 5% 정도"] },
+  gb: { docs:["여권", "영국 전자여행허가(ETA) 승인 메일 — 없으면 비행기를 못 타요", "왕복 항공권·숙소 주소 캡처"],
+        law:["호신용 칼·후추 스프레이는 가지고 다니기만 해도 불법이에요", "차는 왼쪽으로 다녀요. 길을 건널 때 바닥의 ‘LOOK RIGHT’ 표시를 봐요", "지하철은 비접촉 카드로 바로 타고 내릴 때도 꼭 찍어요(안 찍으면 최대 요금)"],
+        culture:["줄서기(큐)를 매우 중요하게 여겨요. 새치기는 큰 결례예요", "에스컬레이터는 오른쪽에 서고 왼쪽은 걷는 사람용이에요", "‘플리즈·땡큐·쏘리’를 자주 써요"],
+        eat:["펍은 바에서 직접 주문하고 바로 계산해요", "봉사료(service charge)가 포함됐는지 영수증을 보고 팁을 정해요", "수돗물(tap water)은 달라고 하면 무료예요"] },
+  us: { docs:["전자여권", "ESTA 승인 화면 — 없으면 비행기를 못 타요", "왕복 항공권·숙소 주소", "영문 처방전(상비약을 많이 챙길 때)"],
+        law:["술은 만 21세부터예요. 술집·마트에서 여권으로 나이를 확인해요", "길거리·공원에서 술병을 따서 마시면 안 되는 곳이 많아요", "대마가 합법인 주에서도 한국인은 한국 법으로 처벌받아요", "과일·고기 등 음식은 입국 때 꼭 신고해요"],
+        culture:["개인 공간(약 1m)을 지켜요. 처음 보는 사람과도 ‘하이’ 인사해요", "인종·외모·체중에 대한 말은 절대 하지 않아요", "사람을 찍기 전에 ‘사진 찍어도 될까요?’라고 물어요"],
+        eat:["식당 입구에서 자리 안내를 기다려요", "팁은 18~20%가 보통이에요. 단체는 자동으로 붙는지 확인해요", "가격표에 세금이 빠져 있어 계산할 때 더 나와요"] },
+  ca: { docs:["여권", "캐나다 전자여행허가(eTA) 승인 메일", "왕복 항공권·숙소 주소 캡처"],
+        law:["대마가 합법이지만 한국인은 외국에서 피워도 한국 법으로 처벌받아요", "술은 주마다 만 18~19세부터, 거리에서 마시면 안 돼요", "국립공원에서 야생동물에게 먹이를 주거나 다가가면 벌금이에요(곰 주의)"],
+        culture:["‘플리즈·땡큐·쏘리’를 자주 쓰고 문을 잡아 주는 게 일상이에요", "줄서기와 개인 공간을 중요하게 여겨요", "원주민 행사나 아이를 찍을 땐 꼭 먼저 물어봐요"],
+        eat:["입구에서 자리 안내를 기다려요", "팁은 세전 금액의 15~20%예요", "수돗물은 무료로 달라고 할 수 있어요"] },
+  mx: { docs:["여권", "돌아가는 항공권·숙소 예약 내역 — 입국 심사 때 보여 달라고 할 수 있어요", "영문 여행자 보험 증서"],
+        law:["길에서 잡는 택시 대신 공항 공식 택시나 차량 호출 앱을 써요", "경찰이라며 여권·벌금을 요구하면 응하지 말고 911로 확인해요", "선인장 같은 식물은 가지고 나오는 게 제한돼요"],
+        culture:["‘올라’, ‘부에노스 디아스’처럼 밝게 인사해요", "대부분 가톨릭이라 성당은 단정하게 입어요", "마약·카르텔·정치 이야기는 꺼내지 않는 게 좋아요", "원주민이나 아이를 찍을 땐 먼저 물어봐요"],
+        eat:["계산서는 ‘라 쿠엔타, 포르 파보르’라고 요청해야 가져다줘요", "팁은 10~15%예요", "수돗물 대신 생수를 마셔요"] },
+  cu: { docs:["여권", "쿠바 전자 관광비자(e-Visa) 승인서", "전자 입국신고서(D'Viajeros) QR", "영문 여행자 의료보험 증서 — 입국 때 확인해요"],
+        law:["군·항구·공항·경찰 시설과 사람은 허락 없이 찍으면 안 돼요", "카드가 거의 안 돼요. 현금(달러·유로)을 넉넉히 가져가요", "수돗물은 마시지 않아요. 얼음도 조심해요"],
+        culture:["정부·정치·미국 관계 이야기는 먼저 꺼내지 않아요", "사람을 찍을 땐 먼저 물어봐요", "물자가 부족한 나라라 불평보다 여유 있게 대하면 환영받아요"],
+        eat:["국영 식당보다 민영 식당(팔라다르)이 음식이 좋아요", "팁은 10% 정도가 관례예요", "메뉴에 가격이 없으면 주문 전에 물어봐요"] },
+  au: { docs:["여권", "호주 전자여행허가(ETA) 승인 — 공식 앱으로만 신청", "입국 신고서(기내 배포)", "영문 처방전(약을 많이 가져갈 때)"],
+        law:["음식·약·나무·흙 묻은 신발은 입국 신고서에 꼭 신고해요. 숨기면 큰 벌금이에요", "해변은 빨강·노랑 깃발 사이에서만 수영해요", "야생동물에게 먹이를 주거나 만지면 안 돼요", "차는 왼쪽으로 다녀요"],
+        culture:["인사·감사 표현이 가볍고 친근해요. 줄서기는 철저해요", "원주민 성지·유적은 만지거나 오르지 않아요", "대중교통·실내는 금연이에요"],
+        eat:["팁은 의무가 아니에요", "‘BYO’ 식당은 술을 가져가 마실 수 있어요(개봉료 별도)", "주말·공휴일엔 할증 요금이 붙는 곳이 있어요"] },
+  nz: { docs:["여권", "뉴질랜드 전자여행허가(NZeTA) 승인(관광세 포함)", "여행자 신고서(NZTD) — 출발 24시간 전부터 작성", "돌아가는 항공권 캡처"],
+        law:["음식·흙 묻은 등산화·캠핑 용품은 꼭 신고해요. 안 하면 그 자리에서 벌금이에요", "트레킹은 정해진 길로만, 쓰레기는 가지고 돌아와요", "차는 왼쪽으로 다녀요"],
+        culture:["처음 만나도 이름을 부르는 편한 분위기예요", "마오리 집회소(마라에)·성지에선 안내를 따르고, 공연은 촬영 허용 여부를 확인해요", "음식 놓는 탁자에 앉지 않아요(마오리 문화에서 결례)"],
+        eat:["카페는 카운터에서 먼저 주문·계산하고 앉아요", "팁은 의무가 아니에요", "수돗물이 안전해 무료로 달라고 할 수 있어요"] },
+  gu: { docs:["여권", "G-CNMI ETA 승인(또는 유효한 ESTA)", "괌 전자세관신고서 — ETA와 별개라 둘 다 해요", "왕복 항공권 캡처"],
+        law:["술은 만 21세부터예요", "라테 스톤 같은 차모로 유적은 만지거나 훼손하지 않아요", "렌터카는 국제운전면허가 있으면 편해요(한국 면허로 일정 기간 운전 가능)"],
+        culture:["‘하파 데이’는 차모로 말로 반가운 인사예요", "성당·교회는 어깨·무릎을 가리고 가요", "군사 시설은 찍지 않아요"],
+        eat:["미국식으로 자리 안내를 받고, 팁은 15~20%예요", "봉사료가 포함됐는지 영수증을 확인해요", "푸드코트·패스트푸드는 팁이 필요 없어요"] },
+  mp: { docs:["여권", "G-CNMI ETA 승인(또는 유효한 ESTA)", "왕복 항공권 캡처"],
+        law:["술은 만 21세부터예요", "‘15달러 정액’이라며 다가오는 무허가 택시는 타지 않아요", "해변에 세운 차 안에 귀중품을 두지 않아요"],
+        culture:["미국식 매너가 기본이에요(문 잡아 주기, 가벼운 인사)", "대부분 가톨릭이라 성당·종교 행사 촬영은 조심해요", "차모로·캐롤리니안 원주민의 어른 공경 문화를 존중해요"],
+        eat:["팁은 15~20%가 관례예요", "로컬 식당은 현금이 편해요", "얼음물이 수돗물일 수 있어 예민하면 생수를 시켜요"] },
+  fj: { docs:["여권(떠나는 날로부터 6개월 이상)", "돌아가는 항공권", "숙소 예약 확인서"],
+        law:["음식·식물은 입국 때 신고해요", "일요일엔 문을 닫는 가게가 많아요", "마을에 들어갈 땐 마을 허락을 받거나 투어로 가요"],
+        culture:["‘불라!’는 안녕하세요·환영해요 인사예요", "마을에선 모자·선글라스를 벗고 어깨·무릎을 가려요", "남의 머리를 만지지 않아요(아이도)", "마을 방문 땐 카바 뿌리(세부세부)를 작은 선물로 가져가요"],
+        eat:["팁은 의무가 아니에요", "‘피지 타임’이라 서빙이 느긋해요. 재촉하지 않아요", "카바를 권하면 손뼉 한 번 치고 ‘불라’ 한 뒤 마셔요"] }
+};
+const GUIDE_BACK = "육포·햄·소시지·치즈 같은 축산 가공품과 생과일은 반입 금지예요(진공 포장도 안 돼요). 면세 한도는 1인 800달러, 술은 2병(합 2L·400달러)까지예요.";
+
+/* 나라마다 대륙·지역 이름을 붙여 둠 */
+CONTINENTS.forEach(ct => ct.regions.forEach(r => r.countries.forEach(id => {
+  const c = COUNTRIES.find(x => x.id === id);
+  if (c) { c.cont = ct.id; c.region = r.name; }
+})));
+
+/* 취향 태그 */
+const TAGS = [
+  { id:"자연", em:"🌿" }, { id:"역사", em:"🏛️" }, { id:"도시", em:"🏙️" },
+  { id:"음식", em:"🍜" }, { id:"쇼핑", em:"🛍️" }, { id:"야경", em:"🌃" }
+];
+
+/* =========================================================
+   [2] 데이터 — 관광지 (도시마다 2곳)
+   g: 사진 대신 쓰는 그라디언트 색, sc: 배경 그림(m 산, w 바다, c 도시, t 사원)
+   ========================================================= */
+const PLACES = [
+  // ── 일본 ──
+  { id:"skytree", c:"jp", city:"tokyo", name:"도쿄 스카이트리", en:"Tokyo Skytree", em:"🌆", g:["#4E7BEF","#A9C4FF"], sc:"c", tags:["도시","야경","쇼핑"],
+    loc:"도쿄도 스미다구 오시아게 · 아사쿠사에서 걸어서 약 20분", sum:"높이 634m로 일본에서 가장 높은 전파탑이에요.",
+    feat:["350m ‘덴보 데크’와 450m ‘덴보 회랑’ 두 개의 전망대","맑은 날에는 멀리 후지산이 보이기도 해요","아래층 쇼핑몰 ‘도쿄 소라마치’에서 쇼핑과 식사"],
+    time:"해 질 무렵~저녁 (노을과 야경을 한 번에)", tip:"온라인으로 미리 예매하면 대기 줄을 줄일 수 있어요." },
+  { id:"sensoji", c:"jp", city:"tokyo", name:"센소지", en:"Senso-ji Temple", em:"🏮", g:["#E2463F","#FFB27A"], sc:"t", tags:["역사","쇼핑","음식"],
+    loc:"도쿄도 다이토구 아사쿠사", sum:"도쿄에서 가장 오래된 사찰로 알려진 곳이에요.",
+    feat:["커다란 붉은 등이 걸린 정문 ‘가미나리몬’","본당까지 이어지는 상점가 ‘나카미세 거리’","밤에는 조명이 켜져 낮과 다른 분위기"],
+    time:"이른 아침(붐비기 전) 또는 저녁 조명 시간", tip:"나카미세 거리에서 닌교야키 같은 간식을 맛보세요." },
+  { id:"fushimi", c:"jp", city:"kyoto", name:"후시미 이나리 타이샤", en:"Fushimi Inari Taisha", em:"⛩️", g:["#F0582C","#FFC470"], sc:"m", tags:["역사","자연"],
+    loc:"교토부 교토시 후시미구 · JR 이나리역 바로 앞", sum:"주홍색 도리이 수천 개가 산길을 따라 이어지는 신사예요.",
+    feat:["‘센본 도리이’라 불리는 도리이 터널","전국 이나리 신사의 총본사, 곳곳에 여우 석상","산 정상까지 왕복 약 2~3시간 하이킹"],
+    time:"이른 아침 — 사람이 적어 사진 찍기 좋아요", tip:"입장료가 없고 24시간 들어갈 수 있어요." },
+  { id:"kiyomizu", c:"jp", city:"kyoto", name:"기요미즈데라", en:"Kiyomizu-dera", em:"🍁", g:["#D9483B","#F7A35C"], sc:"m", tags:["역사","자연"],
+    loc:"교토부 교토시 히가시야마구", sum:"778년에 세워진 교토의 대표 사찰이에요.",
+    feat:["못을 쓰지 않고 나무를 짜 맞춘 ‘기요미즈 무대’","봄 벚꽃과 가을 단풍 명소","세 줄기 물이 떨어지는 ‘오토와 폭포’"],
+    time:"봄·가을 오전 / 특별 야간 개장 기간의 저녁", tip:"사찰로 오르는 옛길 ‘니넨자카·산넨자카’도 함께 걸어 보세요." },
+  { id:"osakajo", c:"jp", city:"osaka", name:"오사카성", en:"Osaka Castle", em:"🏯", g:["#2E8B57","#9AD7A8"], sc:"t", tags:["역사","자연"],
+    loc:"오사카부 오사카시 주오구 · 오사카성 공원 안", sum:"1583년 도요토미 히데요시가 쌓기 시작한 성이에요.",
+    feat:["지금의 천수각은 1931년에 다시 지은 것, 내부는 역사 박물관","꼭대기 8층 전망대에서 오사카 시내 조망","봄이면 성 주변 공원이 벚꽃 명소"],
+    time:"벚꽃 시즌(3월 말~4월 초) 낮", tip:"성을 둘러싼 해자와 거대한 돌담을 따라 산책해 보세요." },
+  { id:"dotonbori", c:"jp", city:"osaka", name:"도톤보리", en:"Dotonbori", em:"🐙", g:["#8B3FD9","#FF6FA8"], sc:"c", tags:["음식","야경","도시"],
+    loc:"오사카부 오사카시 주오구 난바", sum:"오사카 먹거리와 화려한 네온사인의 중심지예요.",
+    feat:["두 팔을 든 ‘글리코 러닝맨’ 대형 간판","다코야키·오코노미야키·쿠시카쓰 맛집 거리","운하를 따라 도는 리버 크루즈"],
+    time:"저녁~밤, 네온이 켜진 뒤", tip:"에비스바시 다리 위가 글리코 간판 사진 명당이에요." },
+  { id:"narapark", c:"jp", city:"nara", name:"나라 공원", en:"Nara Park", em:"🦌", g:["#5FA34A","#C9E58F"], sc:"m", tags:["자연","역사"],
+    loc:"나라현 나라시 · 긴테쓰 나라역에서 걸어서 약 5분", sum:"1,000마리가 넘는 사슴이 자유롭게 다니는 공원이에요.",
+    feat:["사슴은 천연기념물로 보호받고 있어요","‘시카센베이(사슴 과자)’를 사서 먹이 주기","도다이지·고후쿠지 같은 사찰과 이어져 있어요"],
+    time:"오전~이른 오후 (사찰 관람과 함께)", tip:"과자를 다 줬다면 빈손을 펴서 보여 주세요. 사슴이 알아들어요." },
+  { id:"todaiji", c:"jp", city:"nara", name:"도다이지", en:"Todai-ji Temple", em:"🙏", g:["#8C6A3F","#E3C58F"], sc:"t", tags:["역사"],
+    loc:"나라현 나라시 · 나라 공원 안", sum:"거대한 청동 대불이 있는 8세기의 사찰이에요.",
+    feat:["높이 약 15m의 청동 대불 (752년 완성)","대불전은 세계 최대급 목조 건축물","유네스코 세계유산 ‘고대 나라의 역사 기념물’"],
+    time:"오전 문 연 직후", tip:"대불전 기둥 구멍을 통과하면 복이 온다는 이야기가 있어요." },
+  { id:"odori", c:"jp", city:"sapporo", name:"오도리 공원", en:"Odori Park", em:"⛄", g:["#5AA9E6","#D6ECFF"], sc:"c", tags:["자연","도시","야경"],
+    loc:"홋카이도 삿포로시 주오구", sum:"삿포로 도심을 가로지르는 약 1.5km 길이의 공원이에요.",
+    feat:["매년 2월 ‘삿포로 눈축제’의 메인 무대","공원 동쪽 끝 ‘삿포로 TV탑’ 전망대","겨울 저녁엔 ‘화이트 일루미네이션’ 조명 행사"],
+    time:"2월 눈축제 기간 / 겨울 저녁", tip:"겨울에는 길이 미끄러우니 미끄럼 방지 신발을 챙기세요." },
+  { id:"clocktower", c:"jp", city:"sapporo", name:"삿포로 시계탑", en:"Sapporo Clock Tower", em:"🕰️", g:["#C2524A","#F2B8A2"], sc:"c", tags:["역사","도시"],
+    loc:"홋카이도 삿포로시 주오구 · 오도리 공원에서 걸어서 약 5분", sum:"1878년에 지어진 삿포로의 상징적인 목조 건물이에요.",
+    feat:["옛 삿포로 농학교의 연무장으로 지어졌어요","지금도 정시마다 종이 울리는 시계","일본의 국가 중요문화재"],
+    time:"낮 — 내부 전시를 볼 수 있는 시간", tip:"오도리 공원과 묶어서 둘러보기 좋아요." },
+
+  // ── 프랑스 ──
+  { id:"eiffel", c:"fr", city:"paris", name:"에펠탑", en:"Eiffel Tower", em:"🗼", g:["#3A4FA8","#F3A6B8"], sc:"c", tags:["도시","야경","역사"],
+    loc:"파리 7구 · 샹드마르스 공원", sum:"1889년 파리 만국박람회 때 세워진 파리의 상징이에요.",
+    feat:["높이 약 330m, 꼭대기 전망대까지 올라갈 수 있어요","해가 진 뒤 매시 정각 약 5분간 반짝이는 조명","탑 앞 샹드마르스 공원에서 피크닉"],
+    time:"해 질 녘~밤 정각 (반짝임 조명)", tip:"센강 건너 트로카데로 광장이 탑 전체가 나오는 사진 명당이에요." },
+  { id:"louvre", c:"fr", city:"paris", name:"루브르 박물관", en:"Musée du Louvre", em:"🖼️", g:["#B08A4B","#F3DDA8"], sc:"c", tags:["역사","도시"],
+    loc:"파리 1구 · 센강 오른쪽", sum:"세계에서 가장 큰 미술관 중 하나예요.",
+    feat:["‘모나리자’, ‘밀로의 비너스’ 등 명작 소장","입구의 유리 피라미드 (1989년 완공)","옛 왕궁 건물을 박물관으로 쓰고 있어요"],
+    time:"오전 문 연 직후", tip:"화요일은 휴관이에요. 공식 사이트에서 시간 지정 예약을 추천해요." },
+  { id:"promenade", c:"fr", city:"nice", name:"프롬나드 데 장글레", en:"Promenade des Anglais", em:"🏖️", g:["#1C8FD6","#8FE3F2"], sc:"w", tags:["자연","도시"],
+    loc:"니스 해안가 · ‘천사의 만’을 따라", sum:"지중해를 따라 약 7km 이어지는 해변 산책로예요.",
+    feat:["‘천사의 만’이라 불리는 푸른 바다 전망","산책로의 파란 의자에 앉아 바다 보며 쉬기","자전거·조깅 코스로도 인기"],
+    time:"아침 산책 또는 해 질 녘", tip:"니스 해변은 모래가 아니라 자갈이라 아쿠아슈즈가 편해요." },
+  { id:"vieuxnice", c:"fr", city:"nice", name:"니스 구시가지", en:"Vieux Nice", em:"💐", g:["#E7884A","#FFD58A"], sc:"c", tags:["음식","쇼핑","역사"],
+    loc:"니스 구시가지 · 살레야 광장 일대", sum:"좁은 골목과 알록달록한 건물이 모인 옛 동네예요.",
+    feat:["살레야 광장의 꽃·과일 시장","병아리콩 전병 ‘소카’ 같은 니스 향토 음식","‘성 언덕’에 오르면 바다와 도시가 한눈에"],
+    time:"오전 — 시장이 열리는 시간", tip:"살레야 시장은 월요일엔 골동품 시장으로 바뀌어요." },
+  { id:"montstmichel", c:"fr", city:"normandy", name:"몽생미셸", en:"Mont-Saint-Michel", em:"🏰", g:["#5C7A99","#C8D9E6"], sc:"w", tags:["역사","자연"],
+    loc:"노르망디 지방 해안 · 파리에서 기차+버스로 약 4시간", sum:"바다 위 바위섬에 세워진 수도원이에요.",
+    feat:["밀물 때는 섬처럼, 썰물 때는 갯벌 위에 서 있어요","유네스코 세계유산","명물 음식 ‘폭신한 오믈렛’"],
+    time:"해 질 녘~밤 조명 / 밀물 시간", tip:"당일치기보다 근처에서 1박하면 여유롭게 야경까지 볼 수 있어요." },
+  { id:"etretat", c:"fr", city:"normandy", name:"에트르타 절벽", en:"Étretat Cliffs", em:"🌊", g:["#2B9A9A","#BDEBE0"], sc:"w", tags:["자연"],
+    loc:"노르망디 지방 에트르타 마을 해안", sum:"코끼리가 코를 바다에 담근 모양의 하얀 절벽이에요.",
+    feat:["바다 쪽으로 뚫린 거대한 아치 바위","화가 모네가 여러 번 그린 풍경","절벽 위 산책로에서 보는 바다 전망"],
+    time:"오후 늦게 — 햇빛에 절벽이 빛나요", tip:"절벽 끝은 울타리가 없는 곳도 있으니 너무 가까이 가지 마세요." },
+  { id:"fourviere", c:"fr", city:"lyon", name:"푸르비에르 노트르담 대성당", en:"Basilica of Notre-Dame de Fourvière", em:"⛪", g:["#6A5ACD","#D9C6F5"], sc:"t", tags:["역사","도시","야경"],
+    loc:"리옹 5구 · 푸르비에르 언덕 위", sum:"리옹 시내를 내려다보는 언덕 위의 성당이에요.",
+    feat:["19세기 후반에 지어진 화려한 모자이크 내부","성당 앞 전망대에서 리옹 시내가 한눈에","근처에 고대 로마 원형 극장 유적"],
+    time:"해 질 녘 전망", tip:"구시가지에서 등산 열차(퓌니퀼레르)를 타면 쉽게 올라가요." },
+  { id:"vieuxlyon", c:"fr", city:"lyon", name:"비유 리옹", en:"Vieux Lyon", em:"🍷", g:["#A23B4F","#F2A2A0"], sc:"c", tags:["역사","음식"],
+    loc:"리옹 5구 · 손강 서쪽", sum:"르네상스 시대 건물이 남아 있는 리옹의 옛 시가지예요.",
+    feat:["건물 사이를 잇는 비밀 통로 ‘트라불’","리옹 전통 가정식 식당 ‘부숑’","유네스코 세계유산 ‘리옹 역사 지구’"],
+    time:"점심 — 부숑에서 식사", tip:"트라불 입구는 평범한 문처럼 생겼어요. 지도 앱에서 위치를 찾아보세요." },
+  { id:"miroir", c:"fr", city:"bordeaux", name:"물의 거울", en:"Miroir d'eau", em:"💧", g:["#3B7DD8","#B9E0FF"], sc:"c", tags:["도시","야경"],
+    loc:"보르도 부르스 광장 앞 · 가론강변", sum:"얇은 물이 깔려 건물을 거울처럼 비추는 광장이에요.",
+    feat:["세계에서 가장 큰 반사 수면 중 하나","몇 분마다 물안개가 뿜어져 나와요","18세기 부르스 광장 건물이 물에 비쳐요"],
+    time:"저녁 — 조명이 켜진 건물이 비칠 때", tip:"맨발로 물에 들어가 노는 곳이라 샌들을 신으면 편해요." },
+  { id:"citeduvin", c:"fr", city:"bordeaux", name:"라 시테 뒤 뱅", en:"La Cité du Vin", em:"🍇", g:["#7A2E6E","#E79AC8"], sc:"c", tags:["음식","도시"],
+    loc:"보르도 가론강변 · 2016년 개관", sum:"와인의 역사와 문화를 체험하는 박물관이에요.",
+    feat:["와인이 잔에서 소용돌이치는 듯한 모양의 건물","오감으로 즐기는 체험형 전시","꼭대기 전망대에서 시내를 보며 와인 한 잔 (입장권 포함)"],
+    time:"오후 — 전시 후 전망대로", tip:"미성년자는 와인 대신 포도 주스를 받을 수 있어요." },
+
+  // ── 이탈리아 ──
+  { id:"colosseum", c:"it", city:"rome", name:"콜로세움", en:"Colosseum", em:"🏛️", g:["#C27A3A","#F6D29B"], sc:"t", tags:["역사"],
+    loc:"로마 중심부 · 포로 로마노 옆", sum:"서기 80년경 완공된 고대 로마의 원형 경기장이에요.",
+    feat:["약 5만 명이 들어갈 수 있었던 거대한 규모","검투사 경기가 열렸던 곳","포로 로마노·팔라티노 언덕과 통합 입장권"],
+    time:"오전 문 연 직후 / 오후 늦게", tip:"입장권은 공식 사이트에서 미리 예약하세요. 여름엔 물과 모자 필수!" },
+  { id:"trevi", c:"it", city:"rome", name:"트레비 분수", en:"Trevi Fountain", em:"⛲", g:["#2A9DB8","#B6EAF0"], sc:"c", tags:["역사","도시","야경"],
+    loc:"로마 트레비 지구 · 스페인 광장에서 걸어서 약 10분", sum:"1762년에 완성된 로마에서 가장 큰 바로크 분수예요.",
+    feat:["바다의 신 오케아노스를 중심으로 한 웅장한 조각","동전을 던지면 로마에 다시 온다는 전설","밤 조명이 특히 아름다워요"],
+    time:"이른 아침 또는 늦은 밤 (덜 붐벼요)", tip:"분수를 등지고 오른손으로 왼쪽 어깨 너머로 동전을 던져요." },
+  { id:"duomofi", c:"it", city:"florence", name:"피렌체 두오모", en:"Florence Cathedral", em:"⛪", g:["#C0504D","#F5C6A5"], sc:"t", tags:["역사","도시"],
+    loc:"피렌체 두오모 광장 · 정식 이름 ‘산타 마리아 델 피오레 대성당’", sum:"붉은 벽돌 돔이 상징인 피렌체 대성당이에요.",
+    feat:["브루넬레스키가 설계한 거대한 돔","463개 계단을 올라 돔 꼭대기까지","흰색·초록색·분홍색 대리석 외벽"],
+    time:"오전 — 돔 오르기는 시간 예약제", tip:"돔 계단은 좁고 가팔라요. 편한 신발을 신으세요." },
+  { id:"uffizi", c:"it", city:"florence", name:"우피치 미술관", en:"Uffizi Gallery", em:"🎨", g:["#3E6E8E","#C9DCE8"], sc:"c", tags:["역사"],
+    loc:"피렌체 시뇨리아 광장 옆 · 아르노강변", sum:"르네상스 명작이 모인 세계적인 미술관이에요.",
+    feat:["보티첼리의 ‘비너스의 탄생’ 소장","레오나르도 다빈치·미켈란젤로·라파엘로의 작품","창밖으로 보이는 아르노강과 베키오 다리"],
+    time:"오전 예약 시간", tip:"월요일은 휴관이에요. 예약하면 긴 줄을 피할 수 있어요." },
+  { id:"sanmarco", c:"it", city:"venice", name:"산마르코 광장", en:"Piazza San Marco", em:"🕊️", g:["#C9A227","#F7E3A1"], sc:"c", tags:["역사","도시"],
+    loc:"베네치아 중심 · 대운하 끝자락", sum:"베네치아의 중심이 되는 광장이에요.",
+    feat:["황금빛 모자이크로 꾸민 산마르코 대성당","높이 약 99m 종탑에서 베네치아 전망","광장 카페의 라이브 음악"],
+    time:"이른 아침 또는 저녁", tip:"바닷물이 높아지면 광장이 잠기는 ‘아쿠아 알타’가 생길 수 있어요." },
+  { id:"rialto", c:"it", city:"venice", name:"리알토 다리", en:"Rialto Bridge", em:"🚣", g:["#1F7A8C","#9BD6C8"], sc:"w", tags:["역사","쇼핑"],
+    loc:"베네치아 대운하 위", sum:"대운하에 놓인 다리 중 가장 오래된 다리예요.",
+    feat:["1591년 완성된 아치형 돌다리","다리 위 양쪽에 늘어선 상점들","근처 리알토 시장의 싱싱한 해산물"],
+    time:"해 질 녘 — 대운하의 노을", tip:"곤돌라를 타면 물 위에서 다리를 올려다볼 수 있어요." },
+  { id:"duomomi", c:"it", city:"milan", name:"밀라노 대성당", en:"Milan Cathedral", em:"✨", g:["#8E9AAF","#E8ECF3"], sc:"t", tags:["역사","도시"],
+    loc:"밀라노 두오모 광장", sum:"완공까지 600년 가까이 걸린 고딕 대성당이에요.",
+    feat:["수많은 첨탑과 조각으로 장식된 외관","지붕 테라스에 올라 첨탑 사이를 걸어요","성당 앞 두오모 광장은 밀라노의 중심"],
+    time:"맑은 날 오후 — 지붕 테라스", tip:"어깨와 무릎을 가리는 옷을 입어야 들어갈 수 있어요." },
+  { id:"galleria", c:"it", city:"milan", name:"갈레리아 비토리오 에마누엘레 2세", en:"Galleria Vittorio Emanuele II", em:"🛍️", g:["#B9852F","#F5D78E"], sc:"c", tags:["쇼핑","도시","역사"],
+    loc:"밀라노 두오모 광장 바로 옆", sum:"1877년에 완성된 유리 지붕 쇼핑 아케이드예요.",
+    feat:["명품 매장과 오래된 카페가 모인 쇼핑 거리","유리 돔 아래 화려한 모자이크 바닥","황소 모자이크 위에서 발뒤꿈치로 돌면 행운이 온대요"],
+    time:"저녁 — 조명이 켜진 아케이드", tip:"두오모와 붙어 있어 함께 둘러보기 좋아요." },
+  { id:"pompeii", c:"it", city:"naples", name:"폼페이 유적", en:"Pompeii", em:"🌋", g:["#9C4A2F","#E8A87C"], sc:"m", tags:["역사"],
+    loc:"나폴리 근교 · 나폴리에서 기차로 약 40분", sum:"서기 79년 베수비오 화산 폭발로 묻힌 고대 로마 도시예요.",
+    feat:["거리·집·목욕탕이 그대로 남아 있는 유적","유네스코 세계유산","멀리 보이는 베수비오 화산"],
+    time:"오전 — 그늘이 적어 한낮엔 더워요", tip:"유적이 매우 넓어요. 최소 3시간은 잡고 편한 신발을 신으세요." },
+  { id:"positano", c:"it", city:"naples", name:"포지타노", en:"Positano", em:"🍋", g:["#F2994A","#FFE08A"], sc:"w", tags:["자연","쇼핑"],
+    loc:"아말피 해안 · 나폴리에서 남쪽", sum:"절벽에 파스텔색 집들이 층층이 쌓인 해안 마을이에요.",
+    feat:["유네스코 세계유산 ‘아말피 해안’의 대표 마을","레몬 술 ‘리몬첼로’와 레몬 기념품","작은 해변과 보트 투어"],
+    time:"늦은 오후~해 질 녘", tip:"마을 전체가 계단과 언덕길이에요. 짐은 가볍게!" },
+
+  // ── 미국 ──
+  { id:"liberty", c:"us", city:"newyork", name:"자유의 여신상", en:"Statue of Liberty", em:"🗽", g:["#2F8F83","#A8E0D1"], sc:"w", tags:["역사"],
+    loc:"뉴욕항 리버티섬 · 맨해튼 남쪽에서 페리", sum:"1886년 프랑스가 미국에 선물한 자유의 상징이에요.",
+    feat:["구리로 만들어 시간이 지나며 초록색으로 변했어요","페리를 타고 리버티섬에 내려 가까이서 관람","받침대·왕관 전망대 (사전 예약)"],
+    time:"오전 첫 페리", tip:"멀리서 무료로 보고 싶다면 스태튼아일랜드 페리를 타 보세요." },
+  { id:"timessq", c:"us", city:"newyork", name:"타임스스퀘어", en:"Times Square", em:"🌃", g:["#3B2A8F","#FF5F9E"], sc:"c", tags:["도시","야경","쇼핑"],
+    loc:"뉴욕 맨해튼 미드타운", sum:"거대한 전광판이 밤낮없이 빛나는 뉴욕의 교차로예요.",
+    feat:["새해 카운트다운 ‘볼 드롭’ 행사가 열리는 곳","주변 브로드웨이 극장가에서 뮤지컬 관람","대형 기념품·캐릭터 매장"],
+    time:"밤 — 전광판이 가장 화려해요", tip:"사람이 아주 많으니 소지품을 잘 챙기세요." },
+  { id:"goldengate", c:"us", city:"sf", name:"금문교", en:"Golden Gate Bridge", em:"🌉", g:["#E2553A","#FFB997"], sc:"w", tags:["자연","도시"],
+    loc:"샌프란시스코 북쪽 · 샌프란시스코만 입구", sum:"1937년에 개통한 주황빛 현수교예요.",
+    feat:["길이 약 2.7km, 걷거나 자전거로 건널 수 있어요","‘인터내셔널 오렌지’라는 독특한 색","안개 사이로 탑이 드러나는 풍경"],
+    time:"맑은 날 — 아침엔 안개가 끼는 날이 많아요", tip:"다리 북쪽 전망대 ‘배터리 스펜서’가 사진 명당이에요." },
+  { id:"wharf", c:"us", city:"sf", name:"피셔맨스 워프", en:"Fisherman's Wharf", em:"🦀", g:["#2B6CB0","#9FD3F5"], sc:"w", tags:["음식","쇼핑"],
+    loc:"샌프란시스코 북쪽 해안 부두", sum:"부두를 따라 해산물 식당과 상점이 모인 지역이에요.",
+    feat:["피어 39에서 쉬고 있는 바다사자 무리","빵 그릇에 담아 먹는 클램 차우더","알카트라즈섬으로 가는 배를 타는 곳과 가까워요"],
+    time:"점심~오후", tip:"케이블카를 타고 오면 더 재미있어요." },
+  { id:"walkoffame", c:"us", city:"la", name:"할리우드 명예의 거리", en:"Hollywood Walk of Fame", em:"⭐", g:["#D4A017","#FFE9A8"], sc:"c", tags:["도시"],
+    loc:"로스앤젤레스 할리우드 대로", sum:"스타들의 이름이 새겨진 별이 길바닥에 이어진 거리예요.",
+    feat:["할리우드 대로를 따라 2,700개가 넘는 별","TCL 차이니즈 극장 앞 스타들의 손·발자국","아카데미 시상식이 열리는 돌비 극장"],
+    time:"낮", tip:"좋아하는 스타의 별 위치를 미리 찾아 두면 재미있어요." },
+  { id:"griffith", c:"us", city:"la", name:"그리피스 천문대", en:"Griffith Observatory", em:"🔭", g:["#283C86","#7A8FE0"], sc:"m", tags:["자연","야경","역사"],
+    loc:"로스앤젤레스 그리피스 공원 · 할리우드 언덕", sum:"1935년에 문을 연 언덕 위의 무료 천문대예요.",
+    feat:["할리우드 사인과 LA 시내 전망","영화 ‘라라랜드’ 촬영지","맑은 날 저녁 무료 망원경 관측"],
+    time:"해 질 녘~밤", tip:"주말 저녁엔 주차장이 붐벼요. 일찍 도착하세요." },
+  { id:"strip", c:"us", city:"vegas", name:"라스베이거스 스트립", en:"Las Vegas Strip", em:"🎰", g:["#B0249F","#FF9F5A"], sc:"c", tags:["도시","야경","쇼핑"],
+    loc:"네바다주 라스베이거스 · 라스베이거스 대로", sum:"대형 호텔과 카지노가 약 6.8km 늘어선 거리예요.",
+    feat:["파리·베네치아 등 호텔마다 다른 테마","세계적인 공연과 쇼","밤이면 화려한 네온 거리"],
+    time:"밤", tip:"사막 기후라 낮에는 매우 더워요. 물을 자주 마시세요." },
+  { id:"bellagio", c:"us", city:"vegas", name:"벨라지오 분수쇼", en:"Fountains of Bellagio", em:"💦", g:["#1B4F9C","#7FD1F7"], sc:"c", tags:["도시","야경"],
+    loc:"라스베이거스 스트립 · 벨라지오 호텔 앞 호수", sum:"음악에 맞춰 물줄기가 춤추는 무료 분수 쇼예요.",
+    feat:["호텔 앞 인공 호수에서 펼쳐지는 쇼","하늘 높이 치솟는 물줄기와 조명","공연마다 음악이 달라요"],
+    time:"저녁 — 약 15분 간격으로 공연", tip:"무료이니 여러 번 보면서 다른 음악을 즐겨 보세요." },
+  { id:"waikiki", c:"us", city:"honolulu", name:"와이키키 해변", en:"Waikiki Beach", em:"🏄", g:["#0FA3B1","#B5F2EA"], sc:"w", tags:["자연","쇼핑"],
+    loc:"하와이 오아후섬 호놀룰루", sum:"호놀룰루를 대표하는 해변이에요.",
+    feat:["초보도 배우기 좋은 잔잔한 파도의 서핑","‘현대 서핑의 아버지’ 듀크 카하나모쿠 동상","해변을 따라 늘어선 호텔과 쇼핑 거리"],
+    time:"아침 서핑 / 해 질 녘 노을", tip:"하와이는 산호를 지키기 위해 일부 선크림 성분을 금지해요. ‘리프 세이프’ 제품을 챙기세요." },
+  { id:"diamondhead", c:"us", city:"honolulu", name:"다이아몬드 헤드", en:"Diamond Head", em:"⛰️", g:["#4E9F3D","#D8E9A8"], sc:"m", tags:["자연"],
+    loc:"하와이 오아후섬 · 와이키키 동쪽", sum:"와이키키 옆에 있는 오래된 화산 분화구예요.",
+    feat:["정상까지 왕복 약 1.5~2시간 하이킹","정상에서 보는 와이키키와 바다 파노라마","옛 군사 시설(벙커)이 남아 있어요"],
+    time:"이른 아침 — 덥기 전에", tip:"하와이 주민이 아닌 방문객은 사전 예약이 필요해요." },
+
+  // ── 태국 ──
+  { id:"watarun", c:"th", city:"bangkok", name:"왓 아룬", en:"Wat Arun", em:"🛕", g:["#E07A1F","#FFD27F"], sc:"t", tags:["역사","야경"],
+    loc:"방콕 짜오프라야강 서쪽 강변", sum:"‘새벽 사원’이라 불리는 강변의 사원이에요.",
+    feat:["도자기 조각으로 장식한 높은 탑 ‘쁘랑’","강 건너편에서 보는 야경이 유명해요","태국 10바트 동전에 그려진 사원"],
+    time:"해 질 녘 — 강 건너편에서 야경", tip:"강을 건너는 작은 배를 타면 쉽게 갈 수 있어요." },
+  { id:"grandpalace", c:"th", city:"bangkok", name:"왕궁 · 왓 프라깨우", en:"Grand Palace & Wat Phra Kaew", em:"👑", g:["#C9A227","#FFF0A8"], sc:"t", tags:["역사"],
+    loc:"방콕 라따나꼬신 지구 · 짜오프라야강 동쪽", sum:"1782년부터 태국 왕실의 궁전으로 쓰인 곳이에요.",
+    feat:["에메랄드 불상을 모신 사원 ‘왓 프라깨우’","금빛으로 빛나는 화려한 건축물","태국을 대표하는 관광 명소"],
+    time:"오전 문 연 직후 — 낮엔 매우 더워요", tip:"민소매·반바지는 입장 불가! 어깨와 무릎을 가리는 옷을 입으세요." },
+  { id:"doisuthep", c:"th", city:"chiangmai", name:"도이 수텝 사원", en:"Wat Phra That Doi Suthep", em:"🌄", g:["#D18B1F","#9FD39B"], sc:"m", tags:["역사","자연"],
+    loc:"치앙마이 서쪽 도이 수텝 산 중턱", sum:"치앙마이 시내를 내려다보는 산 위의 사원이에요.",
+    feat:["금빛으로 빛나는 탑 ‘체디’","용(나가) 조각이 양옆에 있는 긴 계단","맑은 날 치앙마이 시내 전망"],
+    time:"오전 — 시원하고 맑을 때", tip:"계단이 힘들면 옆의 케이블카(트램)를 이용하세요." },
+  { id:"nightbazaar", c:"th", city:"chiangmai", name:"치앙마이 나이트 바자", en:"Chiang Mai Night Bazaar", em:"🧺", g:["#7B2FBE","#FF9E6B"], sc:"c", tags:["쇼핑","음식","야경"],
+    loc:"치앙마이 창클란 로드 일대", sum:"매일 저녁 열리는 치앙마이의 큰 야시장이에요.",
+    feat:["수공예품·옷·기념품 쇼핑","다양한 태국 길거리 음식","가격을 흥정하는 재미"],
+    time:"해가 진 뒤 저녁", tip:"일요일엔 구시가지의 ‘선데이 워킹 스트리트’도 꼭 가 보세요." },
+  { id:"mahathat", c:"th", city:"ayutthaya", name:"왓 마하탓", en:"Wat Mahathat", em:"🌳", g:["#6B8E23","#D8D59A"], sc:"t", tags:["역사"],
+    loc:"아유타야 역사공원 안", sum:"나무뿌리에 감싸인 불상 머리로 유명한 사원 유적이에요.",
+    feat:["보리수 뿌리 속에 자리 잡은 불상 머리","1767년 버마군의 공격으로 무너진 탑과 불상","아유타야 역사공원의 대표 유적"],
+    time:"오전", tip:"불상 머리를 찍을 때는 머리보다 낮게 앉아서 찍는 것이 예의예요." },
+  { id:"ayupark", c:"th", city:"ayutthaya", name:"아유타야 역사공원", en:"Ayutthaya Historical Park", em:"🚲", g:["#B5651D","#F2C48D"], sc:"t", tags:["역사","자연"],
+    loc:"아유타야 · 방콕에서 북쪽으로 차·기차 약 1~2시간", sum:"1351년부터 약 400년간 번성한 아유타야 왕국의 옛 수도예요.",
+    feat:["유네스코 세계유산 (1991년 지정)","넓은 터 곳곳에 남은 사원과 탑","자전거를 빌려 유적 사이를 달려요"],
+    time:"오전 또는 해 질 녘", tip:"방콕에서 당일치기 여행지로 인기가 많아요." },
+  { id:"patong", c:"th", city:"phuket", name:"빠통 비치", en:"Patong Beach", em:"🌴", g:["#00A6C0","#A6F0D8"], sc:"w", tags:["자연","야경","쇼핑"],
+    loc:"푸껫섬 서쪽 해안", sum:"푸껫에서 가장 활기찬 해변이에요.",
+    feat:["넓은 모래사장과 다양한 해양 스포츠","밤이면 북적이는 유흥 거리 ‘방라 로드’","주변에 쇼핑몰과 마사지 가게가 많아요"],
+    time:"낮엔 해변, 밤엔 방라 로드", tip:"우기(대략 5~10월)엔 파도가 높아요. 붉은 깃발이 있으면 수영하지 마세요." },
+  { id:"bigbuddha", c:"th", city:"phuket", name:"빅 부다", en:"Big Buddha Phuket", em:"☸️", g:["#7D8FA6","#E6EDF5"], sc:"m", tags:["역사","자연"],
+    loc:"푸껫섬 남부 나칸 산 위", sum:"산 위에 앉아 있는 높이 45m의 하얀 불상이에요.",
+    feat:["미얀마산 흰 대리석으로 덮인 불상","푸껫섬 남부와 바다가 한눈에","섬 여러 곳에서 보이는 랜드마크"],
+    time:"늦은 오후", tip:"사원이므로 어깨와 무릎을 가리는 옷을 입으세요." },
+  { id:"railay", c:"th", city:"krabi", name:"라일레이 비치", en:"Railay Beach", em:"🧗", g:["#008C8C","#F2D6A2"], sc:"w", tags:["자연"],
+    loc:"끄라비주 · 아오낭 해변에서 보트", sum:"석회암 절벽에 막혀 배로만 갈 수 있는 해변이에요.",
+    feat:["긴 꼬리 배 ‘롱테일 보트’를 타고 들어가요","세계적인 암벽 등반 명소","프라낭 동굴 해변의 맑은 바다"],
+    time:"오전~오후 (물때 확인)", tip:"아오낭 해변에서 롱테일 보트로 약 10~15분 걸려요." },
+  { id:"phiphi", c:"th", city:"krabi", name:"피피섬", en:"Phi Phi Islands", em:"🏝️", g:["#00B4D8","#C8F7C5"], sc:"w", tags:["자연"],
+    loc:"끄라비주 앞바다 · 끄라비·푸껫에서 배로 이동", sum:"에메랄드빛 바다로 유명한 섬들이에요.",
+    feat:["영화 ‘더 비치’의 촬영지 마야 베이","스노클링과 섬 투어","전망대에서 보는 두 개의 만"],
+    time:"건기(대략 11~4월)", tip:"마야 베이는 자연 보호를 위해 매년 일정 기간 문을 닫아요. 출발 전 확인!" },
+
+  // ── 베트남 ──
+  { id:"hoankiem", c:"vn", city:"hanoi", name:"호안끼엠 호수", en:"Hoan Kiem Lake", em:"🐢", g:["#2E9C6A","#B6E8C7"], sc:"w", tags:["역사","자연","도시"],
+    loc:"하노이 호안끼엠군 · 구시가지 바로 옆", sum:"하노이 도심 한가운데 있는 호수예요.",
+    feat:["붉은 ‘테훅 다리’로 이어진 응옥선 사당","거북에게 검을 돌려주었다는 전설의 호수","주말 저녁엔 주변이 보행자 거리로 바뀌어요"],
+    time:"이른 아침(산책·체조 풍경) / 주말 저녁", tip:"근처 카페에서 하노이 명물 ‘에그 커피’를 맛보세요." },
+  { id:"oldquarter", c:"vn", city:"hanoi", name:"하노이 구시가지", en:"Hanoi Old Quarter", em:"🛵", g:["#D9534F","#FFC97A"], sc:"c", tags:["음식","쇼핑","도시"],
+    loc:"하노이 호안끼엠군 · ‘36거리’ 일대", sum:"거리마다 파는 물건 이름이 붙은 오래된 상점 거리예요.",
+    feat:["‘항(Hàng)’으로 시작하는 거리 이름 — 비단 거리, 은 거리 등","쌀국수 ‘퍼’, ‘분짜’ 같은 하노이 음식","오토바이 물결이 만드는 활기찬 풍경"],
+    time:"저녁 — 길거리 음식이 가장 많아요", tip:"길을 건널 땐 일정한 속도로 천천히 걸으면 오토바이가 피해 가요." },
+  { id:"halongcruise", c:"vn", city:"halong", name:"하롱베이 크루즈", en:"Ha Long Bay Cruise", em:"🛳️", g:["#138D90","#9EE6D8"], sc:"m", tags:["자연"],
+    loc:"꽝닌성 하롱 · 하노이에서 차로 약 2.5~3시간", sum:"에메랄드빛 바다 위 석회암 섬들 사이를 배로 둘러봐요.",
+    feat:["1,600개가 넘는 석회암 섬과 바위","유네스코 세계자연유산","카약을 타고 섬 사이를 탐험"],
+    time:"봄·가을 — 맑은 날", tip:"1박 크루즈를 하면 일출·일몰까지 여유롭게 즐길 수 있어요." },
+  { id:"sungsot", c:"vn", city:"halong", name:"승솟 동굴", en:"Sung Sot Cave", em:"🔦", g:["#4A3F8C","#B8A9E8"], sc:"m", tags:["자연"],
+    loc:"하롱베이 보핫섬 · 크루즈 코스", sum:"‘놀라운 동굴’이라는 뜻을 가진 하롱베이의 대표 동굴이에요.",
+    feat:["넓은 공간을 채운 신비로운 종유석","조명이 비추는 동굴 내부","동굴 입구에서 내려다보는 하롱베이"],
+    time:"크루즈 일정 중 낮", tip:"계단이 많고 미끄러울 수 있어요. 운동화를 신으세요." },
+  { id:"mykhe", c:"vn", city:"danang", name:"미케 비치", en:"My Khe Beach", em:"🌅", g:["#F3904F","#7FD6F0"], sc:"w", tags:["자연","음식"],
+    loc:"다낭 동쪽 해안 · 시내에서 차로 약 10분", sum:"긴 백사장이 펼쳐진 다낭의 대표 해변이에요.",
+    feat:["부드러운 모래와 넓게 펼쳐진 해변","해변 근처의 해산물 식당","동쪽 바다라 해돋이 명소"],
+    time:"이른 아침 해돋이 / 해 질 녘", tip:"한낮 햇볕이 강해요. 아침·저녁 물놀이를 추천해요." },
+  { id:"goldenbridge", c:"vn", city:"danang", name:"바나힐 골든 브리지", en:"Golden Bridge, Ba Na Hills", em:"🤲", g:["#C99A2E","#9FC9A8"], sc:"m", tags:["자연","도시"],
+    loc:"다낭 서쪽 바나산 · 시내에서 차로 약 1시간", sum:"거대한 두 손이 다리를 받치고 있는 모양의 다리예요.",
+    feat:["해발 약 1,400m 산 위, 2018년 개통","긴 케이블카를 타고 올라가요","프랑스 마을 테마파크가 함께 있어요"],
+    time:"오전 — 오후엔 구름·안개가 낄 수 있어요", tip:"산 위는 시내보다 쌀쌀해요. 얇은 겉옷을 챙기세요." },
+  { id:"hoianold", c:"vn", city:"hoian", name:"호이안 구시가지", en:"Hoi An Ancient Town", em:"🏮", g:["#E2A230","#FF7B54"], sc:"c", tags:["역사","야경","쇼핑"],
+    loc:"꽝남성 호이안 · 투본강변 · 다낭에서 차로 약 40분", sum:"옛 무역항의 모습이 그대로 남은 마을이에요.",
+    feat:["유네스코 세계유산 (1999년 지정)","밤이면 거리를 밝히는 형형색색 등불","투본강에 소원 등불 띄우기"],
+    time:"저녁 — 등불이 켜진 뒤", tip:"맞춤옷 가게가 많아서 하루 이틀이면 옷을 맞출 수 있어요." },
+  { id:"japanbridge", c:"vn", city:"hoian", name:"내원교 (일본교)", en:"Japanese Covered Bridge", em:"🌉", g:["#B5563C","#F3C98B"], sc:"w", tags:["역사"],
+    loc:"호이안 구시가지 서쪽", sum:"16세기 말 일본 상인들이 지은 것으로 알려진 지붕 다리예요.",
+    feat:["다리 안에 작은 사당이 있어요","베트남 20,000동 지폐에 그려진 다리","호이안을 대표하는 상징물"],
+    time:"이른 아침 — 사람이 적어요", tip:"구시가지 통합 입장권으로 들어갈 수 있어요." },
+  { id:"benthanh", c:"vn", city:"hcmc", name:"벤탄 시장", en:"Ben Thanh Market", em:"🛍️", g:["#E4572E","#FFC15E"], sc:"c", tags:["쇼핑","음식"],
+    loc:"호찌민 1군 · 시내 중심", sum:"호찌민을 대표하는 대형 시장이에요.",
+    feat:["시계탑이 있는 시장 건물 (1914년)","옷·커피·기념품 쇼핑","시장 안 먹거리 코너"],
+    time:"오전~오후 (시장 영업 시간)", tip:"흥정이 가능해요. 여러 가게 가격을 비교해 보세요." },
+  { id:"postoffice", c:"vn", city:"hcmc", name:"사이공 중앙우체국", en:"Saigon Central Post Office", em:"📮", g:["#D98E04","#FCE38A"], sc:"c", tags:["역사","도시"],
+    loc:"호찌민 1군 · 사이공 노트르담 대성당 맞은편", sum:"프랑스 식민지 시절에 지어진 아름다운 우체국이에요.",
+    feat:["1886~1891년에 지어진 유럽풍 건물","아치형 천장과 옛 지도 장식","지금도 실제 우체국으로 운영돼요"],
+    time:"오전", tip:"바로 앞 노트르담 대성당과 함께 둘러보세요." },
+
+  // ── 대한민국 ──
+  { id:"gyeongbok", c:"kr", city:"seoul", name:"경복궁", en:"Gyeongbokgung Palace", em:"🏯", g:["#C0392B","#F5B041"], sc:"t", tags:["역사","도시"],
+    loc:"서울 종로구 · 지하철 3호선 경복궁역 바로 앞", sum:"1395년에 지은 조선 왕조의 첫 번째 궁궐이에요.",
+    feat:["근정전·경회루 등 조선 궁궐 건축의 대표 모습","정해진 시간에 열리는 수문장 교대식","한복을 입으면 입장료가 무료예요"],
+    time:"오전 개장 직후 또는 해 질 무렵", tip:"화요일은 쉬어요. 바로 옆 국립민속박물관·북촌 한옥마을과 묶어 걸어 보세요." },
+  { id:"namsan", c:"kr", city:"seoul", name:"N서울타워", en:"N Seoul Tower", em:"🗼", g:["#2F6BFF","#B39DFF"], sc:"c", tags:["도시","야경"],
+    loc:"서울 용산구 남산 정상 · 남산 케이블카나 순환버스로 올라가요", sum:"남산 위에 선 서울의 대표 전망 타워예요.",
+    feat:["서울 시내를 360도로 내려다보는 전망대","사랑의 자물쇠가 가득한 난간","남산 둘레길 산책과 함께 즐기기 좋아요"],
+    time:"해 질 무렵~밤", tip:"주말 저녁 케이블카는 줄이 길어요. 걸어서 올라가는 길도 30~40분이면 돼요." },
+  { id:"haeundae", c:"kr", city:"busan", name:"해운대 해수욕장", en:"Haeundae Beach", em:"🏖️", g:["#1CB5E0","#9BE7FF"], sc:"w", tags:["자연","도시","야경"],
+    loc:"부산 해운대구 · 지하철 2호선 해운대역에서 걸어서 약 5분", sum:"한국에서 가장 유명한 도심 해변이에요.",
+    feat:["고층 빌딩이 늘어선 해안선과 넓은 백사장","동백섬·더베이101 야경 산책","해변열차·스카이캡슐로 청사포까지"],
+    time:"여름 낮, 사계절 저녁 산책", tip:"근처 해운대시장에서 국밥·떡볶이 같은 부산 먹거리를 즐겨 보세요." },
+  { id:"gamcheon", c:"kr", city:"busan", name:"감천문화마을", en:"Gamcheon Culture Village", em:"🎨", g:["#FF7A59","#FFD166"], sc:"c", tags:["도시","역사"],
+    loc:"부산 사하구 · 지하철 1호선 토성역에서 마을버스", sum:"산비탈에 알록달록한 집이 계단처럼 모인 마을이에요.",
+    feat:["피란민이 모여 살던 마을을 예술 마을로 가꾼 곳","골목마다 벽화와 조형물","‘어린 왕자’ 조형물 포토존"],
+    time:"오전~오후", tip:"주민이 사는 마을이라 조용히 다니고, 집 안을 찍지 않아요." },
+  { id:"bulguksa", c:"kr", city:"gyeongju", name:"불국사·석굴암", en:"Bulguksa Temple", em:"🛕", g:["#8E5E3C","#E9C46A"], sc:"t", tags:["역사","자연"],
+    loc:"경주시 진현동 · 경주 시내에서 버스로 약 30~40분", sum:"신라 불교 문화를 대표하는 유네스코 세계유산이에요.",
+    feat:["다보탑·석가탑이 마주 선 대웅전 앞마당","토함산 위 석굴암의 본존불","가을 단풍이 특히 아름다워요"],
+    time:"오전 이른 시간", tip:"불국사와 석굴암 사이는 셔틀버스로 오가요. 사찰 안에서는 조용히 해요." },
+  { id:"donggung", c:"kr", city:"gyeongju", name:"동궁과 월지", en:"Donggung Palace and Wolji Pond", em:"🌙", g:["#1D2B64","#F8CDDA"], sc:"w", tags:["역사","야경"],
+    loc:"경주시 인왕동 · 첨성대·대릉원에서 걸어서 갈 수 있어요", sum:"신라 왕궁의 별궁 터와 연못이에요. 옛 이름은 안압지예요.",
+    feat:["밤이면 조명에 비친 전각이 연못에 그대로 비쳐요","근처 첨성대·대릉원과 함께 걷는 역사 산책","황리단길 카페 거리와 가까워요"],
+    time:"해 진 뒤", tip:"야경이 핵심이에요. 저녁에 첨성대 → 동궁과 월지 순서로 걸어 보세요." },
+  { id:"seongsan", c:"kr", city:"jeju", name:"성산일출봉", en:"Seongsan Ilchulbong", em:"🌅", g:["#FF8C42","#7BDFF2"], sc:"m", tags:["자연"],
+    loc:"제주 서귀포시 성산읍 · 제주공항에서 차로 약 1시간", sum:"바다에서 솟은 화산이 만든 분화구 봉우리예요.",
+    feat:["유네스코 세계자연유산","정상에서 보는 거대한 분화구와 바다","이름처럼 해돋이 명소"],
+    time:"해 뜰 무렵", tip:"정상까지 계단으로 20~30분 걸려요. 바람이 세니 겉옷을 챙겨요." },
+  { id:"hallasan", c:"kr", city:"jeju", name:"한라산", en:"Hallasan Mountain", em:"⛰️", g:["#2D6A4F","#95D5B2"], sc:"m", tags:["자연"],
+    loc:"제주도 한가운데 · 성판악·관음사 등 탐방로 입구에서 출발", sum:"해발 1,947m, 남한에서 가장 높은 산이에요.",
+    feat:["정상 백록담 분화구","계절마다 바뀌는 철쭉·단풍·눈꽃","영실·어리목 코스는 비교적 짧게 다녀올 수 있어요"],
+    time:"이른 아침 출발", tip:"정상(백록담) 코스는 미리 탐방 예약이 필요해요. 날씨를 꼭 확인하세요." },
+  // ── 대만 ──
+  { id:"taipei101", c:"tw", city:"taipei", name:"타이베이 101", en:"Taipei 101", em:"🏙️", g:["#2F6BFF","#8FD3FF"], sc:"c", tags:["도시","야경","쇼핑"],
+    loc:"타이베이시 신이구 · MRT 타이베이101/세계무역센터역 바로 앞", sum:"높이 508m, 대만을 대표하는 초고층 빌딩이에요.",
+    feat:["2004년 완공 당시 세계에서 가장 높은 빌딩","89층 실내 전망대에서 타이베이 시내 조망","흔들림을 줄이는 거대한 공 모양 댐퍼를 직접 볼 수 있어요"],
+    time:"해 질 무렵~저녁", tip:"아래층 쇼핑몰과 푸드코트도 함께 둘러보세요." },
+  { id:"shilin", c:"tw", city:"taipei", name:"스린 야시장", en:"Shilin Night Market", em:"🍢", g:["#E4572E","#FFC15E"], sc:"c", tags:["음식","쇼핑","야경"],
+    loc:"타이베이시 스린구 · MRT 젠탄역 근처", sum:"타이베이에서 가장 큰 야시장 중 하나예요.",
+    feat:["지파이(대왕 닭튀김)·버블티 같은 길거리 음식","옷·잡화 가게와 게임 노점","저녁부터 밤늦게까지 활기찬 분위기"],
+    time:"저녁 7시 이후", tip:"사람이 많으니 소지품을 잘 챙기세요." },
+  { id:"jiufen", c:"tw", city:"newtaipei", name:"지우펀 옛거리", en:"Jiufen Old Street", em:"🏮", g:["#B23A48","#F7B267"], sc:"m", tags:["역사","야경","음식"],
+    loc:"신베이시 루이팡구 · 타이베이에서 버스로 약 1시간 30분", sum:"산비탈에 자리 잡은 옛 금광 마을이에요.",
+    feat:["저녁이면 붉은 홍등이 켜지는 계단 골목","산과 바다가 내려다보이는 찻집","땅콩 아이스크림 롤 같은 간식"],
+    time:"해 질 무렵 — 홍등이 켜질 때", tip:"주말엔 매우 붐벼요. 평일 방문을 추천해요." },
+  { id:"yehliu", c:"tw", city:"newtaipei", name:"예류 지질공원", en:"Yehliu Geopark", em:"🪨", g:["#2A9D8F","#B7E4C7"], sc:"w", tags:["자연"],
+    loc:"신베이시 완리구 · 북부 해안", sum:"바람과 파도가 깎아 만든 신기한 바위들이 있는 해안이에요.",
+    feat:["이집트 여왕 얼굴을 닮은 ‘여왕머리 바위’","버섯 모양 바위가 늘어선 해안","바닷가를 따라 걷는 산책로"],
+    time:"오전 (햇빛이 부드러운 시간)", tip:"바위 위는 미끄러우니 편한 운동화를 신으세요." },
+  { id:"anping", c:"tw", city:"tainan", name:"안핑 고성", en:"Anping Old Fort", em:"🏯", g:["#9C6644","#E6CCB2"], sc:"t", tags:["역사"],
+    loc:"타이난시 안핑구", sum:"1624년 네덜란드인이 세운 요새 터예요.",
+    feat:["대만에서 가장 오래된 성곽 유적 중 하나","붉은 벽돌 성벽과 전망대","주변 안핑 옛거리의 전통 간식"],
+    time:"오후~해 질 무렵", tip:"근처 ‘안핑 수옥’(나무가 집을 감싼 창고)도 함께 가 보세요." },
+  { id:"huayuan", c:"tw", city:"tainan", name:"화원 야시장", en:"Garden Night Market", em:"🍜", g:["#F4845F","#F7B801"], sc:"c", tags:["음식","쇼핑","야경"],
+    loc:"타이난시 베이구", sum:"타이난을 대표하는 대형 야시장이에요.",
+    feat:["목·토·일요일 저녁에만 열려요","굴전·관차이반 같은 타이난 먹거리","넓은 공터에 수백 개의 노점"],
+    time:"열리는 날 저녁", tip:"열리는 요일을 꼭 확인하고 가세요." },
+
+  // ── 싱가포르 ──
+  { id:"gardens", c:"sg", city:"marina", name:"가든스 바이 더 베이", en:"Gardens by the Bay", em:"🌳", g:["#2D6A4F","#95D5B2"], sc:"m", tags:["자연","야경","도시"],
+    loc:"마리나 베이 · 마리나베이샌즈 뒤편", sum:"거대한 인공 나무 ‘슈퍼트리’가 서 있는 도심 정원이에요.",
+    feat:["밤마다 슈퍼트리에 불이 켜지는 빛과 음악 쇼","실내 폭포가 있는 ‘클라우드 포레스트’","세계의 꽃을 모은 ‘플라워 돔’"],
+    time:"저녁 — 빛과 음악 쇼 시간", tip:"야외 정원은 무료, 온실 두 곳은 입장권이 필요해요." },
+  { id:"merlion", c:"sg", city:"marina", name:"머라이언 공원", en:"Merlion Park", em:"🦁", g:["#3A86FF","#A0C4FF"], sc:"w", tags:["도시","야경"],
+    loc:"마리나 베이 · 원 풀러턴 앞", sum:"사자 머리에 물고기 몸을 한 싱가포르의 상징 동상이에요.",
+    feat:["입에서 물을 뿜는 머라이언 동상","마리나베이샌즈가 정면으로 보이는 전망","밤이면 반짝이는 마리나 베이 야경"],
+    time:"저녁 — 야경이 가장 예뻐요", tip:"물을 받아 마시는 듯한 사진이 인기예요." },
+  { id:"uss", c:"sg", city:"sentosa", name:"유니버설 스튜디오 싱가포르", en:"Universal Studios Singapore", em:"🎢", g:["#5E60CE","#80FFDB"], sc:"c", tags:["도시","쇼핑"],
+    loc:"센토사섬 · 리조트 월드 센토사 안", sum:"영화를 주제로 한 동남아시아의 대표 테마파크예요.",
+    feat:["영화 속 세상을 꾸민 여러 테마 구역","스릴 넘치는 롤러코스터","캐릭터 퍼레이드와 공연"],
+    time:"개장 시간에 맞춰 아침 일찍", tip:"인기 놀이기구는 오전에 먼저 타세요." },
+  { id:"siloso", c:"sg", city:"sentosa", name:"실로소 비치", en:"Siloso Beach", em:"🏖️", g:["#00B4D8","#FFE5A0"], sc:"w", tags:["자연"],
+    loc:"센토사섬 서쪽 해안", sum:"센토사에서 가장 활기찬 해변이에요.",
+    feat:["야자수가 늘어선 모래사장","비치 발리볼과 해변 카페","해 질 녘 노을"],
+    time:"오후~해 질 무렵", tip:"섬 안의 무료 셔틀(비치 트램)로 해변을 오갈 수 있어요." },
+  { id:"buddhatooth", c:"sg", city:"chinatown", name:"불아사", en:"Buddha Tooth Relic Temple", em:"🛕", g:["#C1121F","#FDC500"], sc:"t", tags:["역사"],
+    loc:"차이나타운 · MRT 차이나타운역에서 걸어서 약 5분", sum:"부처의 치아 사리를 모신 것으로 알려진 불교 사원이에요.",
+    feat:["당나라 양식으로 지은 붉은 사원 건물","내부의 불교 문화 박물관","옥상 정원과 큰 기도 바퀴"],
+    time:"오전", tip:"어깨와 무릎을 가리는 옷을 입고 가세요." },
+  { id:"maxwell", c:"sg", city:"chinatown", name:"맥스웰 푸드센터", en:"Maxwell Food Centre", em:"🍗", g:["#F77F00","#FCBF49"], sc:"c", tags:["음식"],
+    loc:"차이나타운 · 불아사 근처", sum:"싱가포르식 야외 푸드코트 ‘호커센터’의 대표 명소예요.",
+    feat:["유명한 하이난 치킨라이스 가게","저렴한 가격의 다양한 현지 음식","호커 문화는 유네스코 인류무형문화유산"],
+    time:"점심 (인기 가게는 일찍 마감해요)", tip:"자리에 휴지를 올려 두면 ‘자리 있음’ 표시예요." },
+
+  // ── 스페인 ──
+  { id:"sagrada", c:"es", city:"barcelona", name:"사그라다 파밀리아", en:"Sagrada Família", em:"⛪", g:["#BC6C25","#FEFAE0"], sc:"t", tags:["역사","도시"],
+    loc:"바르셀로나 에이샴플레 지구", sum:"가우디가 평생을 바친, 1882년에 짓기 시작한 성당이에요.",
+    feat:["지금도 공사가 이어지는 미완성 성당","빛이 쏟아지는 스테인드글라스 내부","유네스코 세계유산 ‘가우디의 작품들’"],
+    time:"오전 또는 오후 햇빛이 드는 시간", tip:"입장권은 꼭 온라인으로 미리 예약하세요." },
+  { id:"guell", c:"es", city:"barcelona", name:"구엘 공원", en:"Park Güell", em:"🦎", g:["#2A9D8F","#E9C46A"], sc:"m", tags:["자연","역사"],
+    loc:"바르셀로나 그라시아 지구 · 언덕 위", sum:"가우디가 설계한 동화 같은 언덕 위 공원이에요.",
+    feat:["타일 조각으로 만든 도마뱀 분수","구불구불한 모자이크 벤치","바르셀로나 시내와 바다가 보이는 전망"],
+    time:"아침 일찍", tip:"기념물 구역은 시간 지정 입장권이 필요해요." },
+  { id:"prado", c:"es", city:"madrid", name:"프라도 미술관", en:"Museo del Prado", em:"🖼️", g:["#6D597A","#E0B1CB"], sc:"c", tags:["역사"],
+    loc:"마드리드 · 프라도 거리", sum:"스페인을 대표하는 세계적인 미술관이에요.",
+    feat:["벨라스케스의 ‘시녀들’","고야·엘 그레코의 대표작","1819년에 문을 연 오래된 미술관"],
+    time:"평일 오전", tip:"폐관 전 무료 입장 시간이 있어요. 줄이 길 수 있어요." },
+  { id:"sanmiguel", c:"es", city:"madrid", name:"산 미겔 시장", en:"Mercado de San Miguel", em:"🥘", g:["#D62828","#F77F00"], sc:"c", tags:["음식","쇼핑"],
+    loc:"마드리드 · 마요르 광장 바로 옆", sum:"20세기 초 철골 건물 안에 있는 미식 시장이에요.",
+    feat:["타파스·하몽·올리브를 조금씩 맛보기","유리와 철로 지은 아름다운 시장 건물","근처 마요르 광장과 함께 둘러보기"],
+    time:"저녁 — 현지인처럼 타파스 한잔", tip:"여러 가게에서 조금씩 사서 나눠 먹어 보세요." },
+  { id:"plazaespana", c:"es", city:"seville", name:"스페인 광장", en:"Plaza de España", em:"🏛️", g:["#E76F51","#F4A261"], sc:"t", tags:["역사","도시"],
+    loc:"세비야 · 마리아 루이사 공원 안", sum:"1929년 박람회를 위해 지은 반원형 광장이에요.",
+    feat:["스페인 각 지방을 그린 타일 벤치","광장을 감싸는 작은 운하와 다리","영화 촬영지로도 유명해요"],
+    time:"해 질 무렵", tip:"운하에서 작은 보트를 빌려 탈 수 있어요." },
+  { id:"alcazar", c:"es", city:"seville", name:"세비야 알카사르", en:"Real Alcázar de Sevilla", em:"🕌", g:["#588157","#DAD7CD"], sc:"t", tags:["역사","자연"],
+    loc:"세비야 구시가지 · 세비야 대성당 옆", sum:"이슬람과 기독교 양식이 섞인 왕궁이에요.",
+    feat:["섬세한 아치와 타일 장식","분수와 오렌지 나무가 있는 정원","유네스코 세계유산"],
+    time:"오전 (더위를 피해)", tip:"여름 세비야는 무척 더워요. 물을 꼭 챙기세요." },
+
+  // ── 영국 ──
+  { id:"britishmuseum", c:"gb", city:"london", name:"대영박물관", en:"The British Museum", em:"🏛️", g:["#495057","#CED4DA"], sc:"t", tags:["역사"],
+    loc:"런던 블룸즈버리 · 지하철 토트넘 코트 로드역 근처", sum:"1753년에 세워진 세계적인 박물관이에요.",
+    feat:["고대 이집트 문자를 풀게 해 준 ‘로제타석’","이집트 미라와 그리스 조각","상설 전시는 무료 입장"],
+    time:"평일 오전", tip:"넓으니 보고 싶은 전시실을 미리 정해 두세요." },
+  { id:"towerbridge", c:"gb", city:"london", name:"타워 브리지", en:"Tower Bridge", em:"🌉", g:["#1D3557","#A8DADC"], sc:"c", tags:["도시","야경","역사"],
+    loc:"런던 · 템스강, 런던탑 옆", sum:"1894년에 완성된 런던의 상징 다리예요.",
+    feat:["배가 지나갈 때 가운데가 들어 올려지는 다리","높은 통로의 유리 바닥 전시","밤이면 조명이 켜진 템스강 풍경"],
+    time:"저녁 — 조명이 켜질 때", tip:"옆에 있는 런던탑과 함께 둘러보세요." },
+  { id:"edinburghcastle", c:"gb", city:"edinburgh", name:"에든버러성", en:"Edinburgh Castle", em:"🏰", g:["#5C677D","#B9C0D4"], sc:"m", tags:["역사"],
+    loc:"에든버러 · 캐슬 록 언덕 위", sum:"옛 화산 바위 위에 세워진 스코틀랜드의 상징이에요.",
+    feat:["스코틀랜드 왕관과 보물 전시","매일 오후 1시에 쏘는 대포(일요일 등 제외)","시내가 한눈에 보이는 성벽"],
+    time:"오전 (오후 1시 대포 시간 맞추기)", tip:"입장권은 온라인 예약이 더 편해요." },
+  { id:"royalmile", c:"gb", city:"edinburgh", name:"로열 마일", en:"Royal Mile", em:"🎻", g:["#6A4C93","#C3AED6"], sc:"c", tags:["역사","쇼핑","음식"],
+    loc:"에든버러 구시가지 · 에든버러성부터 홀리루드 궁전까지", sum:"성과 궁전을 잇는 약 1마일의 옛 거리예요.",
+    feat:["돌길 양옆의 중세 건물과 좁은 골목","타탄체크·위스키 기념품 가게","거리 공연과 백파이프 연주"],
+    time:"낮~저녁", tip:"8월엔 에든버러 축제로 거리가 공연장이 돼요." },
+  { id:"romanbaths", c:"gb", city:"bath", name:"로마 목욕탕", en:"The Roman Baths", em:"♨️", g:["#4A7C59","#D4E09B"], sc:"t", tags:["역사"],
+    loc:"바스 시내 중심 · 바스 사원 옆", sum:"약 2,000년 전 로마인이 만든 온천 목욕탕 유적이에요.",
+    feat:["지금도 따뜻한 온천수가 솟는 큰 목욕탕","로마 시대 유물 전시","도시 전체가 유네스코 세계유산"],
+    time:"오전 또는 여름 저녁 횃불 시간", tip:"유적 안의 물은 만지거나 마시면 안 돼요." },
+  { id:"royalcrescent", c:"gb", city:"bath", name:"로열 크레센트", en:"Royal Crescent", em:"🏘️", g:["#B08968","#EDE0D4"], sc:"c", tags:["역사","도시"],
+    loc:"바스 · 시내에서 걸어서 약 15분", sum:"30채의 집이 초승달 모양으로 이어진 18세기 건물이에요.",
+    feat:["조지 왕조 시대의 대표 건축","앞쪽에 펼쳐진 넓은 잔디밭","한 채는 옛 생활을 보여 주는 박물관"],
+    time:"맑은 날 오후", tip:"근처 ‘서커스’(원형 주택가)도 함께 걸어 보세요." },
+
+  // ── 캐나다 ──
+  { id:"stanleypark", c:"ca", city:"vancouver", name:"스탠리 파크", en:"Stanley Park", em:"🌲", g:["#2D6A4F","#74C69D"], sc:"m", tags:["자연"],
+    loc:"밴쿠버 다운타운 서쪽 끝", sum:"바다로 둘러싸인 거대한 도심 공원이에요.",
+    feat:["공원을 한 바퀴 도는 해안 산책로 ‘시월’","원주민 문화를 보여 주는 토템폴","자전거를 빌려 달리기 좋은 길"],
+    time:"맑은 날 오전~오후", tip:"자전거로 돌면 2~3시간이면 한 바퀴를 돌 수 있어요." },
+  { id:"granville", c:"ca", city:"vancouver", name:"그랜빌 아일랜드", en:"Granville Island", em:"🦞", g:["#E36414","#FFD166"], sc:"w", tags:["음식","쇼핑"],
+    loc:"밴쿠버 · 다운타운에서 작은 페리로 이동", sum:"공장 지대를 바꿔 만든 시장과 공방 거리예요.",
+    feat:["신선한 해산물과 빵이 있는 ‘퍼블릭 마켓’","공예 공방과 갤러리","바다 건너 다운타운 풍경"],
+    time:"점심", tip:"작은 물 택시 페리를 타고 가는 것도 재미있어요." },
+  { id:"lakelouise", c:"ca", city:"banff", name:"레이크 루이스", en:"Lake Louise", em:"🏞️", g:["#0096C7","#90E0EF"], sc:"m", tags:["자연"],
+    loc:"앨버타주 · 밴프 국립공원 안", sum:"빙하가 녹은 물로 에메랄드빛을 띠는 호수예요.",
+    feat:["호수 뒤로 보이는 빙하와 설산","여름엔 카누, 겨울엔 꽁꽁 언 호수 스케이트","캐나다 최초의 국립공원 안에 있어요"],
+    time:"여름 이른 아침", tip:"주차장이 일찍 차요. 셔틀 버스를 이용해 보세요." },
+  { id:"moraine", c:"ca", city:"banff", name:"모레인 호수", en:"Moraine Lake", em:"🗻", g:["#023E8A","#48CAE4"], sc:"m", tags:["자연"],
+    loc:"앨버타주 · 레이크 루이스에서 차로 약 20분", sum:"열 개의 봉우리에 둘러싸인 푸른 호수예요.",
+    feat:["‘텐 피크스’라 불리는 봉우리들","옛 캐나다 20달러 지폐 뒷면에 그려진 풍경","호숫가 바위 더미 위 전망 포인트"],
+    time:"여름 (보통 6~10월에만 길이 열려요)", tip:"자가용은 들어갈 수 없어 셔틀이나 투어 버스로 가야 해요." },
+  { id:"frontenac", c:"ca", city:"quebec", name:"샤토 프롱트낙", en:"Château Frontenac", em:"🏰", g:["#7F5539","#DDB892"], sc:"t", tags:["역사","야경"],
+    loc:"퀘벡시티 구시가지 · 세인트로렌스강 위 언덕", sum:"1893년에 문을 연 성 모양의 호텔이에요.",
+    feat:["퀘벡시티를 대표하는 녹색 지붕 건물","강을 내려다보는 나무 산책로 ‘뒤프랭 테라스’","밤이면 조명이 켜진 성 같은 모습"],
+    time:"저녁", tip:"숙박하지 않아도 앞 테라스는 누구나 걸을 수 있어요." },
+  { id:"vieuxquebec", c:"ca", city:"quebec", name:"올드 퀘벡", en:"Old Québec", em:"🧱", g:["#9D0208","#FFBA08"], sc:"c", tags:["역사","쇼핑"],
+    loc:"퀘벡시티 구시가지", sum:"북미에 성벽이 남아 있는 드문 옛 도시예요.",
+    feat:["유네스코 세계유산 구시가지","예쁜 가게가 모인 ‘프티 샹플랭 거리’","프랑스풍 카페와 레스토랑"],
+    time:"낮~저녁 / 겨울 축제 기간", tip:"언덕이 많아요. ‘퓨니큘러’(산악 열차)를 타면 편해요." },
+
+  // ── 호주 ──
+  { id:"operahouse", c:"au", city:"sydney", name:"시드니 오페라 하우스", en:"Sydney Opera House", em:"🎭", g:["#0077B6","#CAF0F8"], sc:"w", tags:["도시","야경","역사"],
+    loc:"시드니 · 베넬롱 포인트, 서큘러 키 근처", sum:"1973년에 문을 연 조개껍데기 모양 공연장이에요.",
+    feat:["돛을 닮은 하얀 지붕","유네스코 세계유산(2007년 등재)","하버 브리지와 함께 보는 항구 야경"],
+    time:"해 질 무렵~저녁", tip:"내부 가이드 투어나 공연 관람으로 안까지 볼 수 있어요." },
+  { id:"bondi", c:"au", city:"sydney", name:"본다이 비치", en:"Bondi Beach", em:"🏄", g:["#00B4D8","#FFE8A3"], sc:"w", tags:["자연"],
+    loc:"시드니 동부 · 시내에서 버스로 약 30분", sum:"서핑으로 유명한 시드니의 대표 해변이에요.",
+    feat:["넓은 금빛 모래사장과 서핑","절벽 위를 걷는 본다이~쿠지 해안 산책로","바다 옆 수영장 ‘아이스버그’"],
+    time:"맑은 날 오전", tip:"깃발 사이(안전 구역)에서만 수영하세요." },
+  { id:"hosier", c:"au", city:"melbourne", name:"호지어 레인", en:"Hosier Lane", em:"🎨", g:["#7209B7","#F72585"], sc:"c", tags:["도시"],
+    loc:"멜버른 시내 · 페더레이션 광장 맞은편", sum:"벽 전체가 그래피티로 덮인 골목이에요.",
+    feat:["계속 새로 그려지는 거리 예술","사진 찍기 좋은 알록달록한 벽","근처 골목마다 숨은 카페"],
+    time:"낮 (사진 찍기 좋은 시간)", tip:"근처 ‘디그레이브스 거리’ 카페 골목도 가 보세요." },
+  { id:"qvm", c:"au", city:"melbourne", name:"퀸 빅토리아 마켓", en:"Queen Victoria Market", em:"🧺", g:["#E85D04","#FFBA08"], sc:"c", tags:["음식","쇼핑"],
+    loc:"멜버른 시내 북쪽", sum:"1878년에 문을 연 오래된 대형 시장이에요.",
+    feat:["신선한 과일·치즈·고기 코너","기념품과 옷 가게","여름 저녁 야시장(기간 한정)"],
+    time:"오전 (월·수요일은 쉬어요)", tip:"따끈한 도넛 트럭이 유명해요." },
+  { id:"reef", c:"au", city:"cairns", name:"그레이트 배리어 리프", en:"Great Barrier Reef", em:"🐠", g:["#0096C7","#80FFDB"], sc:"w", tags:["자연"],
+    loc:"퀸즐랜드주 앞바다 · 케언스에서 배로 이동", sum:"세계에서 가장 큰 산호초 지대예요.",
+    feat:["알록달록한 산호와 열대어 스노클링","유네스코 세계유산(1981년 등재)","유리 바닥 배·헬기 투어"],
+    time:"6~10월 (건기, 물이 맑아요)", tip:"산호에 해롭지 않은 선크림을 쓰세요." },
+  { id:"kuranda", c:"au", city:"cairns", name:"쿠란다 열대우림", en:"Kuranda Rainforest", em:"🚡", g:["#1B4332","#52B788"], sc:"m", tags:["자연"],
+    loc:"케언스에서 북서쪽 · 케이블카·관광 열차로 이동", sum:"아주 오래된 열대우림 속 작은 마을이에요.",
+    feat:["열대우림 위를 지나는 케이블카 ‘스카이레일’","폭포 옆을 지나는 관광 열차","마을의 공예품 시장"],
+    time:"오전 출발 — 하루 일정", tip:"갈 때는 케이블카, 올 때는 열차로 나눠 타면 좋아요." },
+
+  // ── 뉴질랜드 ──
+  { id:"skytower", c:"nz", city:"auckland", name:"스카이 타워", en:"Sky Tower", em:"🗼", g:["#3A0CA3","#4CC9F0"], sc:"c", tags:["도시","야경"],
+    loc:"오클랜드 시내 중심", sum:"높이 328m, 오클랜드의 상징인 전망 타워예요.",
+    feat:["유리 바닥 전망대","타워 바깥을 걷거나 뛰어내리는 체험","항구와 화산 언덕이 보이는 전망"],
+    time:"해 질 무렵", tip:"회전 레스토랑에서 식사하면 전망대를 함께 볼 수 있어요." },
+  { id:"mteden", c:"nz", city:"auckland", name:"마운트 이든", en:"Mount Eden", em:"🌋", g:["#386641","#A7C957"], sc:"m", tags:["자연"],
+    loc:"오클랜드 · 시내에서 남쪽으로 약 5km", sum:"오클랜드에서 가장 높은 자연 화산 언덕이에요.",
+    feat:["정상에 남은 커다란 분화구","시내와 바다가 360도로 보이는 전망","마오리 원주민의 옛 요새 터"],
+    time:"맑은 날 해 질 무렵", tip:"분화구 안으로는 들어가지 않는 게 예의예요." },
+  { id:"milford", c:"nz", city:"queenstown", name:"밀포드 사운드", en:"Milford Sound", em:"🛥️", g:["#03045E","#00B4D8"], sc:"m", tags:["자연"],
+    loc:"피오르드랜드 국립공원 · 퀸스타운에서 차로 약 4시간", sum:"빙하가 깎아 만든 깊은 협만(피오르)이에요.",
+    feat:["절벽에서 쏟아지는 폭포","크루즈를 타고 바다까지","운이 좋으면 물개와 돌고래"],
+    time:"비 온 다음 날 — 폭포가 더 많아요", tip:"퀸스타운에서 당일 버스+크루즈 투어가 편해요." },
+  { id:"skyline", c:"nz", city:"queenstown", name:"스카이라인 곤돌라", en:"Skyline Queenstown", em:"🚠", g:["#2B9348","#AACC00"], sc:"m", tags:["자연","야경"],
+    loc:"퀸스타운 시내 · 밥스 피크", sum:"곤돌라를 타고 올라 호수와 산을 내려다보는 곳이에요.",
+    feat:["와카티푸 호수와 산맥 전망","산 위에서 타는 ‘루지’","산 위 레스토랑에서 야경 식사"],
+    time:"해 질 무렵", tip:"루지는 여러 번 타는 표가 더 저렴해요." },
+  { id:"tepuia", c:"nz", city:"rotorua", name:"테 푸이아", en:"Te Puia", em:"♨️", g:["#6C757D","#E9ECEF"], sc:"m", tags:["자연","역사"],
+    loc:"로토루아 · 화카레와레와 지열 지대", sum:"간헐천과 마오리 문화를 함께 볼 수 있는 곳이에요.",
+    feat:["뜨거운 물기둥이 솟는 ‘포후투 간헐천’","보글보글 끓는 진흙 웅덩이","마오리 전통 공연과 조각 학교"],
+    time:"오전 또는 저녁 공연 시간", tip:"유황 냄새가 나요. 금방 익숙해져요." },
+  { id:"hobbiton", c:"nz", city:"rotorua", name:"호비튼 영화 세트장", en:"Hobbiton Movie Set", em:"🏡", g:["#55A630","#FFE066"], sc:"m", tags:["자연"],
+    loc:"마타마타 · 로토루아에서 차로 약 1시간", sum:"영화 ‘반지의 제왕’·‘호빗’ 촬영지예요.",
+    feat:["언덕에 동그란 문이 달린 호빗 집들","가이드와 함께 걷는 투어","영화 속 ‘그린 드래곤’ 주점"],
+    time:"오전 투어", tip:"가이드 투어로만 들어갈 수 있어 미리 예약하세요." },
+
+  // ── 멕시코 ──
+  { id:"teotihuacan", c:"mx", city:"mexicocity", name:"테오티우아칸", en:"Teotihuacan", em:"🔺", g:["#BC6C25","#F4D58D"], sc:"m", tags:["역사"],
+    loc:"멕시코시티에서 북동쪽으로 약 50km · 버스로 약 1시간", sum:"거대한 피라미드가 남은 고대 도시 유적이에요.",
+    feat:["‘태양의 피라미드’와 ‘달의 피라미드’","두 피라미드를 잇는 ‘죽은 자의 길’","유네스코 세계유산"],
+    time:"오전 일찍 (한낮엔 햇볕이 강해요)", tip:"그늘이 거의 없어요. 모자와 물을 꼭 챙기세요." },
+  { id:"frida", c:"mx", city:"mexicocity", name:"프리다 칼로 박물관", en:"Museo Frida Kahlo", em:"🎨", g:["#1D4ED8","#93C5FD"], sc:"c", tags:["역사","도시"],
+    loc:"멕시코시티 코요아칸 지구", sum:"화가 프리다 칼로가 태어나고 살았던 ‘푸른 집’이에요.",
+    feat:["선명한 파란색 벽의 집과 정원","작업실과 생활 공간을 그대로 보존","주변 코요아칸 광장의 시장과 카페"],
+    time:"오전", tip:"입장권은 온라인으로 미리 예약해야 해요." },
+  { id:"hotelzone", c:"mx", city:"cancun", name:"칸쿤 호텔 존 해변", en:"Cancún Hotel Zone", em:"🏖️", g:["#00B4D8","#CAF0F8"], sc:"w", tags:["자연","쇼핑"],
+    loc:"칸쿤 · 바다를 따라 길게 뻗은 호텔 지역", sum:"에메랄드빛 카리브해를 따라 리조트가 늘어선 해변이에요.",
+    feat:["밀가루처럼 고운 하얀 모래","스노클링·스쿠버다이빙","쇼핑몰과 레스토랑이 모인 거리"],
+    time:"오전~오후", tip:"해변 깃발 색으로 파도 상태를 확인하세요." },
+  { id:"chichenitza", c:"mx", city:"cancun", name:"치첸이트사", en:"Chichén Itzá", em:"🛕", g:["#6A994E","#F2E8CF"], sc:"t", tags:["역사"],
+    loc:"유카탄주 · 칸쿤에서 차로 약 2시간 30분", sum:"마야 문명의 대표 유적이에요.",
+    feat:["계단식 피라미드 ‘엘 카스티요’","세계 신(新) 7대 불가사의 중 하나","유네스코 세계유산"],
+    time:"개장 직후 오전", tip:"근처 ‘세노테’(천연 우물)에서 수영하는 투어가 함께 묶여 있어요." },
+  { id:"pipila", c:"mx", city:"guanajuato", name:"피필라 기념상 전망대", en:"Monumento al Pípila", em:"🌄", g:["#E76F51","#F4A261"], sc:"c", tags:["야경","도시"],
+    loc:"과나후아토 시내 · 언덕 위 (작은 산악 열차로 이동)", sum:"알록달록한 과나후아토 시내가 한눈에 보이는 전망대예요.",
+    feat:["색색의 집으로 가득한 언덕 풍경","해 질 녘 노을과 야경","유네스코 세계유산 도시 전체 조망"],
+    time:"해 질 무렵", tip:"올라갈 땐 산악 열차, 내려올 땐 골목길로 걸어 보세요." },
+  { id:"callejonbeso", c:"mx", city:"guanajuato", name:"입맞춤 골목", en:"Callejón del Beso", em:"💋", g:["#C9184A","#FFB3C1"], sc:"c", tags:["역사","도시"],
+    loc:"과나후아토 구시가지", sum:"두 집의 발코니가 거의 맞닿은 좁은 골목이에요.",
+    feat:["발코니 사이 거리가 약 70cm","슬픈 사랑 이야기가 전해지는 곳","밤에는 악단 ‘에스투디안티나’ 골목 투어"],
+    time:"저녁", tip:"골목 3번째 계단에서 입맞춤하면 행운이 온다는 이야기가 있어요." },
+
+  // ── 쿠바 ──
+  { id:"habanavieja", c:"cu", city:"havana", name:"올드 아바나", en:"Old Havana", em:"🏛️", g:["#E9C46A","#F4A261"], sc:"c", tags:["역사","도시"],
+    loc:"아바나 구시가지", sum:"스페인 식민지 시절 건물이 그대로 남은 아바나의 옛 시가지예요.",
+    feat:["유네스코 세계유산 구시가지와 요새","광장마다 흐르는 라이브 음악","알록달록한 올드카 투어"],
+    time:"오전 또는 해 질 무렵", tip:"올드카 투어는 타기 전에 요금을 먼저 정하세요." },
+  { id:"malecon", c:"cu", city:"havana", name:"말레콘", en:"Malecón", em:"🌊", g:["#0077B6","#90E0EF"], sc:"w", tags:["야경","도시"],
+    loc:"아바나 · 바다를 따라 이어진 해안도로", sum:"약 8km 이어지는 아바나의 바닷가 방파제 길이에요.",
+    feat:["파도가 방파제를 넘어오는 풍경","해 질 녘 현지인들이 모이는 산책 명소","바다 건너 모로 요새 전망"],
+    time:"해 질 무렵", tip:"파도가 높은 날엔 물에 젖을 수 있어요." },
+  { id:"varaderobeach", c:"cu", city:"varadero", name:"바라데로 해변", en:"Varadero Beach", em:"🏖️", g:["#48CAE4","#FFF3B0"], sc:"w", tags:["자연"],
+    loc:"마탄사스주 · 아바나에서 차로 약 2시간", sum:"20km 넘게 이어지는 하얀 모래 해변이에요.",
+    feat:["얕고 맑은 카리브해","올인클루시브 리조트","카타마란(쌍동선) 섬 투어"],
+    time:"건기 (11~4월)", tip:"리조트 밖 식당은 현금만 받는 곳이 많아요." },
+  { id:"saturno", c:"cu", city:"varadero", name:"사투르노 동굴", en:"Cueva de Saturno", em:"🕳️", g:["#2A9D8F","#8AB17D"], sc:"m", tags:["자연"],
+    loc:"바라데로 · 공항 가는 길 근처", sum:"맑은 물이 고인 동굴 속 천연 수영장이에요.",
+    feat:["동굴 안 푸른 물에서 수영","석회암 종유석","스노클링"],
+    time:"오전 (사람이 적어요)", tip:"동굴 안 계단이 미끄러워요. 아쿠아슈즈를 챙기세요." },
+  { id:"plazamayor", c:"cu", city:"trinidad", name:"트리니다드 마요르 광장", en:"Plaza Mayor, Trinidad", em:"🎺", g:["#F28482","#F6BD60"], sc:"t", tags:["역사"],
+    loc:"트리니다드 구시가지 중심", sum:"파스텔색 저택이 둘러싼 마을의 중심 광장이에요.",
+    feat:["돌길이 깔린 식민지 시대 거리","저택을 고친 작은 박물관들","밤마다 계단에서 열리는 살사 공연"],
+    time:"저녁 — 음악이 시작될 때", tip:"현지 가정집 민박 ‘카사 파르티쿨라르’에 묵어 보세요." },
+  { id:"ingenios", c:"cu", city:"trinidad", name:"잉헤니오스 계곡", en:"Valle de los Ingenios", em:"🌾", g:["#588157","#C7F9CC"], sc:"m", tags:["자연","역사"],
+    loc:"트리니다드 동쪽 교외", sum:"옛 사탕수수 농장이 모여 있던 넓은 계곡이에요.",
+    feat:["계곡이 내려다보이는 오래된 감시탑","증기기관차 관광 열차","트리니다드와 함께 유네스코 세계유산"],
+    time:"오전", tip:"말을 타고 계곡을 둘러보는 투어도 있어요." },
+
+  // ── 괌 ──
+  { id:"tumonbeach", c:"gu", city:"tumon", name:"투몬 비치", en:"Tumon Beach", em:"🏖️", g:["#00B4D8","#E0FBFC"], sc:"w", tags:["자연","쇼핑"],
+    loc:"투몬 · 호텔 거리 바로 앞", sum:"잔잔하고 얕은 바다가 펼쳐진 괌의 대표 해변이에요.",
+    feat:["산호초가 파도를 막아 주는 얕은 바다","해변 바로 뒤의 쇼핑·식당 거리","해 질 녘 노을"],
+    time:"오전~해 질 무렵", tip:"산호를 밟지 않도록 아쿠아슈즈를 신으세요." },
+  { id:"twolovers", c:"gu", city:"tumon", name:"사랑의 절벽", en:"Two Lovers Point", em:"💞", g:["#7B2CBF","#E0AAFF"], sc:"m", tags:["자연","역사"],
+    loc:"투몬 만 북쪽 끝", sum:"투몬 만이 내려다보이는 높은 바다 절벽 전망대예요.",
+    feat:["차모로 연인의 전설이 전해지는 곳","절벽 끝 전망대에서 보는 투몬 만","사랑의 종과 하트 자물쇠"],
+    time:"해 질 무렵", tip:"전망대는 입장료가 있어요." },
+  { id:"plazaespanagu", c:"gu", city:"hagatna", name:"스페인 광장", en:"Plaza de España", em:"⛪", g:["#B08968","#E6CCB2"], sc:"t", tags:["역사"],
+    loc:"하갓냐 시내 · 대성당 옆", sum:"스페인 통치 시절 총독 관저가 있던 자리예요.",
+    feat:["옛 총독 관저 유적과 아치","바로 옆 하갓냐 대성당","차모로족과 스페인 역사를 함께 볼 수 있어요"],
+    time:"오전", tip:"근처 라테 스톤 공원(고대 돌기둥)도 함께 둘러보세요." },
+  { id:"chamorrovillage", c:"gu", city:"hagatna", name:"차모로 빌리지 야시장", en:"Chamorro Village Night Market", em:"🍢", g:["#F77F00","#FCBF49"], sc:"c", tags:["음식","쇼핑","야경"],
+    loc:"하갓냐 · 바닷가 근처", sum:"수요일 밤마다 열리는 괌의 대표 야시장이에요.",
+    feat:["차모로식 바비큐와 레드라이스","기념품·수공예품 가게","전통 춤 공연"],
+    time:"수요일 저녁", tip:"현금을 챙겨 가면 편해요." },
+
+  // ── 사이판 ──
+  { id:"managaha", c:"mp", city:"garapan", name:"마나가하섬", en:"Managaha Island", em:"🏝️", g:["#00B4D8","#B9FBC0"], sc:"w", tags:["자연"],
+    loc:"사이판 서쪽 바다 · 배로 약 15분", sum:"맑은 바다로 둘러싸인 작은 산호섬이에요.",
+    feat:["섬 어디서나 스노클링","걸어서 한 바퀴 돌 수 있는 작은 섬","패러세일링 같은 해양 레저"],
+    time:"오전 배 — 하루 일정", tip:"섬에 들어갈 때 입도료가 있어요." },
+  { id:"microbeach", c:"mp", city:"garapan", name:"마이크로 비치", en:"Micro Beach", em:"🌅", g:["#FF7B54","#FFD56F"], sc:"w", tags:["자연","야경"],
+    loc:"가라판 · 아메리칸 메모리얼 파크 옆", sum:"노을이 아름다운 사이판의 대표 해변이에요.",
+    feat:["시간에 따라 색이 바뀌는 바다","마나가하섬이 보이는 풍경","바다로 지는 해"],
+    time:"해 질 무렵", tip:"근처 가라판 거리에서 저녁을 먹기 좋아요." },
+  { id:"banzai", c:"mp", city:"northsaipan", name:"만세 절벽", en:"Banzai Cliff", em:"🪨", g:["#264653","#2A9D8F"], sc:"m", tags:["역사","자연"],
+    loc:"사이판 최북단", sum:"제2차 세계대전의 아픈 역사가 남은 바다 절벽이에요.",
+    feat:["깎아지른 절벽과 거센 파도","전쟁 희생자를 기리는 위령비","근처 ‘자살 절벽’과 함께 둘러보는 역사 투어"],
+    time:"오전", tip:"추모의 장소이니 조용히 둘러보세요." },
+  { id:"grotto", c:"mp", city:"northsaipan", name:"그로토", en:"The Grotto", em:"🤿", g:["#03045E","#0096C7"], sc:"w", tags:["자연"],
+    loc:"사이판 북동쪽 해안", sum:"바다와 이어진 석회암 동굴 속 다이빙 명소예요.",
+    feat:["햇빛이 비치는 신비로운 푸른 물","세계적으로 유명한 다이빙 포인트","동굴로 내려가는 긴 계단"],
+    time:"맑은 날 오전", tip:"파도가 높을 수 있어요. 다이빙은 꼭 가이드와 함께 하세요." },
+
+  // ── 피지 ──
+  { id:"sleepinggiant", c:"fj", city:"nadi", name:"슬리핑 자이언트 정원", en:"Garden of the Sleeping Giant", em:"🌸", g:["#2D6A4F","#FFAFCC"], sc:"m", tags:["자연"],
+    loc:"난디 북쪽 · 공항에서 차로 약 20분", sum:"산자락 아래 펼쳐진 난초 정원이에요.",
+    feat:["수많은 종류의 난초","열대 숲 속 산책로","잠든 거인 모양의 산 풍경"],
+    time:"오전", tip:"근처 진흙 온천과 함께 반나절 코스로 좋아요." },
+  { id:"srisiva", c:"fj", city:"nadi", name:"스리 시바 수브라마니야 사원", en:"Sri Siva Subramaniya Temple", em:"🛕", g:["#E63946","#FFB703"], sc:"t", tags:["역사"],
+    loc:"난디 시내 남쪽 끝", sum:"화려한 색으로 꾸민 힌두교 사원이에요.",
+    feat:["남인도 양식의 알록달록한 탑과 천장화","인도계 피지인의 문화를 볼 수 있어요","시내에서 걸어갈 수 있는 거리"],
+    time:"오전", tip:"신발을 벗고 들어가고, 어깨·무릎을 가리는 옷을 입으세요." },
+  { id:"monuriki", c:"fj", city:"mamanuca", name:"모누리키섬", en:"Monuriki Island", em:"🏝️", g:["#0096C7","#ADE8F4"], sc:"w", tags:["자연"],
+    loc:"마마누카 제도 · 난디 항구에서 배로 이동", sum:"영화 ‘캐스트 어웨이’를 촬영한 무인도예요.",
+    feat:["영화 속 그 해변 그대로","투명한 바다에서 스노클링","배로 여러 섬을 도는 하루 투어"],
+    time:"오전 출발 — 하루 일정", tip:"그늘이 거의 없어요. 선크림과 물을 챙기세요." },
+  { id:"southsea", c:"fj", city:"mamanuca", name:"사우스 시 아일랜드", en:"South Sea Island", em:"🐠", g:["#48CAE4","#FFF1C1"], sc:"w", tags:["자연"],
+    loc:"마마누카 제도 · 난디 근처 데나라우 항구에서 배로 약 30분", sum:"걸어서 몇 분이면 한 바퀴 도는 작은 모래섬이에요.",
+    feat:["반잠수정으로 보는 산호초","스노클링·카약","하루 투어로 다녀오기 좋은 섬"],
+    time:"오전 출발 — 하루 일정", tip:"방수 팩에 휴대폰을 넣어 가세요." },
+  // ── 브라질 ──
+  { id:"cristo", c:"br", city:"rio", name:"코르코바두 예수상", en:"Christ the Redeemer", em:"🙏", g:["#2F80ED","#A0E9FF"], sc:"m", tags:["역사","도시","자연"],
+    loc:"리우데자네이루 코르코바두산 정상 · 산악열차나 밴으로 올라가요", sum:"해발 약 700m 산 위에서 도시를 내려다보는 높이 30m의 예수상이에요.",
+    feat:["‘신 세계 7대 불가사의’ 중 하나","코파카바나 해변과 슈가로프산이 한눈에 보여요","1931년에 완공된 리우의 상징"],
+    time:"맑은 날 오전 일찍", tip:"구름이 자주 끼어요. 날씨를 보고 맑은 날 아침에 올라가요." },
+  { id:"sugarloaf", c:"br", city:"rio", name:"슈가로프산", en:"Sugarloaf Mountain", em:"🚠", g:["#F2994A","#56CCF2"], sc:"m", tags:["자연","야경"],
+    loc:"리우데자네이루 우르카 지역 · 케이블카 두 번 타고 정상까지", sum:"바다 위로 솟은 둥근 바위산이에요. 포르투갈어로 ‘팡 지 아수카르’.",
+    feat:["케이블카에서 보는 과나바라만","해 질 녘 도시와 해변 전망","정상까지 약 396m"],
+    time:"해 질 무렵", tip:"해 지기 1시간 전에 올라가 노을과 야경을 함께 보세요." },
+  { id:"iguacu-br", c:"br", city:"iguacu", name:"이구아수 폭포(브라질 쪽)", en:"Iguaçu Falls", em:"🌈", g:["#11998E","#38EF7D"], sc:"w", tags:["자연"],
+    loc:"이구아수 국립공원 · 포스두이구아수 시내에서 버스로 약 30분", sum:"275개 넘는 물줄기가 쏟아지는 세계 최대 규모의 폭포예요.",
+    feat:["폭포 전체를 한눈에 보는 파노라마 산책로","‘악마의 목구멍’ 바로 앞 전망 데크","유네스코 세계자연유산"],
+    time:"오전", tip:"물보라에 흠뻑 젖어요. 우비와 휴대폰 방수팩을 챙기세요. 아르헨티나 쪽도 하루 따로 잡으면 좋아요." },
+  { id:"parqueaves", c:"br", city:"iguacu", name:"파르키 다스 아비스", en:"Parque das Aves", em:"🦜", g:["#F7971E","#FFD200"], sc:"t", tags:["자연"],
+    loc:"이구아수 국립공원 입구 바로 맞은편", sum:"열대우림 속 새 공원. 큰부리새와 앵무새를 가까이 볼 수 있어요.",
+    feat:["새장 안으로 들어가 걷는 산책로","보호·구조된 새 수백 마리","폭포 가는 길에 들르기 좋아요"],
+    time:"오후", tip:"폭포 관람과 같은 날 묶으면 동선이 좋아요." },
+  // ── 아르헨티나 ──
+  { id:"caminito", c:"ar", city:"buenosaires", name:"라 보카 카미니토", en:"Caminito", em:"🎨", g:["#FF5F6D","#FFC371"], sc:"c", tags:["도시","역사"],
+    loc:"부에노스아이레스 라 보카 지역", sum:"알록달록한 양철집 골목에서 탱고 공연이 열리는 거리예요.",
+    feat:["항구 노동자들이 남은 페인트로 칠한 집들","길거리 탱고 공연","축구팀 보카 주니어스의 홈구장 근처"],
+    time:"낮", tip:"관광 거리 밖은 치안이 좋지 않아요. 해 지기 전에 나오세요." },
+  { id:"recoleta", c:"ar", city:"buenosaires", name:"레콜레타 묘지", en:"Recoleta Cemetery", em:"🕯️", g:["#757F9A","#D7DDE8"], sc:"t", tags:["역사"],
+    loc:"부에노스아이레스 레콜레타 지역", sum:"조각 같은 무덤이 도시처럼 늘어선 묘지. 에비타가 잠든 곳이에요.",
+    feat:["화려한 대리석 무덤 약 4,700기","에바 페론(에비타)의 묘","주변 카페·미술관 거리"],
+    time:"오전", tip:"묘지 안은 미로 같아요. 입구에서 지도를 받으세요. 조용히 둘러봐요." },
+  { id:"perito", c:"ar", city:"calafate", name:"페리토 모레노 빙하", en:"Perito Moreno Glacier", em:"🧊", g:["#4FACFE","#00F2FE"], sc:"m", tags:["자연"],
+    loc:"로스 글라시아레스 국립공원 · 엘칼라파테에서 차로 약 1시간 20분", sum:"거대한 얼음벽이 무너져 내리는 모습을 볼 수 있는 빙하예요.",
+    feat:["높이 약 60m의 얼음 절벽","빙하 위를 걷는 트레킹 투어","전망 산책로에서 빙하 붕괴 소리"],
+    time:"오전~오후", tip:"바람이 세고 추워요. 방풍 겉옷·장갑·선글라스를 챙기세요." },
+  { id:"fitzroy", c:"ar", city:"calafate", name:"엘찰텐 피츠로이", en:"Mount Fitz Roy", em:"🏔️", g:["#355C7D","#F67280"], sc:"m", tags:["자연"],
+    loc:"엘찰텐 마을 · 엘칼라파테에서 버스로 약 3시간", sum:"파타고니아를 대표하는 뾰족한 화강암 봉우리예요.",
+    feat:["‘트레킹의 수도’ 엘찰텐에서 출발","라구나 데 로스 트레스 코스(왕복 약 20km)","해 뜰 때 붉게 물드는 봉우리"],
+    time:"이른 아침 출발", tip:"하루 종일 걸리는 코스예요. 물·간식·겉옷을 넉넉히 챙기세요." },
+  // ── 페루 ──
+  { id:"machupicchu", c:"pe", city:"cusco", name:"마추픽추", en:"Machu Picchu", em:"🏞️", g:["#56AB2F","#A8E063"], sc:"m", tags:["역사","자연"],
+    loc:"쿠스코에서 기차로 아과스칼리엔테스까지 간 뒤 버스로 약 30분", sum:"산꼭대기에 숨어 있던 15세기 잉카 제국의 도시예요.",
+    feat:["‘잃어버린 공중 도시’","유네스코 세계유산·신 세계 7대 불가사의","와이나픽추 등 전망 봉우리 등반(별도 예약)"],
+    time:"이른 아침", tip:"입장권은 시간대별로 정해져 있어요. 몇 달 전에 예약하고 여권 원본을 꼭 챙기세요." },
+  { id:"plazacusco", c:"pe", city:"cusco", name:"쿠스코 아르마스 광장", en:"Plaza de Armas Cusco", em:"⛪", g:["#C04848","#F4A261"], sc:"t", tags:["역사","도시","야경"],
+    loc:"쿠스코 구시가지 한가운데", sum:"잉카의 석벽 위에 스페인 성당이 세워진 도시의 중심 광장이에요.",
+    feat:["쿠스코 대성당과 라 콤파니아 성당","칼 한 장 안 들어가는 잉카 석벽(12각 돌)","밤 조명이 아름다워요"],
+    time:"저녁", tip:"고산이라 첫날은 천천히 걷고 물을 많이 마셔요." },
+  { id:"miraflores", c:"pe", city:"lima", name:"미라플로레스", en:"Miraflores", em:"🌅", g:["#FF7E5F","#FEB47B"], sc:"w", tags:["도시","음식","야경"],
+    loc:"리마 남쪽 해안 절벽 위 지역", sum:"태평양을 내려다보는 리마에서 가장 안전하고 세련된 동네예요.",
+    feat:["절벽 위 해안 산책로와 사랑의 공원","세비체 맛집과 카페 거리","패러글라이딩 체험"],
+    time:"해 질 무렵", tip:"리마 숙소는 미라플로레스나 바랑코로 잡으면 다니기 편해요." },
+  { id:"limacentro", c:"pe", city:"lima", name:"리마 역사지구", en:"Historic Centre of Lima", em:"🏛️", g:["#DAA520","#F5DEB3"], sc:"t", tags:["역사","도시"],
+    loc:"리마 시내 · 마요르 광장 주변", sum:"스페인 식민지 시대 건물이 모여 있는 유네스코 세계유산이에요.",
+    feat:["마요르 광장과 대통령궁 근위병 교대식","산프란시스코 수도원 지하 묘지","나무 발코니가 달린 옛 건물"],
+    time:"낮", tip:"낮에 둘러보고 저녁엔 미라플로레스로 돌아가요." },
+  // ── 칠레 ──
+  { id:"sancristobal", c:"cl", city:"santiago", name:"산크리스토발 언덕", en:"Cerro San Cristóbal", em:"🚡", g:["#36D1DC","#5B86E5"], sc:"m", tags:["도시","자연","야경"],
+    loc:"산티아고 시내 북동쪽 · 푸니쿨라·케이블카로 올라가요", sum:"안데스산맥과 산티아고 시내를 한눈에 보는 언덕이에요.",
+    feat:["정상의 성모 마리아상","눈 덮인 안데스산맥 전망","도시 공원과 산책로"],
+    time:"해 질 무렵", tip:"스모그가 적은 비 온 다음 날 경치가 가장 좋아요." },
+  { id:"moneda", c:"cl", city:"santiago", name:"라 모네다 궁", en:"La Moneda Palace", em:"🏛️", g:["#B993D6","#8CA6DB"], sc:"t", tags:["역사","도시"],
+    loc:"산티아고 시내 중심", sum:"칠레 대통령 집무실이 있는 18세기 궁전이에요.",
+    feat:["근위병 교대식(정해진 날 오전)","지하 문화센터의 전시","주변 아르마스 광장과 구시가지"],
+    time:"오전", tip:"궁 안 견학은 미리 온라인 신청이 필요해요." },
+  { id:"torresdelpaine", c:"cl", city:"natales", name:"토레스 델 파이네 국립공원", en:"Torres del Paine National Park", em:"🗻", g:["#134E5E","#71B280"], sc:"m", tags:["자연"],
+    loc:"푸에르토나탈레스에서 차로 약 2시간", sum:"세 개의 화강암 탑이 솟은 파타고니아 최고의 트레킹 공원이에요.",
+    feat:["‘W 트레킹’ 4~5일 코스","에메랄드빛 호수와 빙하","과나코·콘도르 같은 야생동물"],
+    time:"남반구 여름(11~3월)", tip:"입장권과 산장은 미리 예약해야 해요. 바람이 아주 세요." },
+  { id:"greyglacier", c:"cl", city:"natales", name:"그레이 빙하", en:"Grey Glacier", em:"🧊", g:["#89F7FE","#66A6FF"], sc:"w", tags:["자연"],
+    loc:"토레스 델 파이네 국립공원 서쪽 · 그레이 호수", sum:"호수 위로 푸른 빙산이 떠다니는 빙하예요.",
+    feat:["빙하 앞까지 가는 유람선","호수에 떠 있는 푸른 얼음 조각","카약 투어"],
+    time:"오전", tip:"유람선은 날씨에 따라 취소될 수 있어요. 일정에 여유를 두세요." },
+  // ── 콜롬비아 ──
+  { id:"ciudadamurallada", c:"co", city:"cartagena", name:"카르타헤나 성벽 도시", en:"Walled City of Cartagena", em:"🏰", g:["#F857A6","#FF5858"], sc:"c", tags:["역사","도시","야경"],
+    loc:"카르타헤나 구시가지", sum:"성벽으로 둘러싸인 알록달록한 식민지 시대 도시예요.",
+    feat:["꽃이 핀 발코니와 색색의 골목","해 질 녘 성벽 위 산책","유네스코 세계유산"],
+    time:"해 질 무렵~밤", tip:"낮엔 아주 더워요. 오전·저녁에 걷고 한낮엔 쉬어요." },
+  { id:"rosario", c:"co", city:"cartagena", name:"로사리오 제도", en:"Rosario Islands", em:"🏝️", g:["#00C9FF","#92FE9D"], sc:"w", tags:["자연"],
+    loc:"카르타헤나에서 배로 약 1시간", sum:"맑은 카리브해에 떠 있는 산호섬들이에요.",
+    feat:["스노클링·수영","하얀 모래 해변","섬 리조트 당일치기"],
+    time:"오전 출발", tip:"투어는 공식 매표소나 숙소를 통해 예약해요. 항구 호객은 조심해요." },
+  { id:"monserrate", c:"co", city:"bogota", name:"몬세라테", en:"Monserrate", em:"⛪", g:["#667EEA","#764BA2"], sc:"m", tags:["자연","도시","야경"],
+    loc:"보고타 시내 동쪽 · 케이블카나 푸니쿨라로 올라가요", sum:"해발 약 3,150m 산 위 성당에서 보고타를 내려다봐요.",
+    feat:["정상의 하얀 성당","끝없이 펼쳐진 보고타 전망","산 위 전통 식당"],
+    time:"오전 또는 해 질 무렵", tip:"고산이라 숨이 차요. 천천히 움직이고 겉옷을 챙기세요." },
+  { id:"museodeloro", c:"co", city:"bogota", name:"황금 박물관", en:"Gold Museum Bogotá", em:"🏺", g:["#F7B733","#FC4A1A"], sc:"t", tags:["역사"],
+    loc:"보고타 구시가지 산탄데르 공원 옆", sum:"콜롬비아 원주민의 황금 유물을 모은 세계적인 박물관이에요.",
+    feat:["황금 유물 수만 점","엘도라도 전설과 관련된 황금 뗏목","무료 입장일이 있어요"],
+    time:"오전", tip:"월요일은 쉬어요. 근처 라 칸델라리아 골목과 함께 둘러보세요." },
+  // ── 이집트 ──
+  { id:"giza", c:"eg", city:"cairo", name:"기자 피라미드·스핑크스", en:"Giza Pyramids", em:"🔺", g:["#F2994A","#F2C94C"], sc:"m", tags:["역사"],
+    loc:"카이로 서쪽 기자 고원 · 시내에서 차로 약 40분", sum:"약 4,500년 전에 세운 고대 이집트 왕들의 무덤이에요.",
+    feat:["가장 큰 쿠푸왕 피라미드(높이 약 139m)","사람 얼굴을 한 스핑크스","고대 세계 7대 불가사의 중 유일하게 남은 곳"],
+    time:"개장 직후 아침", tip:"낙타·말 호객이 많아요. 가격을 먼저 정하고, ‘공짜’라는 말은 믿지 마세요." },
+  { id:"gem", c:"eg", city:"cairo", name:"이집트 대박물관", en:"Grand Egyptian Museum", em:"🏺", g:["#C9A227","#5E4B35"], sc:"t", tags:["역사"],
+    loc:"기자 피라미드 근처", sum:"투탕카멘의 보물을 모두 모아 전시하는 세계 최대 규모의 고고학 박물관이에요.",
+    feat:["투탕카멘 무덤 유물 전시실","람세스 2세 거대 석상","창밖으로 보이는 피라미드"],
+    time:"오전", tip:"입장권은 공식 사이트에서 미리 사면 편해요. 피라미드와 같은 날 묶어요." },
+  { id:"karnak", c:"eg", city:"luxor", name:"카르나크 신전", en:"Karnak Temple", em:"🏛️", g:["#E8A87C","#C38D9E"], sc:"t", tags:["역사"],
+    loc:"룩소르 나일강 동쪽", sum:"2,000년 넘게 지어진 고대 이집트 최대의 신전이에요.",
+    feat:["거대한 기둥 134개가 늘어선 대열주실","높이 약 30m의 오벨리스크","저녁 빛과 소리 쇼"],
+    time:"이른 아침", tip:"한낮엔 아주 더워요. 물과 모자를 꼭 챙기세요." },
+  { id:"valleykings", c:"eg", city:"luxor", name:"왕가의 계곡", en:"Valley of the Kings", em:"⚱️", g:["#D4A373","#FAEDCD"], sc:"m", tags:["역사"],
+    loc:"룩소르 나일강 서쪽", sum:"투탕카멘 등 파라오 60여 명의 무덤이 모인 골짜기예요.",
+    feat:["벽화가 그대로 남은 무덤 내부","투탕카멘 무덤(별도 입장권)","열기구로 보는 일출 투어"],
+    time:"이른 아침", tip:"무덤 안 촬영은 따로 사진권이 필요할 수 있어요. 플래시는 안 돼요." },
+  // ── 모로코 ──
+  { id:"jemaa", c:"ma", city:"marrakech", name:"제마 엘프나 광장", en:"Jemaa el-Fnaa", em:"🏮", g:["#E96443","#904E95"], sc:"c", tags:["도시","음식","야경","쇼핑"],
+    loc:"마라케시 메디나(옛 시가지) 한가운데", sum:"밤마다 노점과 거리 공연이 가득 차는 마라케시의 중심 광장이에요.",
+    feat:["저녁에 열리는 야외 노점 식당","뱀 부리는 사람·악사 등 거리 공연","주변 수크(전통 시장) 골목"],
+    time:"해 질 무렵~밤", tip:"원숭이·뱀과 사진을 찍으면 돈을 요구해요. 공연을 찍을 땐 먼저 물어봐요." },
+  { id:"majorelle", c:"ma", city:"marrakech", name:"마조렐 정원", en:"Jardin Majorelle", em:"🌵", g:["#1E3C72","#2A5298"], sc:"t", tags:["자연","역사"],
+    loc:"마라케시 신시가지", sum:"선명한 파란 건물과 선인장이 어우러진 정원이에요.",
+    feat:["‘마조렐 블루’라 불리는 파란색","디자이너 이브 생로랑이 가꾼 정원","옆에 이브 생로랑 박물관"],
+    time:"개장 직후", tip:"인기가 많아요. 시간 지정 입장권을 온라인으로 미리 사세요." },
+  { id:"fesbali", c:"ma", city:"fes", name:"페스 엘 발리 메디나", en:"Fes el Bali", em:"🧭", g:["#B24592","#F15F79"], sc:"c", tags:["역사","쇼핑"],
+    loc:"페스 옛 시가지", sum:"골목이 9,000개가 넘는다는 세계 최대 규모의 차 없는 옛 도시예요.",
+    feat:["9세기에 세운 알 카라위인 대학","부 즐루드 ‘블루 게이트’","장인 공방이 모인 골목"],
+    time:"오전~오후", tip:"길을 잃기 쉬워요. 공인 가이드를 쓰거나 오프라인 지도를 받아 가세요." },
+  { id:"chouara", c:"ma", city:"fes", name:"슈아라 가죽 염색장", en:"Chouara Tannery", em:"🎨", g:["#DE6262","#FFB88C"], sc:"c", tags:["역사","쇼핑"],
+    loc:"페스 메디나 안", sum:"천 년 가까이 같은 방식으로 가죽을 염색하는 작업장이에요.",
+    feat:["물감 통이 벌집처럼 늘어선 풍경","주변 가죽 상점 테라스에서 내려다보기","전통 가죽 제품 쇼핑"],
+    time:"오전(작업이 활발해요)", tip:"냄새가 강해서 입구에서 민트 잎을 줘요. 테라스 구경 후 구매 강요는 정중히 거절해도 돼요." },
+  // ── 남아프리카공화국 ──
+  { id:"tablemountain", c:"za", city:"capetown", name:"테이블 마운틴", en:"Table Mountain", em:"⛰️", g:["#43C6AC","#191654"], sc:"m", tags:["자연","도시"],
+    loc:"케이프타운 시내 뒤 · 회전하는 케이블카로 올라가요", sum:"꼭대기가 탁자처럼 평평한 케이프타운의 상징 산이에요.",
+    feat:["정상에서 보는 도시와 바다 전망","바닥이 회전하는 케이블카","‘신 세계 7대 자연경관’"],
+    time:"바람 없는 맑은 날 오전", tip:"바람이 세면 케이블카가 멈춰요. 당일 운행 여부를 확인하세요." },
+  { id:"capepoint", c:"za", city:"capetown", name:"희망봉·케이프 포인트", en:"Cape of Good Hope", em:"🧭", g:["#2193B0","#6DD5ED"], sc:"w", tags:["자연","역사"],
+    loc:"케이프타운에서 차로 약 1시간 30분", sum:"아프리카 남서쪽 끝, 대항해 시대 뱃사람들이 돌던 곶이에요.",
+    feat:["케이프 포인트 등대 전망","가는 길의 볼더스 비치 펭귄","타조·바분이 사는 자연보호구역"],
+    time:"하루 일정", tip:"바분(원숭이)이 음식을 빼앗아요. 차 문을 닫고 먹을 것을 보이지 않게 해요." },
+  { id:"kruger", c:"za", city:"kruger", name:"크루거 국립공원", en:"Kruger National Park", em:"🐘", g:["#A1C349","#EAB543"], sc:"m", tags:["자연"],
+    loc:"남아공 북동부 · 요하네스버그에서 비행기 약 1시간 또는 차로 약 5시간", sum:"사자·코끼리 등 ‘빅5’를 볼 수 있는 아프리카 대표 국립공원이에요.",
+    feat:["직접 운전하는 셀프 사파리 가능","새벽·해 질 녘 게임 드라이브","공원 안 캠프 숙소"],
+    time:"새벽·해 질 무렵(건기 5~9월)", tip:"정해진 곳 말고는 차에서 내리면 안 돼요. 말라리아 지역이라 모기를 조심해요." },
+  { id:"blyde", c:"za", city:"kruger", name:"블라이드 리버 캐니언", en:"Blyde River Canyon", em:"🏞️", g:["#56AB2F","#2C3E50"], sc:"m", tags:["자연"],
+    loc:"음푸말랑가주 · 크루거 가는 길 ‘파노라마 루트’", sum:"초록 숲으로 덮인 세계에서 손꼽히게 큰 협곡이에요.",
+    feat:["‘세 개의 론다벨’ 바위 전망대","‘신의 창’ 절벽 전망","포트홀 바위 웅덩이"],
+    time:"오전(안개가 걷힌 뒤)", tip:"크루거 가는 길에 하루 들르면 좋아요." },
+  // ── 케냐 ──
+  { id:"sheldrick", c:"ke", city:"nairobi", name:"코끼리 고아원(셸드릭)", en:"Sheldrick Wildlife Trust", em:"🐘", g:["#8E9EAB","#EEF2F3"], sc:"m", tags:["자연"],
+    loc:"나이로비 국립공원 안", sum:"부모를 잃은 아기 코끼리를 돌보는 보호 시설이에요.",
+    feat:["아기 코끼리 우유 먹는 시간 관람","코끼리 입양 후원 프로그램","나이로비 시내에서 가까워요"],
+    time:"오전 11시 관람 시간", tip:"관람 시간이 하루 한 번이라 미리 예약해요." },
+  { id:"giraffecentre", c:"ke", city:"nairobi", name:"기린 센터", en:"Giraffe Centre", em:"🦒", g:["#F6D365","#FDA085"], sc:"t", tags:["자연"],
+    loc:"나이로비 랑가타 지역", sum:"멸종 위기 로스차일드기린에게 직접 먹이를 줄 수 있는 곳이에요.",
+    feat:["높은 데크에서 기린과 눈높이 맞추기","직원이 주는 먹이만 줄 수 있어요","옆 기린 매너 호텔"],
+    time:"오전", tip:"셸드릭 코끼리 고아원과 같은 날 묶으면 좋아요." },
+  { id:"masaimara", c:"ke", city:"mara", name:"마사이마라 국립보호구역", en:"Maasai Mara National Reserve", em:"🦁", g:["#F09819","#EDDE5D"], sc:"m", tags:["자연"],
+    loc:"나이로비에서 경비행기 약 1시간 또는 차로 약 5~6시간", sum:"사자·치타·코끼리를 가까이 볼 수 있는 케냐 최고의 사파리예요.",
+    feat:["7~10월 누 떼 대이동","새벽 열기구 사파리","마사이족 문화"],
+    time:"새벽·해 질 무렵", tip:"차 밖으로 몸을 내밀거나 동물에게 소리를 내지 않아요. 가이드 지시를 꼭 따라요." },
+  { id:"marariver", c:"ke", city:"mara", name:"마라강 누 떼 도하", en:"Mara River", em:"🐃", g:["#8E7C5A","#D9C9A3"], sc:"w", tags:["자연"],
+    loc:"마사이마라 서쪽 · 탄자니아 국경 근처", sum:"수십만 마리 누 떼가 악어가 사는 강을 건너는 장면을 볼 수 있는 곳이에요.",
+    feat:["‘동물의 왕국’ 속 그 장면","하마·악어 무리","대이동 시기에만 볼 수 있어요"],
+    time:"7~10월", tip:"건너는 시간을 알 수 없어 몇 시간 기다리기도 해요. 간식·물을 챙겨요." },
+  // ── 탄자니아 ──
+  { id:"serengetinp", c:"tz", city:"serengeti", name:"세렝게티 국립공원", en:"Serengeti National Park", em:"🌅", g:["#FF9966","#FF5E62"], sc:"m", tags:["자연"],
+    loc:"탄자니아 북부 · 아루샤에서 경비행기나 차로", sum:"‘끝없는 평원’이라는 뜻의, 세계에서 가장 유명한 사파리 공원이에요.",
+    feat:["일 년 내내 이어지는 누 떼 대이동","사자·표범·치타","열기구 사파리"],
+    time:"새벽·해 질 무렵", tip:"대이동은 계절마다 위치가 달라요. 여행 달에 맞춰 숙소 위치를 고르세요." },
+  { id:"ngorongoro", c:"tz", city:"serengeti", name:"응고롱고로 분화구", en:"Ngorongoro Crater", em:"🦏", g:["#3CA55C","#B5AC49"], sc:"m", tags:["자연"],
+    loc:"세렝게티 남동쪽 · 아루샤에서 차로 약 4시간", sum:"거대한 화산 분화구 안에 야생동물이 모여 사는 ‘자연의 동물원’이에요.",
+    feat:["지름 약 20km의 분화구","멸종 위기 검은코뿔소","유네스코 세계유산"],
+    time:"이른 아침", tip:"분화구 위쪽은 아침저녁으로 추워요. 겉옷을 챙기세요." },
+  { id:"stonetown", c:"tz", city:"zanzibar", name:"스톤타운", en:"Stone Town", em:"🚪", g:["#C79081","#DFA579"], sc:"c", tags:["역사","도시","음식"],
+    loc:"잔지바르섬 서쪽 해안", sum:"아랍·인도·유럽 문화가 섞인 옛 무역 도시예요.",
+    feat:["조각이 새겨진 나무 대문","저녁 포로다니 정원 야시장","옛 노예시장 기념관"],
+    time:"오후~저녁", tip:"무슬림이 많은 곳이라 시내에선 어깨·무릎을 가려요." },
+  { id:"nungwi", c:"tz", city:"zanzibar", name:"능귀 해변", en:"Nungwi Beach", em:"🏖️", g:["#00B4DB","#A6FFCB"], sc:"w", tags:["자연"],
+    loc:"잔지바르섬 북쪽 끝 · 스톤타운에서 차로 약 1시간", sum:"물이 빠져도 수영할 수 있는 잔지바르의 하얀 모래 해변이에요.",
+    feat:["인도양 노을","전통 돛단배 ‘다우’ 선셋 크루즈","거북 보호 시설"],
+    time:"해 질 무렵", tip:"해변 밖 마을에선 수영복 차림으로 다니지 않아요." }
+];
+
+/* =========================================================
+   [3] 상태 변수 — 지금 화면이 무엇을 보여 주는지 기억
+   ========================================================= */
+const state = {
+  country: "jp",        // 선택한 나라
+  continent: "asia",    // 펼쳐 둔 대륙 (null = 접힘)
+  city: "all",          // 선택한 도시 (all = 전체)
+  tags: [],             // 선택한 취향 태그
+  scope: "country",     // 취향 추천 범위 (country / world)
+  query: "",            // 검색어
+  favs: [],             // 찜한 관광지 id 목록
+  openId: null          // 지금 열려 있는 상세 화면
+};
+
+/* localStorage 안전하게 사용 (실패해도 앱은 동작) */
+function load(key, fallback){
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch(e){ return fallback; }
+}
+function save(key, value){
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch(e){}
+}
+
+/* =========================================================
+   [4] 도우미 함수
+   ========================================================= */
+const $ = (id) => document.getElementById(id);
+const getCountry = (id) => COUNTRIES.find(c => c.id === id);
+const getContinent = (id) => CONTINENTS.find(c => c.id === id);
+const getCity = (cid, cityId) => getCountry(cid).cities.find(t => t.id === cityId);
+const getPlace = (id) => PLACES.find(p => p.id === id);
+const tagEmoji = (t) => (TAGS.find(x => x.id === t) || {}).em || "";
+const esc = (s) => String(s).replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
+const norm = (s) => String(s).toLowerCase().replace(/\s+/g, "");
+
+/* 사진 대신 보여 줄 배경 그림(SVG) — 산 / 바다 / 도시 / 사원 */
+function sceneSVG(type){
+  const sun = '<circle cx="158" cy="38" r="20" fill="rgba(255,255,255,.35)"/><circle cx="158" cy="38" r="34" fill="rgba(255,255,255,.12)"/>';
+  const shapes = {
+    m: '<path d="M0 150 L0 112 L38 72 L66 98 L104 50 L150 104 L176 84 L200 106 L200 150Z" fill="rgba(255,255,255,.22)"/><path d="M0 150 L0 128 L52 100 L92 124 L136 96 L200 130 L200 150Z" fill="rgba(255,255,255,.32)"/>',
+    w: '<path d="M0 112 Q25 102 50 112 T100 112 T150 112 T200 112 L200 150 L0 150Z" fill="rgba(255,255,255,.22)"/><path d="M0 128 Q25 118 50 128 T100 128 T150 128 T200 128 L200 150 L0 150Z" fill="rgba(255,255,255,.32)"/>',
+    c: '<path d="M0 150 L0 112 H18 V92 H34 V118 H46 V76 H64 V104 H78 V88 H96 V122 H110 V68 H126 V100 H140 V84 H158 V114 H172 V96 H188 V120 H200 V150Z" fill="rgba(255,255,255,.22)"/><rect x="0" y="134" width="200" height="16" fill="rgba(255,255,255,.3)"/>',
+    t: '<path d="M0 150 V128 H30 L46 112 H40 L58 96 L76 112 H70 L86 128 H114 L130 112 H124 L142 92 L160 112 H154 L170 128 H200 V150Z" fill="rgba(255,255,255,.26)"/><rect x="0" y="138" width="200" height="12" fill="rgba(255,255,255,.3)"/>'
+  };
+  return '<svg class="scene" viewBox="0 0 200 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + sun + (shapes[type] || shapes.m) + '</svg>';
+}
+const heartSVG = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8 3 4 6.9 4c2.2 0 3.6 1.2 5.1 3 1.5-1.8 2.9-3 5.1-3C21 4 23.1 8 21.6 11.6 19.5 16.4 12 21 12 21z"/></svg>';
+const gradVars = (p) => `--g1:${p.g[0]};--g2:${p.g[1]}`;
+const isFav = (id) => state.favs.includes(id);
+
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove("show"), 1600);
+}
+
+/* =========================================================
+   [5] 화면 그리기 함수
+   ========================================================= */
+
+/* STEP 1: 대륙 카드 → 누르면 그 대륙의 나라(지역별) 펼치기 */
+function renderCountries(){
+  const cur = getCountry(state.country);
+  const placeCount = (cid) => PLACES.filter(p => p.c === cid).length;
+  $("continents").innerHTML = CONTINENTS.map(ct => {
+    const n = ct.regions.reduce((a, r) => a + r.countries.length, 0);
+    return `
+    <button class="continent ${ct.id === state.continent ? "on" : ""} ${ct.id === cur.cont ? "has" : ""}" data-cont="${ct.id}" type="button" aria-expanded="${ct.id === state.continent}">
+      <span class="em">${ct.em}</span>
+      <div class="nm">${ct.name}</div>
+      <div class="ct">나라 ${n}곳</div>
+    </button>`;
+  }).join("");
+  $("nowCountry").textContent = `선택: ${cur.em} ${cur.name}`;
+
+  const ct = getContinent(state.continent);
+  if (!ct) { $("countries").innerHTML = ""; return; }
+  const n = ct.regions.reduce((a, r) => a + r.countries.length, 0);
+  const showRegion = ct.regions.length > 1;
+  $("countries").innerHTML = `
+    <div class="cp-head">
+      <div><b>${ct.em} ${ct.name}</b><small>나라 ${n}곳</small></div>
+      <button class="cp-close" data-act="fold" type="button">접기 ▲</button>
+    </div>
+    ${ct.regions.map(r => `
+      <div class="region">
+        ${showRegion ? `<div class="region-nm">${r.name}</div>` : ""}
+        <div class="countries">${r.countries.map(getCountry).map(c => `
+          <button class="country ${c.id === state.country ? "on" : ""}" data-country="${c.id}" type="button">
+            <span class="em">${c.em}</span>
+            <div class="nm">${c.name}</div>
+            <div class="ct">명소 ${placeCount(c.id)}곳</div>
+          </button>`).join("")}</div>
+      </div>`).join("")}
+    ${ct.id !== cur.cont ? `<p class="cp-hint">나라를 누르면 도시와 명소가 바뀌어요</p>` : ""}`;
+}
+
+/* 히어로 숫자 (데이터에서 자동 계산) */
+function renderStats(){
+  const cities = COUNTRIES.reduce((a, c) => a + c.cities.length, 0);
+  $("stats").textContent = `🌏 ${CONTINENTS.length}개 대륙 · ${COUNTRIES.length}개 나라 · ${cities}개 도시 · ${PLACES.length}곳 명소`;
+}
+
+/* STEP 2: 도시 칩 + 도시 소개 */
+function renderCities(){
+  const c = getCountry(state.country);
+  const count = (cityId) => PLACES.filter(p => p.c === c.id && (cityId === "all" || p.city === cityId)).length;
+  let html = `<button class="chip ${state.city === "all" ? "on" : ""}" data-city="all" type="button">전체<small>${count("all")}</small></button>`;
+  c.cities.forEach(t => {
+    html += `<button class="chip ${state.city === t.id ? "on" : ""}" data-city="${t.id}" type="button">${t.em} ${t.name}<small>${count(t.id)}</small></button>`;
+  });
+  $("cities").innerHTML = html;
+  $("cityCount").textContent = `${c.name}의 도시 ${c.cities.length}곳`;
+
+  if (state.city === "all") {
+    $("cityInfo").innerHTML = `<div class="ic">${c.em}</div><div><b>${c.name} 전체</b><span class="en">${c.en}</span>
+      <p>${c.cities.map(t => t.name).join(" · ")} — 도시를 고르면 그 지역 명소만 볼 수 있어요.</p></div>`;
+  } else {
+    const t = getCity(c.id, state.city);
+    $("cityInfo").innerHTML = `<div class="ic">${t.em}</div><div><b>${t.name}</b><span class="en">${t.en}</span><p>${t.desc}</p></div>`;
+  }
+}
+
+/* STEP 3: 취향 태그 */
+function renderTags(){
+  $("tags").innerHTML = TAGS.map(t =>
+    `<button class="tag-btn ${state.tags.includes(t.id) ? "on" : ""}" data-tag="${t.id}" type="button">${t.em} ${t.id}</button>`
+  ).join("");
+  $("tagReset").style.visibility = state.tags.length ? "visible" : "hidden";
+  $("scope").classList.toggle("show", state.tags.length > 0 && !state.query);
+  document.querySelectorAll("#scope button").forEach(b => b.classList.toggle("on", b.dataset.scope === state.scope));
+}
+
+/* 지금 조건에 맞는 관광지 목록 만들기 (검색 → 나라/도시 → 취향 순서로 거르기) */
+function getList(){
+  let list = PLACES.slice();
+  if (state.query) {
+    const q = norm(state.query);
+    // 이름·나라·도시에서 찾으면 3점, 태그 2점, 설명 속 단어 1점 → 점수 높은 순
+    list = list.map(p => {
+      const c = getCountry(p.c), t = getCity(p.c, p.city);
+      const has = (arr) => norm(arr.join(" ")).includes(q);
+      let score = 0;
+      const ct = getContinent(c.cont) || {};
+      if (has([p.name, p.en, c.name, c.en, t.name, t.en])) score = 3;
+      else if (has([ct.name || "", ct.en || "", c.region || ""])) score = 2;
+      else if (has(p.tags)) score = 2;
+      else if (has([p.sum, p.loc, p.feat.join(" ")])) score = 1;
+      return { p, score };
+    }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).map(x => x.p);
+  } else if (!(state.tags.length && state.scope === "world")) {
+    list = list.filter(p => p.c === state.country && (state.city === "all" || p.city === state.city));
+  }
+  if (state.tags.length) {
+    list = list
+      .map(p => ({ p, m: p.tags.filter(t => state.tags.includes(t)).length }))
+      .filter(x => x.m > 0)
+      .sort((a, b) => b.m - a.m)          // 취향이 많이 겹칠수록 위로
+      .map(x => x.p);
+  }
+  return list;
+}
+
+/* 한국에서 가려면 — 지금 고른 나라의 입국 조건·할 일·챙길 것 */
+function renderPrep(){
+  const box = $("prep");
+  const c = getCountry(state.country), pr = PREP[c.id];
+  if (!pr || state.query || (state.tags.length && state.scope === "world")) { box.innerHTML = ""; return; }
+  const li = (arr) => arr.map(x => `<li>${esc(x)}</li>`).join("");
+  const warn = /비자 필요|필요\)|eTA\) 필요/.test(pr.visa);
+  const fl = FLIGHTS[c.id], gd = GUIDE[c.id];
+  const flyBadge = fl ? `<span class="fly ${fl.direct ? "" : "no"}">${fl.direct ? "✈️ 직항 " + fl.routes[0][1].replace("약 ", "") : "🔁 경유만 있어요"}</span>` : "";
+  const pusBadge = PUS_FLIGHTS[c.id] ? `<span class="fly pus">🛫 김해 출발 가능</span>` : "";
+  const pus = PUS_FLIGHTS[c.id];
+  const routeHTML = (from, list) => list.map(([to, tm]) => `<div class="fly-route"><span>${from}</span><span class="arr">→</span><span class="to">${esc(to)}</span><span class="tm">${esc(tm)}</span></div>`).join("");
+  const flyBox = fl ? `
+      <div class="prep-fly"><h4>✈️ 한국에서 가는 항공편</h4>
+        <div class="fly-row"><div class="fly-from">인천 출발 <em class="${fl.direct ? "" : "no"}">${fl.direct ? "직항 있음" : "직항 없음"}</em></div>
+          <div class="fly-routes">${routeHTML("인천", fl.routes)}</div></div>
+        <div class="fly-row"><div class="fly-from">김해(부산) 출발 <em class="${pus ? "" : "no"}">${pus ? "직항 있음" : "직항 없음"}</em></div>
+          ${pus ? `<div class="fly-routes">${routeHTML("김해", pus)}</div>`
+                : `<p class="fly-none">김해공항에서 바로 가는 항공편이 없어요. 인천으로 가서 출발하거나 일본·동남아 등에서 갈아타야 해요.</p>`}</div>
+        ${fl.note ? `<p class="fly-note">💡 ${esc(fl.note)}</p>` : ""}
+      </div>` : "";
+  box.innerHTML = `
+    <summary><div><b>✈️ 한국에서 ${c.name} 가려면</b><span class="visa ${warn ? "warn" : ""}">${esc(pr.visa)}</span>${flyBadge}${pusBadge}</div><span class="tg">${box.open ? "접기" : "펼치기"}</span></summary>
+    <div class="prep-body">${flyBox}
+      <div class="prep-col"><h4>🛂 출발 전에 할 일</h4><ul>${li(["여권 유효기간이 6개월 이상 남았는지 확인해요"].concat(pr.todo))}</ul></div>
+      <div class="prep-col"><h4>🔌 전기 · 돈</h4><ul>${li([pr.plug, pr.money])}</ul></div>
+      <div class="prep-col"><h4>🎒 꼭 챙길 것</h4><ul>${li(pr.pack.concat("여행자 보험 · 해외 결제 카드"))}</ul></div>
+      ${gd ? `
+      <div class="prep-col"><h4>📄 챙길 서류</h4><ul>${li(gd.docs)}</ul></div>
+      <div class="prep-col law"><h4>⚖️ 꼭 지킬 규칙</h4><ul>${li(gd.law)}</ul></div>
+      <div class="prep-col"><h4>🙏 문화 · 매너</h4><ul>${li(gd.culture)}</ul></div>
+      <div class="prep-col"><h4>🍽 식당 · 팁</h4><ul>${li(gd.eat)}</ul></div>
+      <div class="prep-col back"><h4>🧳 한국 돌아올 때</h4><p>${esc(GUIDE_BACK)}</p></div>` : ""}
+    </div>
+    <p class="prep-note">${PREP_DATE} 기준 한국 일반여권, 관광 목적 안내예요. 비행시간은 직항 기준 대략적인 시간이고 항공사·계절에 따라 달라요. 김해공항 노선은 2026년 겨울 시즌(~2027년 3월) 정기편 기준이에요. 규칙·매너는 외교부 해외안전여행과 각국 공식 안내, 여행 가이드를 함께 참고해 정리했어요. 입국 조건은 자주 바뀌니 출발 전에 외교부 해외안전여행(0404.go.kr)과 대사관 안내를 꼭 다시 확인하세요.</p>`;
+}
+
+/* 관광지 사진 카드 하나 */
+/* 구글 지도 — 영어 이름 + 도시로 찾으면 그 명소의 위치·사진·후기가 바로 열려요 */
+function mapQuery(p){ return `${p.en}, ${getCity(p.c, p.city).en}`; }
+function mapURL(p){ return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(mapQuery(p)); }
+function mapEmbed(p){ return "https://maps.google.com/maps?hl=ko&z=15&output=embed&q=" + encodeURIComponent(mapQuery(p)); }
+
+function cardHTML(p, i){
+  const c = getCountry(p.c), t = getCity(p.c, p.city);
+  const m = state.tags.length ? p.tags.filter(x => state.tags.includes(x)).length : 0;
+  return `
+  <article class="card" data-id="${p.id}" style="--i:${i}" tabindex="0" aria-label="${esc(p.name)} 상세 보기">
+    <div class="photo" style="${gradVars(p)}">
+      ${sceneSVG(p.sc)}
+      <span class="big">${p.em}</span>
+      ${m ? `<span class="match">취향 ${m}개 일치</span>` : ""}
+      <button class="heart ${isFav(p.id) ? "on" : ""}" data-fav="${p.id}" type="button" aria-label="찜하기">${heartSVG}</button>
+      <span class="where">📍 ${c.name} · ${t.name}</span>
+    </div>
+    <div class="card-body">
+      <h3>${esc(p.name)}</h3>
+      <div class="en">${esc(p.en)}</div>
+      <p class="sum">${esc(p.sum)}</p>
+      <div class="mini-tags">${p.tags.map(x => `<span>${tagEmoji(x)} ${x}</span>`).join("")}</div>
+      <a class="map-link" href="${mapURL(p)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} 구글 지도에서 보기">🗺️ 구글 지도 · 후기 보기</a>
+    </div>
+  </article>`;
+}
+
+/* 추천 관광지 목록 */
+function renderResults(){
+  const c = getCountry(state.country);
+  const list = getList();
+  let crumb, title;
+  if (state.query) {
+    crumb = "검색 결과";
+    title = `‘${esc(state.query)}’ 검색 결과`;
+  } else if (state.tags.length && state.scope === "world") {
+    crumb = "전 세계 · 취향 추천";
+    title = `${state.tags.join("·")} 취향 추천`;
+  } else {
+    const cityName = state.city === "all" ? "전체" : getCity(c.id, state.city).name;
+    crumb = `${getContinent(c.cont).name} › ${c.name} › ${cityName}${state.tags.length ? " › 취향: " + state.tags.join("·") : ""}`;
+    title = `${state.city === "all" ? c.name : cityName} 추천 관광지`;
+  }
+  $("crumb").textContent = crumb;
+  renderPrep();
+  $("resultTitle").innerHTML = `${title} <span class="cnt">${list.length}</span>`;
+
+  if (!list.length) {
+    $("grid").innerHTML = `<div class="empty"><div class="e">🧭</div><b>조건에 맞는 관광지가 없어요</b>
+      <p>${state.query ? "다른 검색어를 입력하거나 취향 필터를 바꿔 보세요." : "다른 도시를 고르거나 전 세계에서 찾아보세요."}</p>
+      <div class="btns">
+        ${state.tags.length && state.scope !== "world" && !state.query ? `<button class="btn primary" data-act="world" type="button">🌏 전 세계에서 찾기</button>` : ""}
+        ${state.tags.length ? `<button class="btn ghost" data-act="untag" type="button">취향 필터 해제</button>` : ""}
+        ${state.query ? `<button class="btn ghost" data-act="unquery" type="button">검색어 지우기</button>` : ""}
+      </div></div>`;
+    return;
+  }
+  $("grid").innerHTML = list.map(cardHTML).join("");
+}
+
+function renderFavCount(){ $("favCount").textContent = state.favs.length; }
+
+/* 전체 다시 그리기 */
+function render(){
+  renderStats(); renderCountries(); renderCities(); renderTags(); renderResults(); renderFavCount();
+}
+
+/* =========================================================
+   [6] 상세 정보 화면 (위치 · 특징 · 추천 시간 · 팁)
+   ========================================================= */
+function openDetail(id){
+  const p = getPlace(id); if (!p) return;
+  const c = getCountry(p.c), t = getCity(p.c, p.city);
+  state.openId = id;
+  // 같은 도시 → 같은 나라 순서로 다른 명소 4곳 추천
+  const others = PLACES.filter(x => x.id !== id && x.city === p.city)
+    .concat(PLACES.filter(x => x.c === p.c && x.city !== p.city)).slice(0, 4);
+
+  $("sheetBody").innerHTML = `
+    <div class="d-photo" style="${gradVars(p)}">
+      ${sceneSVG(p.sc)}
+      <button class="round close" data-act="close" type="button" aria-label="닫기">✕</button>
+      <button class="heart ${isFav(p.id) ? "on" : ""}" data-fav="${p.id}" type="button" aria-label="찜하기">${heartSVG}</button>
+      <span class="big">${p.em}</span>
+      <span class="where">📍 ${c.name} · ${t.name}</span>
+    </div>
+    <div class="d-body">
+      <h2>${esc(p.name)}</h2>
+      <div class="en">${esc(p.en)}</div>
+      <div class="d-tags">${p.tags.map(x => `<span>${tagEmoji(x)} ${x}</span>`).join("")}</div>
+      <p class="d-sum">${esc(p.sum)}</p>
+
+      <div class="box">
+        <h4>📍 위치</h4>
+        <div class="loc-line">${getContinent(c.cont).name} <span class="arr">›</span> ${c.em} ${c.name} <span class="arr">›</span> ${t.name} <span class="arr">›</span> ${esc(p.name)}</div>
+        <p class="loc-desc">${esc(p.loc)}</p>
+        <iframe class="d-map" src="${mapEmbed(p)}" title="${esc(p.name)} 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="btn primary map-btn" href="${mapURL(p)}" target="_blank" rel="noopener">🗺️ 구글 지도에서 위치 · 후기 보기</a>
+      </div>
+
+      <div class="box">
+        <h4>✨ 이런 점이 특별해요</h4>
+        <ul class="feat">${p.feat.map((f, i) => `<li><span class="no">${i + 1}</span><span>${esc(f)}</span></li>`).join("")}</ul>
+      </div>
+
+      <div class="two">
+        <div class="box"><h4>⏰ 추천 시간대</h4><p>${esc(p.time)}</p></div>
+        <div class="box"><h4>💡 여행 팁</h4><p>${esc(p.tip)}</p></div>
+      </div>
+
+      <div class="more">
+        <h4>${t.name} · ${c.name}의 다른 명소</h4>
+        <div class="more-row">${others.map(o => `
+          <button class="mini" data-open="${o.id}" type="button" style="${gradVars(o)}">
+            <div class="ph">${o.em}</div><b>${esc(o.name)}</b><small>${getCity(o.c, o.city).name}</small>
+          </button>`).join("")}</div>
+      </div>
+    </div>
+    <div class="d-actions">
+      <button class="btn ghost" data-act="close" type="button">닫기</button>
+      <button class="btn primary save ${isFav(p.id) ? "on" : ""}" data-fav="${p.id}" type="button">${isFav(p.id) ? "♥ 찜 완료" : "♡ 찜하기"}</button>
+    </div>`;
+  $("sheet").querySelector(".scroll").scrollTop = 0;
+  $("favSheet").classList.remove("show");
+  $("sheet").classList.add("show");
+  $("dim").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closeSheets(){
+  $("sheet").classList.remove("show");
+  $("favSheet").classList.remove("show");
+  $("dim").classList.remove("show");
+  document.body.style.overflow = "";
+  state.openId = null;
+}
+
+/* 찜 목록 화면 */
+function renderFavSheet(){
+  const items = state.favs.map(getPlace).filter(Boolean);
+  $("favBody").innerHTML = `
+    <div class="fav-list">
+      <h3>♥ 내가 찜한 여행지</h3>
+      <p class="s">${items.length ? `${items.length}곳을 저장했어요. 눌러서 상세 정보를 다시 볼 수 있어요.` : "아직 찜한 곳이 없어요. 카드의 하트를 눌러 저장해 보세요."}</p>
+      ${items.map(p => `
+        <div class="fav-item" data-open="${p.id}">
+          <div class="ph" style="${gradVars(p)}">${p.em}</div>
+          <div class="t"><b>${esc(p.name)}</b><small>📍 ${getCountry(p.c).name} · ${getCity(p.c, p.city).name}</small></div>
+          <button class="rm" data-unfav="${p.id}" type="button" aria-label="찜 해제">✕</button>
+        </div>`).join("")}
+      <button class="btn ghost" data-act="close" type="button" style="width:100%;margin-top:8px;height:48px">닫기</button>
+    </div>`;
+}
+function openFavs(){
+  renderFavSheet();
+  $("sheet").classList.remove("show");
+  $("favSheet").classList.add("show");
+  $("dim").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+/* 찜하기 / 해제 */
+function toggleFav(id){
+  const p = getPlace(id);
+  if (isFav(id)) { state.favs = state.favs.filter(x => x !== id); toast("찜 목록에서 뺐어요"); }
+  else { state.favs.push(id); toast(`♥ ‘${p.name}’ 찜!`); }
+  save("tp_favs", state.favs);
+  renderFavCount();
+  renderResults();
+  if (state.openId === id) openDetail(id);      // 상세 화면 하트도 새로고침
+  if ($("favSheet").classList.contains("show")) renderFavSheet();
+  document.querySelectorAll(`[data-fav="${id}"].heart`).forEach(h => h.classList.add("pop"));
+}
+
+/* 결과 목록으로 부드럽게 이동 */
+function goTo(el){
+  if (window.innerWidth >= 1080) el = $("results");
+  const y = el.getBoundingClientRect().top + window.scrollY - 70;
+  window.scrollTo({ top: y, behavior: "smooth" });
+}
+
+/* =========================================================
+   [7] 이벤트 연결
+   ========================================================= */
+// 나라 선택 → 도시 '전체'로 초기화
+// 대륙 선택 → 그 대륙의 나라 펼치기 (같은 대륙을 다시 누르면 접기)
+$("continents").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-cont]"); if (!b) return;
+  state.continent = state.continent === b.dataset.cont ? null : b.dataset.cont;
+  renderCountries();
+});
+$("countries").addEventListener("click", (e) => {
+  if (e.target.closest('[data-act="fold"]')) { state.continent = null; renderCountries(); return; }
+  const b = e.target.closest("[data-country]"); if (!b) return;
+  state.country = b.dataset.country; state.city = "all"; state.scope = "country";
+  save("tp_country", state.country);
+  render(); goTo($("secCity"));
+});
+
+// 도시 선택
+$("cities").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-city]"); if (!b) return;
+  state.city = b.dataset.city;
+  if (state.scope === "world") state.scope = "country";
+  render();
+});
+
+// 취향 태그 (여러 개 선택 가능)
+$("tags").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-tag]"); if (!b) return;
+  const t = b.dataset.tag;
+  state.tags = state.tags.includes(t) ? state.tags.filter(x => x !== t) : state.tags.concat(t);
+  if (!state.tags.length) state.scope = "country";
+  renderTags(); renderResults();
+});
+$("tagReset").addEventListener("click", () => { state.tags = []; state.scope = "country"; renderTags(); renderResults(); });
+$("scope").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-scope]"); if (!b) return;
+  state.scope = b.dataset.scope; renderTags(); renderResults();
+});
+
+// 검색
+$("q").addEventListener("input", (e) => {
+  state.query = e.target.value.trim();
+  $("qClear").classList.toggle("show", !!e.target.value);
+  renderTags(); renderResults();
+});
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.target.blur(); goTo($("results")); } });
+$("qClear").addEventListener("click", (e) => {
+  e.preventDefault();
+  $("q").value = ""; state.query = ""; $("qClear").classList.remove("show");
+  renderTags(); renderResults();
+});
+$("quick").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-q]"); if (!b) return;
+  $("q").value = b.dataset.q; state.query = b.dataset.q; $("qClear").classList.add("show");
+  renderTags(); renderResults(); goTo($("results"));
+});
+
+// 카드 목록: 하트 / 카드 클릭 / 빈 화면 버튼
+$("grid").addEventListener("click", (e) => {
+  const fav = e.target.closest("[data-fav]");
+  if (fav) { e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
+  const act = e.target.closest("[data-act]");
+  if (act) {
+    if (act.dataset.act === "world") state.scope = "world";
+    if (act.dataset.act === "untag") { state.tags = []; state.scope = "country"; }
+    if (act.dataset.act === "unquery") { $("q").value = ""; state.query = ""; $("qClear").classList.remove("show"); }
+    renderTags(); renderResults(); return;
+  }
+  if (e.target.closest(".map-link")) return;
+  const card = e.target.closest(".card");
+  if (card) openDetail(card.dataset.id);
+});
+$("grid").addEventListener("keydown", (e) => {
+  const card = e.target.closest(".card");
+  if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDetail(card.dataset.id); }
+});
+
+// 상세 · 찜 시트 안의 버튼들
+[$("sheet"), $("favSheet")].forEach(sh => sh.addEventListener("click", (e) => {
+  const unfav = e.target.closest("[data-unfav]");
+  if (unfav) { e.stopPropagation(); toggleFav(unfav.dataset.unfav); return; }
+  const fav = e.target.closest("[data-fav]");
+  if (fav) { toggleFav(fav.dataset.fav); return; }
+  const op = e.target.closest("[data-open]");
+  if (op) { openDetail(op.dataset.open); return; }
+  if (e.target.closest('[data-act="close"]')) closeSheets();
+}));
+$("dim").addEventListener("click", closeSheets);
+$("prep").addEventListener("toggle", () => { const t = $("prep").querySelector(".tg"); if (t) t.textContent = $("prep").open ? "접기" : "펼치기"; });
+$("favOpen").addEventListener("click", openFavs);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeSheets(); });
+
+/* =========================================================
+   [8] 시작 — 저장된 찜 목록 · 마지막 나라 불러오기
+   ========================================================= */
+state.favs = load("tp_favs", []).filter(id => getPlace(id));
+const lastCountry = load("tp_country", "jp");
+if (getCountry(lastCountry)) state.country = lastCountry;
+state.continent = getCountry(state.country).cont;
+render();
+</script>
+</body>
+</html>

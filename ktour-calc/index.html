@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>K-Tour Easy Calc</title>
+<style>
+:root{
+  --blue:#7ab8f5; --blue-d:#3d8fe0; --blue-l:#eaf4ff; --blue-xl:#f5faff;
+  --ink:#1f2d3d; --sub:#6b7c93; --red:#e5384f; --line:#dbe8f6; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",Roboto,sans-serif;background:#d9e9fa;color:var(--ink);display:flex;justify-content:center}
+#app{width:100%;max-width:480px;min-height:100vh;background:var(--blue-xl);position:relative;overflow-x:hidden;box-shadow:0 0 30px rgba(61,143,224,.15)}
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex;flex-direction:column}
+
+/* language bar */
+.langbar{position:relative;width:100%}
+.langbar::before{content:"🌐";position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none}
+.langbar::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2.5px solid var(--blue-d);border-bottom:2.5px solid var(--blue-d);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.langbar select{width:100%;appearance:none;-webkit-appearance:none;border:2px solid rgba(255,255,255,.9);background:var(--white);color:var(--blue-d);font-size:15px;font-weight:700;padding:11px 40px 11px 42px;border-radius:16px;outline:none;cursor:pointer;box-shadow:0 2px 8px rgba(61,143,224,.18);font-family:inherit}
+.langbar select:focus{border-color:var(--blue-d)}
+
+/* start */
+#start{background:linear-gradient(170deg,#cfe6fd 0%,#eaf4ff 55%,#fff 100%);padding:16px 24px 36px;align-items:center;text-align:center}
+#start .langbar{width:100%;margin-bottom:auto}
+#start .center{margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center;padding-top:20px}
+.logo{width:96px;height:96px;border-radius:30px;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:48px;box-shadow:0 10px 28px rgba(61,143,224,.25);margin-bottom:22px}
+#start h1{font-size:30px;color:var(--blue-d);letter-spacing:-.5px}
+#start .ko{font-size:15px;color:var(--sub);margin-top:4px}
+#start .desc{margin:22px 0 8px;font-size:15px;line-height:1.7;color:var(--ink)}
+.feat{width:100%;margin:18px 0 28px;display:grid;gap:10px}
+.feat div{background:var(--white);border-radius:18px;padding:13px 16px;text-align:left;font-size:14px;box-shadow:0 3px 12px rgba(61,143,224,.1);display:flex;gap:12px;align-items:center}
+.feat span.ic{font-size:24px}
+.feat b{display:block;font-size:14px}
+.feat small{color:var(--sub);font-size:12px}
+.btn{border:none;cursor:pointer;font-weight:700;border-radius:18px;font-size:17px;padding:16px 22px;background:var(--blue-d);color:#fff;width:100%;box-shadow:0 6px 16px rgba(61,143,224,.35);transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--blue-l);color:var(--blue-d);box-shadow:none}
+.foot{margin-top:18px;font-size:11px;color:var(--sub)}
+
+/* main */
+header{background:var(--blue);color:#fff;padding:16px 20px 14px;border-radius:0 0 26px 26px}
+header .hr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+header h2{font-size:19px}
+header small{display:block;font-size:11px;opacity:.9;margin-top:2px}
+.home{background:rgba(255,255,255,.3);border:none;color:#fff;border-radius:14px;padding:8px 12px;font-size:13px;cursor:pointer}
+.tabs{display:flex;gap:6px;margin:14px 16px 0;background:var(--blue-l);padding:5px;border-radius:18px}
+.tab{flex:1;border:none;background:transparent;padding:10px 4px;border-radius:14px;font-size:12px;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.3}
+.tab .e{display:block;font-size:18px}
+.tab.active{background:var(--white);color:var(--blue-d);box-shadow:0 2px 8px rgba(61,143,224,.2)}
+.panel{display:none;padding:16px 16px 4px}
+.panel.active{display:block}
+.card{background:var(--white);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(61,143,224,.1)}
+.card h3{font-size:15px;margin-bottom:4px}
+.card p.hint{font-size:12px;color:var(--sub);margin-bottom:12px;line-height:1.5}
+label{font-size:12px;color:var(--sub);font-weight:600;display:block;margin-bottom:6px}
+.inwrap{position:relative}
+input[type=text]{width:100%;font-size:24px;font-weight:700;padding:14px 56px 14px 16px;border:2px solid var(--line);border-radius:16px;outline:none;color:var(--ink);background:var(--blue-xl)}
+input[type=text]:focus{border-color:var(--blue)}
+.unit{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--blue-d)}
+.chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--white);border-radius:20px;padding:7px 12px;font-size:12px;color:var(--sub);cursor:pointer}
+.chip:active{background:var(--blue-l)}
+.cur{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px}
+.cur button{border:2px solid var(--line);background:var(--white);border-radius:16px;padding:9px 2px;font-weight:700;font-size:13px;cursor:pointer;color:var(--sub);line-height:1.25}
+.cur button .fl{display:block;font-size:20px;margin-bottom:1px}
+.cur button small{display:block;font-size:9.5px;font-weight:500;margin-top:3px;word-break:keep-all}
+.cur button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.result{background:linear-gradient(160deg,#eaf4ff,#fff);border:2px solid var(--blue);border-radius:22px;padding:18px;margin-bottom:14px;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.result .tt{font-size:12px;color:var(--sub);font-weight:600}
+.result .big{font-size:34px;font-weight:800;color:var(--blue-d);margin:4px 0 2px;word-break:break-all}
+.result .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-top:1px dashed var(--line);margin-top:8px}
+.bar{height:12px;background:var(--blue-l);border-radius:8px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:8px;transition:width .4s}
+.bar i.over{background:var(--red)}
+.badge{display:inline-block;background:var(--red);color:#fff;font-weight:800;border-radius:30px;padding:8px 18px;font-size:22px;box-shadow:0 5px 14px rgba(229,56,79,.35)}
+.badge-s{display:inline-block;background:var(--red);color:#fff;font-weight:700;border-radius:20px;padding:4px 12px;font-size:13px}
+.warn{background:#fff3f4;border:2px solid #f7b9c1;color:var(--red);border-radius:18px;padding:16px;font-size:14px;line-height:1.6;font-weight:600;margin-bottom:14px}
+.table{width:100%;border-collapse:collapse;font-size:12px}
+.table th,.table td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line)}
+.table th:first-child,.table td:first-child{text-align:left}
+.table th{color:var(--sub);font-weight:600}
+.table tr.hit{background:#fff0f2;color:var(--red);font-weight:800}
+details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--blue-d);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:10px}
+
+/* save area */
+.savebox{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.cat{border:1.5px solid var(--line);background:var(--white);border-radius:18px;padding:6px 10px;font-size:12px;color:var(--sub);cursor:pointer}
+.cat.active{background:var(--blue-l);border-color:var(--blue);color:var(--blue-d);font-weight:700}
+.btn.save{font-size:15px;padding:13px}
+
+/* phrases */
+.phr{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:none;background:var(--white);border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:0 3px 12px rgba(61,143,224,.1);cursor:pointer}
+.phr:active{transform:scale(.98);background:var(--blue-l)}
+.phr .n{width:30px;height:30px;border-radius:50%;background:var(--blue-l);color:var(--blue-d);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.phr .k{font-weight:700;font-size:16px}
+.phr .s{font-size:12px;color:var(--sub);margin-top:2px}
+.phr .z{margin-left:auto;font-size:18px;color:var(--blue)}
+.phr .pl{margin-left:auto;border:none;background:var(--blue-l);color:var(--blue-d);width:38px;height:38px;border-radius:50%;font-size:17px;cursor:pointer;flex-shrink:0}
+.phr .pl:active{background:var(--blue);color:#fff}
+.phr .pl + .z{margin-left:0}
+.pcats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pc{border:2px solid var(--line);background:var(--white);border-radius:16px;padding:11px 6px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.25;font-family:inherit}
+.pc span{font-size:17px}
+.pc.active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(61,143,224,.3)}
+
+/* spending */
+#spend{margin:6px 16px 0;padding-bottom:30px}
+.sp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sp-head h3{font-size:15px}
+.sp-date{font-size:11px;color:var(--sub);margin-top:2px}
+.sp-total{background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;border-radius:20px;padding:16px;margin:12px 0}
+.sp-total .l{font-size:12px;opacity:.9}
+.sp-total .v{font-size:30px;font-weight:800;margin-top:2px}
+.sp-total .f{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sp-total .f span{background:rgba(255,255,255,.25);border-radius:14px;padding:4px 10px;font-size:12px}
+.sp-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.sp-item:last-child{border-bottom:none}
+.sp-ic{width:40px;height:40px;border-radius:14px;background:var(--blue-l);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.sp-mid{flex:1;min-width:0}
+.sp-mid b{display:block;font-size:14px}
+.sp-mid small{display:block;font-size:11px;color:var(--sub);margin-top:2px;line-height:1.4}
+.sp-amt{font-weight:800;font-size:15px;white-space:nowrap}
+.sp-del{border:none;background:var(--blue-l);color:var(--sub);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;flex-shrink:0}
+.sp-empty{text-align:center;color:var(--sub);font-size:13px;padding:18px 0;line-height:1.6}
+.sp-prev{font-size:11px;color:var(--sub);margin-top:10px;text-align:center}
+.link{border:none;background:none;color:var(--red);font-size:12px;font-weight:700;cursor:pointer;padding:4px 0}
+.note{font-size:11px;color:var(--sub);text-align:center;line-height:1.6;padding:6px 16px 14px}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:24px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:90%;text-align:center}
+#toast.show{opacity:.95;transform:translate(-50%,0)}
+
+/* fullscreen card */
+#modal{position:fixed;inset:0;z-index:50;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;max-width:480px;margin:0 auto}
+#modal.show{display:flex}
+#modal .top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px}
+#modal .cnt{font-size:13px;color:var(--sub);font-weight:700}
+#modal .x{border:none;background:var(--blue-l);color:var(--blue-d);font-size:20px;width:42px;height:42px;border-radius:50%;cursor:pointer;font-weight:800}
+#modal{padding:110px 20px 96px}
+#mBody{width:100%;max-height:100%;overflow-y:auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+#modal .ko-big{font-size:40px;font-weight:900;text-align:center;line-height:1.3;color:var(--ink);word-break:keep-all}
+#modal .tr{margin-top:18px;text-align:center;font-size:20px;color:var(--blue-d);font-weight:700;line-height:1.4}
+#modal .tr2{margin-top:8px;text-align:center;font-size:15px;color:var(--sub);line-height:1.4}
+#mAudio{display:flex;flex-direction:column;align-items:center;margin-top:18px}
+.playbtn{width:76px;height:76px;border-radius:50%;border:none;background:var(--blue-d);color:#fff;font-size:32px;cursor:pointer;box-shadow:0 8px 20px rgba(61,143,224,.4);transition:transform .1s}
+.playbtn:active{transform:scale(.92)}
+.playlbl{font-size:12px;color:var(--sub);font-weight:600;margin-top:6px}
+.tgs{display:flex;gap:8px;margin-top:10px}
+.tg{border:1.5px solid var(--line);background:var(--white);color:var(--sub);border-radius:18px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.tg.on{background:var(--blue-l);border-color:var(--blue);color:var(--blue-d);font-weight:700}
+#mHint{font-size:11px;color:var(--red);margin-top:10px;line-height:1.5;max-width:320px}
+#modal .nav{position:absolute;bottom:0;left:0;right:0;display:flex;gap:10px;padding:16px}
+#modal .nav button{flex:1;border:none;border-radius:16px;padding:15px;font-size:15px;font-weight:700;cursor:pointer;background:var(--blue-l);color:var(--blue-d)}
+#modal .nav button.p{background:var(--blue-d);color:#fff}
+#modal .tag{position:absolute;top:70px;font-size:11px;color:var(--sub);background:var(--blue-xl);padding:5px 12px;border-radius:14px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- START SCREEN -->
+  <section id="start" class="screen active">
+    <div class="langbar"></div>
+    <div class="center">
+      <div class="logo">🧮</div>
+      <h1>K-Tour Easy Calc</h1>
+      <div class="ko" data-i18n="appSub"></div>
+      <p class="desc" data-i18n-html="startDesc"></p>
+      <div class="feat">
+        <div><span class="ic">💱</span><span><b data-i18n="f1t"></b><small data-i18n="f1s"></small></span></div>
+        <div><span class="ic">🧾</span><span><b data-i18n="f2t"></b><small data-i18n="f2s"></small></span></div>
+        <div><span class="ic">💬</span><span><b data-i18n="f3t"></b><small data-i18n="f3s"></small></span></div>
+        <div><span class="ic">💾</span><span><b data-i18n="f4t"></b><small data-i18n="f4s"></small></span></div>
+      </div>
+      <button class="btn" id="goBtn" data-i18n="startBtn"></button>
+      <div class="foot" data-i18n="foot"></div>
+    </div>
+  </section>
+
+  <!-- MAIN SCREEN -->
+  <section id="main" class="screen">
+    <header>
+      <div class="hr">
+        <div><h2>K-Tour Easy Calc</h2><small data-i18n="appSub"></small></div>
+        <button class="home" id="homeBtn" data-i18n="home"></button>
+      </div>
+      <div class="langbar"></div>
+    </header>
+    <div class="tabs">
+      <button class="tab active" data-tab="fx"><span class="e">💱</span><span data-i18n="tabFx"></span></button>
+      <button class="tab" data-tab="tax"><span class="e">🧾</span><span data-i18n="tabTax"></span></button>
+      <button class="tab" data-tab="talk"><span class="e">💬</span><span data-i18n="tabTalk"></span></button>
+    </div>
+
+    <!-- FX -->
+    <div class="panel active" id="p-fx">
+      <div class="card">
+        <h3 data-i18n="fxTitle"></h3>
+        <p class="hint" data-i18n-html="fxHint"></p>
+        <label for="fxIn" data-i18n="fxLabel"></label>
+        <div class="inwrap"><input type="text" id="fxIn" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">₩</span></div>
+        <div class="chips" data-target="fxIn">
+          <span class="chip" data-v="5000">5,000</span><span class="chip" data-v="12000">12,000</span><span class="chip" data-v="30000">30,000</span><span class="chip" data-v="100000">100,000</span>
+        </div>
+        <div class="cur" id="curBtns"></div>
+      </div>
+      <div id="fxOut"></div>
+    </div>
+
+    <!-- TAX -->
+    <div class="panel" id="p-tax">
+      <div class="card">
+        <h3 data-i18n="taxTitle"></h3>
+        <p class="hint" data-i18n-html="taxHint"></p>
+        <label for="taxIn" data-i18n="taxLabel"></label>
+        <div class="inwrap"><input type="text" id="taxIn" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">₩</span></div>
+        <div class="chips" data-target="taxIn">
+          <span class="chip" data-v="14000">14,000</span><span class="chip" data-v="45000">45,000</span><span class="chip" data-v="120000">120,000</span><span class="chip" data-v="350000">350,000</span><span class="chip" data-v="800000">800,000</span>
+        </div>
+      </div>
+      <div id="taxOut"></div>
+      <div class="card">
+        <details>
+          <summary data-i18n="tableSum"></summary>
+          <table class="table" id="taxTable"></table>
+        </details>
+      </div>
+      <p class="note" data-i18n="taxNote"></p>
+    </div>
+
+    <!-- TALK -->
+    <div class="panel" id="p-talk">
+      <div class="card" style="background:var(--blue-l);box-shadow:none">
+        <h3 data-i18n="talkTitle"></h3>
+        <p class="hint" style="margin:0" data-i18n="talkHint"></p>
+      </div>
+      <div class="pcats" id="pcats"></div>
+      <div id="phraseList"></div>
+    </div>
+
+    <!-- SPENDING (V2) -->
+    <div id="spend" class="card">
+      <div class="sp-head">
+        <div><h3 data-i18n="spTitle"></h3><div class="sp-date" id="spDate"></div></div>
+        <button class="link" id="clearBtn" data-i18n="spClear"></button>
+      </div>
+      <div class="sp-total">
+        <div class="l" data-i18n="spTotal"></div>
+        <div class="v" id="spSum">₩ 0</div>
+        <div class="f" id="spFx"></div>
+      </div>
+      <div id="spList"></div>
+      <div class="sp-prev" id="spPrev"></div>
+    </div>
+  </section>
+
+  <!-- FULLSCREEN CARD -->
+  <div id="modal" role="dialog" aria-modal="true">
+    <div class="top"><span class="cnt" id="mCnt"></span><button class="x" id="mClose" aria-label="close">✕</button></div>
+    <div class="tag" data-i18n="showStaff"></div>
+    <div id="mBody">
+      <div class="ko-big" id="mKo"></div>
+      <div id="mAudio">
+        <button class="playbtn" id="mPlay" aria-label="play">🔊</button>
+        <div class="playlbl" data-i18n="play"></div>
+        <div class="tgs">
+          <button class="tg" id="tgSlow">🐢 <span data-i18n="slowT"></span></button>
+          <button class="tg" id="tgAuto">🔁 <span data-i18n="autoT"></span></button>
+        </div>
+      </div>
+      <div id="mHint"></div>
+      <div id="mTr"></div>
+    </div>
+    <div class="nav"><button id="mPrev" data-i18n="prev"></button><button class="p" id="mNext" data-i18n="next"></button></div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script>
+/* ===================== i18n ===================== */
+const I18N = {
+  ko:{
+    appSub:'한국 여행 계산기',
+    startDesc:'원화를 내 통화로 환산하고 <b>사후면세 환급액</b>을 계산하며,<br>점원에게 보여줄 필수 한국어 카드를 제공합니다.',
+    f1t:'환율 · 예산 계산', f1s:'USD · VND · JPY',
+    f2t:'택스리펀드 계산', f2s:'15,000원 이상 | 환급액 자동 계산',
+    f3t:'필수 한국어 카드', f3s:'한국어 · English · Tiếng Việt',
+    f4t:'지출 기록 저장', f4s:'새로고침해도 유지되는 오늘 지출 합계',
+    startBtn:'계산 시작하기', foot:'로그인 없음 · 서버 없음 · 100% 브라우저에서 작동',
+    home:'← 처음으로', tabFx:'환율 계산', tabTax:'택스리펀드', tabTalk:'필수 회화',
+    fxTitle:'원화 → 외화 환산',
+    fxHint:'원화 금액을 입력하고 통화를 선택하세요.<br>환산 금액과 1일 예산 대비 비율이 바로 표시됩니다.',
+    fxLabel:'금액 (KRW)',
+    rateUSD:'1$ = 1,380원', rateVND:'1,000₫ = 55원', rateJPY:'100¥ = 920원',
+    budgetUsed:'1일 예산 대비', remaining:'남은 예산', overBudget:'예산 초과',
+    budgetNote:'1일 권장 예산: 100,000원',
+    taxTitle:'사후면세 환급액 계산',
+    taxHint:'한 매장에서 결제한 총 구매 금액을 입력하세요<br>(15,000원 이상, 세금 포함).',
+    taxLabel:'구매 금액 (KRW)',
+    taxEst:'예상 환급금', purchase:'구매 금액', refund:'환급금', realCost:'실제 체감 결제 금액',
+    showAsk:'💬 점원에게 "텍스 리펀드 되나요?" 보여주기',
+    notEligible:'⚠️ 환급 불가',
+    notEligibleMsg:n=>`한 매장에서 15,000원 이상 구매해야 합니다.<br>(${n}원 부족)`,
+    tableSum:'📋 환급 기준표 (10개 구간) ▾', thRange:'구매 금액', thRefund:'환급액',
+    taxNote:'※ 학습·예상용 샘플 기준표입니다. 실제 환급액은 환급 대행사·수수료·매장에 따라 다를 수 있습니다.',
+    talkTitle:'👆 문장을 터치하세요', talkHint:'점원에게 바로 보여줄 수 있는 큰 글씨 카드로 열립니다.',
+    showStaff:'점원에게 보여주세요', prev:'← 이전', next:'다음 →',
+    save:'💾 오늘 지출에 저장', saveReal:'💾 실제 결제 금액 저장', catLabel:'분류',
+    saved:'저장되었습니다 ✅',
+    spTitle:'💾 오늘의 지출', spClear:'오늘 내역 비우기', spTotal:'오늘 쓴 총 지출',
+    spEmpty:'아직 저장된 지출이 없어요.<br>계산 후 “저장” 버튼을 눌러 기록해 보세요.',
+    spPrev:(n,s)=>`이전 날짜 기록 ${n}건 (합계 ₩ ${s}) 은 보관 중입니다.`,
+    confirmClear:'오늘 지출 내역을 모두 삭제할까요?', deleted:'삭제했습니다',
+    srcFx:'환율 계산', srcTax:'택스리펀드 후',
+    taxSub:(p,r)=>`구매 ₩${p} − 환급 ₩${r}`,
+    cats:{food:'식사',shop:'쇼핑',move:'교통',play:'관광',etc:'기타'}
+  },
+  en:{
+    appSub:'Korea Travel Calculator',
+    startDesc:'Convert KRW to your currency, estimate your <b>tax refund</b>,<br>and show shop staff key Korean phrases.',
+    f1t:'Currency & Budget', f1s:'USD · VND · JPY',
+    f2t:'Tax Refund Estimator', f2s:'₩15,000+ | Auto refund calculation',
+    f3t:'Korean Phrase Cards', f3s:'한국어 · English · Tiếng Việt',
+    f4t:'Spending Log', f4s:"Today's total, saved even after refresh",
+    startBtn:'Start Calculating', foot:'No login · No server · 100% in your browser',
+    home:'← Home', tabFx:'Exchange', tabTax:'Tax Refund', tabTalk:'Phrases',
+    fxTitle:'KRW → Foreign Currency',
+    fxHint:'Enter an amount in Korean Won and choose your currency.<br>You will see the converted amount and your daily budget ratio.',
+    fxLabel:'Amount (KRW)',
+    rateUSD:'$1 = ₩1,380', rateVND:'₫1,000 = ₩55', rateJPY:'¥100 = ₩920',
+    budgetUsed:'Daily budget used', remaining:'Remaining', overBudget:'Over budget',
+    budgetNote:'Recommended daily budget: ₩100,000',
+    taxTitle:'Tax Refund Estimator',
+    taxHint:'Enter your total purchase at ONE store<br>(min. ₩15,000, tax included).',
+    taxLabel:'Purchase (KRW)',
+    taxEst:'Estimated Tax Refund', purchase:'Purchase', refund:'Refund', realCost:'Real cost after refund',
+    showAsk:'💬 Show staff: "Can I get a tax refund?"',
+    notEligible:'⚠️ Not eligible for a refund',
+    notEligibleMsg:n=>`Minimum purchase is ₩15,000 per store.<br>(Short by ₩${n})`,
+    tableSum:'📋 Refund table (10 tiers) ▾', thRange:'Purchase', thRefund:'Refund',
+    taxNote:'※ Sample table for practice & estimation. Actual refund may differ by refund company, fees and store.',
+    talkTitle:'👆 Tap a phrase', talkHint:'It opens as a big card you can show to the staff.',
+    showStaff:'Show this to the staff', prev:'← Prev', next:'Next →',
+    save:"💾 Save to today's spending", saveReal:'💾 Save real cost', catLabel:'Category',
+    saved:'Saved ✅',
+    spTitle:"💾 Today's Spending", spClear:"Clear today's log", spTotal:'Total spent today',
+    spEmpty:'No spending saved yet.<br>Calculate, then tap “Save” to log it.',
+    spPrev:(n,s)=>`${n} earlier record(s) (total ₩ ${s}) are kept in storage.`,
+    confirmClear:"Delete all of today's spending records?", deleted:'Deleted',
+    srcFx:'Exchange calc', srcTax:'After tax refund',
+    taxSub:(p,r)=>`Purchase ₩${p} − Refund ₩${r}`,
+    cats:{food:'Food',shop:'Shopping',move:'Transport',play:'Sightseeing',etc:'Other'}
+  },
+  vi:{
+    appSub:'Máy tính du lịch Hàn Quốc',
+    startDesc:'Đổi KRW sang tiền của bạn, ước tính <b>tiền hoàn thuế</b>,<br>và cho nhân viên cửa hàng xem các câu tiếng Hàn cần thiết.',
+    f1t:'Tỷ giá & Ngân sách', f1s:'USD · VND · JPY',
+    f2t:'Tính hoàn thuế', f2s:'Từ 15.000 won | Tự động tính tiền hoàn',
+    f3t:'Thẻ câu tiếng Hàn', f3s:'한국어 · English · Tiếng Việt',
+    f4t:'Ghi chép chi tiêu', f4s:'Tổng chi hôm nay, vẫn lưu khi tải lại trang',
+    startBtn:'Bắt đầu tính', foot:'Không đăng nhập · Không máy chủ · 100% chạy trên trình duyệt',
+    home:'← Trang đầu', tabFx:'Đổi tiền', tabTax:'Hoàn thuế', tabTalk:'Hội thoại',
+    fxTitle:'KRW → Ngoại tệ',
+    fxHint:'Nhập số tiền won và chọn loại tiền của bạn.<br>Bạn sẽ thấy số tiền quy đổi và tỷ lệ so với ngân sách ngày.',
+    fxLabel:'Số tiền (KRW)',
+    rateUSD:'1$ = 1.380 won', rateVND:'1.000₫ = 55 won', rateJPY:'100¥ = 920 won',
+    budgetUsed:'Đã dùng so với ngân sách ngày', remaining:'Còn lại', overBudget:'Vượt ngân sách',
+    budgetNote:'Ngân sách khuyến nghị mỗi ngày: 100.000 won',
+    taxTitle:'Tính tiền hoàn thuế',
+    taxHint:'Nhập tổng số tiền mua tại MỘT cửa hàng<br>(từ 15.000 won, đã gồm thuế).',
+    taxLabel:'Tiền mua hàng (KRW)',
+    taxEst:'Tiền hoàn thuế dự kiến', purchase:'Tiền mua hàng', refund:'Tiền hoàn', realCost:'Chi phí thực tế sau hoàn thuế',
+    showAsk:'💬 Cho nhân viên xem: "Tôi có được hoàn thuế không?"',
+    notEligible:'⚠️ Không đủ điều kiện hoàn thuế',
+    notEligibleMsg:n=>`Cần mua tối thiểu 15.000 won tại một cửa hàng.<br>(Còn thiếu ${n} won)`,
+    tableSum:'📋 Bảng hoàn thuế (10 mức) ▾', thRange:'Tiền mua', thRefund:'Tiền hoàn',
+    taxNote:'※ Bảng mẫu để luyện tập và ước tính. Số tiền hoàn thực tế có thể khác tùy đơn vị hoàn thuế, phí và cửa hàng.',
+    talkTitle:'👆 Chạm vào một câu', talkHint:'Câu sẽ mở thành thẻ chữ lớn để đưa cho nhân viên xem.',
+    showStaff:'Hãy đưa thẻ này cho nhân viên xem', prev:'← Trước', next:'Sau →',
+    save:'💾 Lưu vào chi tiêu hôm nay', saveReal:'💾 Lưu chi phí thực tế', catLabel:'Danh mục',
+    saved:'Đã lưu ✅',
+    spTitle:'💾 Chi tiêu hôm nay', spClear:'Xóa ghi chép hôm nay', spTotal:'Tổng chi hôm nay',
+    spEmpty:'Chưa có khoản chi nào được lưu.<br>Hãy tính toán rồi nhấn “Lưu” để ghi lại.',
+    spPrev:(n,s)=>`Đang lưu ${n} khoản của các ngày trước (tổng ₩ ${s}).`,
+    confirmClear:'Xóa toàn bộ chi tiêu của hôm nay?', deleted:'Đã xóa',
+    srcFx:'Tính đổi tiền', srcTax:'Sau hoàn thuế',
+    taxSub:(p,r)=>`Mua ₩${p} − Hoàn ₩${r}`,
+    cats:{food:'Ăn uống',shop:'Mua sắm',move:'Di chuyển',play:'Tham quan',etc:'Khác'}
+  }
+};
+I18N.ja = {
+  appSub:'韓国旅行 計算アプリ',
+  startDesc:'ウォンを自国通貨に換算し、<b>免税（タックスリファンド）</b>の還付額を計算。<br>店員さんに見せる韓国語フレーズカードも使えます。',
+  f1t:'為替・予算計算', f1s:'USD · EUR · CNY · JPY ほか全8通貨',
+  f2t:'タックスリファンド計算', f2s:'15,000ウォン以上 | 還付額を自動計算',
+  f3t:'韓国語フレーズカード', f3s:'한국어 · English · Tiếng Việt · 日本語 · 中文',
+  f4t:'支出記録', f4s:'更新しても残る今日の支出合計',
+  startBtn:'計算を始める', foot:'ログイン不要 · サーバー不要 · 100%ブラウザで動作',
+  home:'← 最初へ', tabFx:'為替計算', tabTax:'免税計算', tabTalk:'フレーズ',
+  fxTitle:'ウォン → 外貨換算',
+  fxHint:'ウォンの金額を入力し、通貨を選んでください。<br>換算額と1日の予算に対する割合がすぐ表示されます。',
+  fxLabel:'金額 (KRW)',
+  budgetUsed:'1日予算に対する割合', remaining:'残り予算', overBudget:'予算超過',
+  budgetNote:'1日の推奨予算：100,000ウォン',
+  taxTitle:'タックスリファンド計算',
+  taxHint:'1店舗での合計購入金額を入力してください<br>（15,000ウォン以上、税込）。',
+  taxLabel:'購入金額 (KRW)',
+  taxEst:'還付予定額', purchase:'購入金額', refund:'還付額', realCost:'実質支払額',
+  showAsk:'💬 店員に「タックスリファンドできますか？」を見せる',
+  notEligible:'⚠️ 還付対象外',
+  notEligibleMsg:n=>`1店舗で15,000ウォン以上の購入が必要です。<br>（あと${n}ウォン）`,
+  tableSum:'📋 還付額の基準表（10段階）▾', thRange:'購入金額', thRefund:'還付額',
+  taxNote:'※ 学習・目安用のサンプル表です。実際の還付額は還付会社・手数料・店舗により異なります。',
+  talkTitle:'👆 フレーズをタップ', talkHint:'店員さんに見せられる大きな文字のカードで開きます。',
+  showStaff:'店員さんにお見せください', prev:'← 前へ', next:'次へ →',
+  save:'💾 今日の支出に保存', saveReal:'💾 実質支払額を保存', catLabel:'カテゴリ',
+  saved:'保存しました ✅',
+  spTitle:'💾 今日の支出', spClear:'今日の記録を消去', spTotal:'今日の支出合計',
+  spEmpty:'保存された支出はまだありません。<br>計算後に「保存」を押して記録しましょう。',
+  spPrev:(n,s)=>`以前の日付の記録${n}件（合計 ₩ ${s}）を保存中です。`,
+  confirmClear:'今日の支出記録をすべて削除しますか？', deleted:'削除しました',
+  srcFx:'為替計算', srcTax:'免税後',
+  taxSub:(p,r)=>`購入 ₩${p} − 還付 ₩${r}`,
+  cats:{food:'食事',shop:'買い物',move:'交通',play:'観光',etc:'その他'}
+};
+I18N.zh = {
+  appSub:'韩国旅行计算器',
+  startDesc:'将韩元换算为您的货币，估算<b>退税金额</b>，<br>并提供可向店员展示的韩语常用卡片。',
+  f1t:'汇率与预算计算', f1s:'USD · EUR · CNY · JPY 等共8种货币',
+  f2t:'退税金额计算', f2s:'满15,000韩元 | 自动计算退税额',
+  f3t:'韩语常用卡片', f3s:'한국어 · English · Tiếng Việt · 日本語 · 中文',
+  f4t:'支出记录', f4s:'刷新页面后仍保留今日支出合计',
+  startBtn:'开始计算', foot:'无需登录 · 无需服务器 · 100%在浏览器中运行',
+  home:'← 返回首页', tabFx:'汇率', tabTax:'退税', tabTalk:'会话',
+  fxTitle:'韩元 → 外币换算',
+  fxHint:'输入韩元金额并选择货币。<br>即可看到换算金额及占每日预算的比例。',
+  fxLabel:'金额 (KRW)',
+  budgetUsed:'占每日预算比例', remaining:'剩余预算', overBudget:'超出预算',
+  budgetNote:'建议每日预算：100,000韩元',
+  taxTitle:'退税金额计算',
+  taxHint:'请输入在同一家店的消费总额<br>（满15,000韩元，含税）。',
+  taxLabel:'消费金额 (KRW)',
+  taxEst:'预计退税金额', purchase:'消费金额', refund:'退税额', realCost:'退税后实际支付',
+  showAsk:'💬 向店员展示“可以退税吗？”',
+  notEligible:'⚠️ 不符合退税条件',
+  notEligibleMsg:n=>`同一家店需消费满15,000韩元。<br>（还差${n}韩元）`,
+  tableSum:'📋 退税标准表（10档）▾', thRange:'消费金额', thRefund:'退税额',
+  taxNote:'※ 仅为学习和估算用的示例表。实际退税额因退税公司、手续费和商店而异。',
+  talkTitle:'👆 点击一句话', talkHint:'将以大字卡片打开，方便直接给店员看。',
+  showStaff:'请向店员出示此卡片', prev:'← 上一个', next:'下一个 →',
+  save:'💾 保存到今日支出', saveReal:'💾 保存实际支付金额', catLabel:'分类',
+  saved:'已保存 ✅',
+  spTitle:'💾 今日支出', spClear:'清空今日记录', spTotal:'今日总支出',
+  spEmpty:'还没有保存的支出。<br>计算后点击“保存”即可记录。',
+  spPrev:(n,s)=>`已保留往日记录${n}条（合计 ₩ ${s}）。`,
+  confirmClear:'确定要删除今日所有支出记录吗？', deleted:'已删除',
+  srcFx:'汇率计算', srcTax:'退税后',
+  taxSub:(p,r)=>`消费 ₩${p} − 退税 ₩${r}`,
+  cats:{food:'餐饮',shop:'购物',move:'交通',play:'观光',etc:'其他'}
+};
+/* extra UI strings for categorized phrases + voice (V4) */
+const I18N_ADD = {
+  ko:{
+    pcats:{shop:'쇼핑/결제',food:'식당/카페',move:'교통/이동',etc:'기타 문의'},
+    play:'발음 듣기', slowT:'천천히', autoT:'자동 재생',
+    noTts:'이 브라우저는 음성 재생을 지원하지 않아요.',
+    noKoVoice:'한국어 음성이 설치되어 있지 않을 수 있어요. 기기 설정에서 한국어 음성을 추가해 보세요.',
+    talkHint:'문장을 누르면 큰 글씨 카드와 함께 한국어 발음이 재생됩니다.'
+  },
+  en:{
+    pcats:{shop:'Shopping',food:'Food & Café',move:'Transport',etc:'Other'},
+    play:'Listen', slowT:'Slow', autoT:'Auto-play',
+    noTts:'Voice playback is not supported in this browser.',
+    noKoVoice:'A Korean voice may not be installed. Try adding one in your device settings.',
+    talkHint:'Tap a phrase to see a big card and hear the Korean pronunciation.'
+  },
+  vi:{
+    pcats:{shop:'Mua sắm/Thanh toán',food:'Nhà hàng/Quán cà phê',move:'Giao thông',etc:'Hỏi đáp khác'},
+    play:'Nghe phát âm', slowT:'Chậm', autoT:'Tự động phát',
+    noTts:'Trình duyệt này không hỗ trợ phát giọng nói.',
+    noKoVoice:'Có thể thiết bị chưa có giọng tiếng Hàn. Hãy thêm trong phần cài đặt thiết bị.',
+    talkHint:'Chạm vào một câu để xem thẻ chữ lớn và nghe phát âm tiếng Hàn.'
+  },
+  ja:{
+    pcats:{shop:'ショッピング/支払い',food:'飲食店/カフェ',move:'交通/移動',etc:'その他'},
+    play:'発音を聞く', slowT:'ゆっくり', autoT:'自動再生',
+    noTts:'このブラウザは音声再生に対応していません。',
+    noKoVoice:'韓国語の音声が入っていない可能性があります。端末の設定で追加してみてください。',
+    talkHint:'フレーズをタップすると、大きなカードで表示され、韓国語の発音が流れます。'
+  },
+  zh:{
+    pcats:{shop:'购物/支付',food:'餐厅/咖啡馆',move:'交通/出行',etc:'其他咨询'},
+    play:'听发音', slowT:'慢速', autoT:'自动播放',
+    noTts:'此浏览器不支持语音播放。',
+    noKoVoice:'设备可能未安装韩语语音，请在设备设置中添加。',
+    talkHint:'点击句子即可显示大字卡片并播放韩语发音。'
+  }
+};
+Object.keys(I18N_ADD).forEach(l=>Object.assign(I18N[l], I18N_ADD[l]));
+
+const LANGS = [['ko','한국어'],['en','English'],['vi','Tiếng Việt'],['ja','日本語'],['zh','中文']];
+const HTML_LANG = {ko:'ko',en:'en',vi:'vi',ja:'ja',zh:'zh-CN'};
+const LOCALE = {ko:'ko-KR',en:'en-US',vi:'vi-VN',ja:'ja-JP',zh:'zh-CN'};
+
+/* ===================== Data ===================== */
+// Fixed sample rates. krwPer = KRW per 1 unit; unit = display base (e.g. 1,000 VND)
+const RATES = {
+  USD:{krwPer:1380,  unit:1,    sym:'$',   dec:2, label:'USD', flag:'🇺🇸'},  // 1 USD = 1,380 KRW
+  EUR:{krwPer:1500,  unit:1,    sym:'€',   dec:2, label:'EUR', flag:'🇪🇺'},  // 1 EUR = 1,500 KRW
+  CNY:{krwPer:190,   unit:1,    sym:'CN¥', dec:2, label:'CNY', flag:'🇨🇳'},  // 1 CNY = 190 KRW
+  JPY:{krwPer:9.2,   unit:100,  sym:'¥',   dec:0, label:'JPY', flag:'🇯🇵'},  // 100 JPY = 920 KRW
+  VND:{krwPer:0.055, unit:1000, sym:'₫',   dec:0, label:'VND', flag:'🇻🇳'},  // 1,000 VND = 55 KRW
+  TWD:{krwPer:43,    unit:1,    sym:'NT$', dec:2, label:'TWD', flag:'🇹🇼'},  // 1 TWD = 43 KRW
+  THB:{krwPer:40,    unit:1,    sym:'฿',   dec:2, label:'THB', flag:'🇹🇭'},  // 1 THB = 40 KRW
+  SGD:{krwPer:1020,  unit:1,    sym:'S$',  dec:2, label:'SGD', flag:'🇸🇬'}   // 1 SGD = 1,020 KRW
+};
+const DAILY_BUDGET = 100000;
+
+const TAX_TABLE = [
+  {min:15000,  max:29999,  refund:1000},
+  {min:30000,  max:49999,  refund:2000},
+  {min:50000,  max:74999,  refund:3000},
+  {min:75000,  max:99999,  refund:4500},
+  {min:100000, max:149999, refund:6500},
+  {min:150000, max:199999, refund:9500},
+  {min:200000, max:299999, refund:13000},
+  {min:300000, max:399999, refund:20000},
+  {min:400000, max:499999, refund:27000},
+  {min:500000, max:Infinity, rate:0.07}
+];
+
+// cat: shop / food / move / etc
+const PHRASES = [
+  /* ---- 쇼핑/결제 ---- */
+  {key:'refund',  cat:'shop', ko:'텍스 리펀드 되나요?', en:'Can I get a tax refund?', vi:'Tôi có được hoàn thuế không?', ja:'免税（タックスリファンド）はできますか？', zh:'可以退税吗？'},
+  {key:'receipt', cat:'shop', ko:'영수증 주세요', en:'Receipt, please.', vi:'Cho tôi hóa đơn.', ja:'レシートをください。', zh:'请给我收据。'},
+  {key:'card',    cat:'shop', ko:'카드로 결제할게요', en:"I'll pay by card.", vi:'Tôi sẽ thanh toán bằng thẻ.', ja:'カードで支払います。', zh:'我用刷卡支付。'},
+  {key:'bag',     cat:'shop', ko:'봉투 하나 주세요', en:'One bag, please.', vi:'Cho tôi một cái túi.', ja:'袋を一つください。', zh:'请给我一个袋子。'},
+  {key:'form',    cat:'shop', ko:'면세 서류 작성해 주세요', en:'Please fill out the tax refund form.', vi:'Vui lòng điền giúp tôi giấy tờ hoàn thuế.', ja:'免税書類を作成してください。', zh:'请帮我填写退税单。'},
+  {key:'passport',cat:'shop', ko:'여권 여기 있어요', en:'Here is my passport.', vi:'Đây là hộ chiếu của tôi.', ja:'パスポートです。', zh:'这是我的护照。'},
+  {key:'price',   cat:'shop', ko:'얼마예요?', en:'How much is it?', vi:'Cái này bao nhiêu tiền?', ja:'いくらですか？', zh:'多少钱？'},
+  {key:'discount',cat:'shop', ko:'좀 깎아 주세요', en:'Could you give me a discount?', vi:'Giảm giá cho tôi được không?', ja:'少し安くしてもらえますか？', zh:'可以便宜一点吗？'},
+  {key:'size',    cat:'shop', ko:'다른 사이즈 있어요?', en:'Do you have another size?', vi:'Có kích cỡ khác không?', ja:'他のサイズはありますか？', zh:'有其他尺码吗？'},
+  /* ---- 식당/카페 ---- */
+  {key:'menu',    cat:'food', ko:'메뉴판 주세요', en:'Menu, please.', vi:'Cho tôi xem thực đơn.', ja:'メニューをください。', zh:'请给我菜单。'},
+  {key:'order',   cat:'food', ko:'이거 주세요', en:"I'll have this one.", vi:'Cho tôi món này.', ja:'これをください。', zh:'我要这个。'},
+  {key:'water',   cat:'food', ko:'물 좀 주세요', en:'Water, please.', vi:'Cho tôi xin ít nước.', ja:'お水をください。', zh:'请给我一点水。'},
+  {key:'notspicy',cat:'food', ko:'안 맵게 해 주세요', en:'Please make it not spicy.', vi:'Làm ơn nấu không cay.', ja:'辛くしないでください。', zh:'请不要做辣。'},
+  {key:'takeout', cat:'food', ko:'포장해 주세요', en:'To go, please.', vi:'Cho tôi mang về.', ja:'持ち帰りでお願いします。', zh:'请帮我打包带走。'},
+  {key:'check',   cat:'food', ko:'계산해 주세요', en:'Check, please.', vi:'Cho tôi thanh toán.', ja:'お会計をお願いします。', zh:'请结账。'},
+  /* ---- 교통/이동 ---- */
+  {key:'subway',  cat:'move', ko:'지하철역이 어디예요?', en:'Where is the subway station?', vi:'Ga tàu điện ngầm ở đâu?', ja:'地下鉄の駅はどこですか？', zh:'地铁站在哪里？'},
+  {key:'bus',     cat:'move', ko:'이 버스 명동에 가요?', en:'Does this bus go to Myeongdong?', vi:'Xe buýt này có đến Myeongdong không?', ja:'このバスは明洞に行きますか？', zh:'这辆公交车去明洞吗？'},
+  {key:'address', cat:'move', ko:'이 주소로 가 주세요', en:'Please take me to this address.', vi:'Làm ơn đưa tôi đến địa chỉ này.', ja:'この住所までお願いします。', zh:'请送我到这个地址。'},
+  {key:'dropoff', cat:'move', ko:'여기에서 내려 주세요', en:'Please let me off here.', vi:'Làm ơn cho tôi xuống ở đây.', ja:'ここで降ろしてください。', zh:'请在这里让我下车。'},
+  {key:'airport', cat:'move', ko:'공항까지 얼마나 걸려요?', en:'How long does it take to the airport?', vi:'Đến sân bay mất bao lâu?', ja:'空港までどのくらいかかりますか？', zh:'到机场要多长时间？'},
+  {key:'topup',   cat:'move', ko:'교통카드 충전해 주세요', en:'Please top up my transit card.', vi:'Làm ơn nạp tiền vào thẻ giao thông của tôi.', ja:'交通カードにチャージしてください。', zh:'请帮我给交通卡充值。'},
+  /* ---- 기타 문의 ---- */
+  {key:'toilet',  cat:'etc',  ko:'화장실이 어디예요?', en:'Where is the restroom?', vi:'Nhà vệ sinh ở đâu?', ja:'トイレはどこですか？', zh:'洗手间在哪里？'},
+  {key:'wifi',    cat:'etc',  ko:'와이파이 비밀번호가 뭐예요?', en:"What's the Wi-Fi password?", vi:'Mật khẩu Wi-Fi là gì?', ja:'Wi-Fiのパスワードは何ですか？', zh:'Wi-Fi密码是什么？'},
+  {key:'help',    cat:'etc',  ko:'도와주세요', en:'Please help me.', vi:'Làm ơn giúp tôi.', ja:'助けてください。', zh:'请帮帮我。'},
+  {key:'english', cat:'etc',  ko:'영어 할 수 있어요?', en:'Do you speak English?', vi:'Bạn có nói được tiếng Anh không?', ja:'英語は話せますか？', zh:'你会说英语吗？'},
+  {key:'slowly',  cat:'etc',  ko:'천천히 말씀해 주세요', en:'Please speak slowly.', vi:'Làm ơn nói chậm lại.', ja:'ゆっくり話してください。', zh:'请说慢一点。'},
+  {key:'photo',   cat:'etc',  ko:'사진 좀 찍어 주세요', en:'Could you take a photo of me?', vi:'Bạn chụp giúp tôi một tấm ảnh được không?', ja:'写真を撮っていただけますか？', zh:'可以帮我拍张照吗？'}
+];
+
+const CATS = [['food','🍜'],['shop','🛍️'],['move','🚇'],['play','🎟️'],['etc','📌']];
+
+/* ===================== Helpers ===================== */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const parseNum = s => parseInt(String(s).replace(/[^\d]/g,''),10) || 0;
+
+/* safe storage (falls back to memory if blocked) */
+const mem = {};
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k]??null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
+};
+
+function dateKey(d=new Date()){
+  const p=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+}
+
+let toastTimer;
+function toast(msg){
+  const el=$('#toast'); el.textContent=msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),1600);
+}
+
+/* ===================== Language ===================== */
+let lang = (()=>{
+  const saved = store.get('ktec_lang');
+  if(saved && I18N[saved]) return saved;
+  const n=(navigator.language||'en').toLowerCase();
+  return n.startsWith('ko')?'ko':n.startsWith('vi')?'vi':n.startsWith('ja')?'ja':n.startsWith('zh')?'zh':'en';
+})();
+const t = k => I18N[lang][k];
+
+function buildLangBars(){
+  $$('.langbar').forEach(bar=>{
+    bar.innerHTML = `<select aria-label="Language">${LANGS.map(([c,n])=>`<option value="${c}" ${c===lang?'selected':''}>${n}</option>`).join('')}</select>`;
+    bar.querySelector('select').onchange = e=>setLang(e.target.value);
+  });
+}
+function setLang(l){
+  lang=l; store.set('ktec_lang',l);
+  document.documentElement.lang = HTML_LANG[l];
+  buildLangBars();
+  applyStatic();
+  calcFx(); calcTax(); renderPhrases(); renderSpending();
+  if($('#modal').classList.contains('show')) renderCard();
+}
+function applyStatic(){
+  $$('[data-i18n]').forEach(el=>el.textContent = t(el.dataset.i18n));
+  $$('[data-i18n-html]').forEach(el=>el.innerHTML = t(el.dataset.i18nHtml));
+}
+
+/* ===================== Screens & tabs ===================== */
+function show(id){
+  $$('.screen').forEach(s=>s.classList.remove('active'));
+  $('#'+id).classList.add('active');
+  window.scrollTo(0,0);
+}
+$('#goBtn').onclick = ()=>show('main');
+$('#homeBtn').onclick = ()=>show('start');
+$$('.tab').forEach(tb=>tb.onclick=()=>{
+  $$('.tab').forEach(x=>x.classList.remove('active'));
+  tb.classList.add('active');
+  $$('.panel').forEach(p=>p.classList.remove('active'));
+  $('#p-'+tb.dataset.tab).classList.add('active');
+});
+
+function bindMoneyInput(el, cb){
+  el.addEventListener('input', ()=>{
+    const n = parseNum(el.value);
+    el.value = n ? n.toLocaleString('en-US') : '';
+    cb();
+  });
+}
+$$('.chips').forEach(box=>{
+  box.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+    const el = $('#'+box.dataset.target);
+    el.value = parseNum(c.dataset.v).toLocaleString('en-US');
+    el.dispatchEvent(new Event('input'));
+  });
+});
+
+/* ===================== Spending (LocalStorage) ===================== */
+let expenses = [];
+try{ expenses = JSON.parse(store.get('ktec_expenses')||'[]'); if(!Array.isArray(expenses)) expenses=[]; }catch(e){ expenses=[]; }
+let selCat = 'food';
+
+function persist(){ store.set('ktec_expenses', JSON.stringify(expenses)); }
+
+function addExpense(e){
+  expenses.push({id:Date.now()+Math.random().toString(36).slice(2,6), ts:Date.now(), date:dateKey(), cat:selCat, ...e});
+  persist(); renderSpending(); toast(t('saved'));
+}
+
+function catPicker(){
+  return `<div class="cats">${CATS.map(([k,ic])=>
+    `<button class="cat ${k===selCat?'active':''}" data-cat="${k}">${ic} ${t('cats')[k]}</button>`).join('')}</div>`;
+}
+function bindCatPicker(root){
+  root.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{
+    selCat=b.dataset.cat;
+    $$('.cats').forEach(box=>box.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x.dataset.cat===selCat)));
+  });
+}
+
+function renderSpending(){
+  const today = dateKey();
+  const todays = expenses.filter(e=>e.date===today).sort((a,b)=>b.ts-a.ts);
+  const prev = expenses.filter(e=>e.date!==today);
+  const sum = todays.reduce((s,e)=>s+e.krw,0);
+
+  const loc = LOCALE[lang];
+  $('#spDate').textContent = new Date().toLocaleDateString(loc,{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+  $('#spSum').textContent = '₩ '+fmt(sum);
+  $('#spFx').innerHTML =
+    `<span>≈ $${(sum/RATES.USD.krwPer).toFixed(2)}</span>`+
+    `<span>≈ ${fmt(sum/RATES.VND.krwPer)} ₫</span>`+
+    `<span>≈ ${fmt(sum/RATES.JPY.krwPer)} ¥</span>`;
+
+  const icon = k => (CATS.find(c=>c[0]===k)||CATS[4])[1];
+  if(!todays.length){
+    $('#spList').innerHTML = `<div class="sp-empty">${t('spEmpty')}</div>`;
+  }else{
+    $('#spList').innerHTML = todays.map(e=>{
+      const time = new Date(e.ts).toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'});
+      const catName = t('cats')[e.cat] || t('cats').etc;
+      let title, sub;
+      if(e.src==='tax'){
+        title = `${catName} · ${t('srcTax')}`;
+        sub = t('taxSub')(fmt(e.purchase), fmt(e.refund));
+      }else{
+        const r = RATES[e.cur];
+        const fv = r.dec ? e.foreign.toFixed(2) : fmt(e.foreign);
+        title = `${catName} · ${t('srcFx')}`;
+        sub = `${r.sym}${fv} ${r.label}`;
+      }
+      return `<div class="sp-item">
+        <div class="sp-ic">${icon(e.cat)}</div>
+        <div class="sp-mid"><b>${title}</b><small>${sub} · ${time}</small></div>
+        <div class="sp-amt">₩${fmt(e.krw)}</div>
+        <button class="sp-del" data-id="${e.id}" aria-label="delete">✕</button>
+      </div>`;
+    }).join('');
+    $$('.sp-del').forEach(b=>b.onclick=()=>{
+      expenses = expenses.filter(x=>x.id!==b.dataset.id);
+      persist(); renderSpending(); toast(t('deleted'));
+    });
+  }
+  $('#spPrev').textContent = prev.length ? t('spPrev')(prev.length, fmt(prev.reduce((s,e)=>s+e.krw,0))) : '';
+  $('#clearBtn').style.display = todays.length ? '' : 'none';
+}
+$('#clearBtn').onclick = ()=>{
+  if(!confirm(t('confirmClear'))) return;
+  const today=dateKey();
+  expenses = expenses.filter(e=>e.date!==today);
+  persist(); renderSpending(); toast(t('deleted'));
+};
+
+/* ===================== FX calculator ===================== */
+let cur = 'USD';
+function renderCurBtns(){
+  $('#curBtns').innerHTML = Object.entries(RATES).map(([c,r])=>
+    `<button data-c="${c}" class="${c===cur?'active':''}"><span class="fl">${r.flag}</span>${r.label}<small>${r.sym}${fmt(r.unit)} = ₩${fmt(r.krwPer*r.unit)}</small></button>`
+  ).join('');
+  $$('#curBtns button').forEach(b=>b.onclick=()=>{
+    $$('#curBtns button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); cur = b.dataset.c; calcFx();
+  });
+}
+renderCurBtns();
+function calcFx(){
+  const krw = parseNum($('#fxIn').value);
+  const out = $('#fxOut');
+  if(!krw){ out.innerHTML=''; return; }
+  const r = RATES[cur];
+  const foreign = krw / r.krwPer;
+  const fStr = r.dec ? foreign.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) : fmt(foreign);
+  const pct = krw / DAILY_BUDGET * 100;
+  const left = DAILY_BUDGET - krw;
+  const over = pct > 100;
+  out.innerHTML = `
+    <div class="result">
+      <div class="tt">${fmt(krw)} KRW ≈</div>
+      <div class="big">${r.sym} ${fStr} <span style="font-size:16px">${r.label}</span></div>
+      <div class="row"><span>${t('budgetUsed')}</span><b style="color:${over?'var(--red)':'var(--blue-d)'}">${pct.toFixed(1)}%</b></div>
+      <div class="bar"><i class="${over?'over':''}" style="width:${Math.min(pct,100)}%"></i></div>
+      <div class="row" style="border:none"><span>${over?t('overBudget'):t('remaining')}</span><b>${fmt(Math.abs(left))} KRW</b></div>
+      <div style="font-size:11px;color:var(--sub);margin-top:2px">${t('budgetNote')}</div>
+      <div class="savebox">
+        <label>${t('catLabel')}</label>
+        ${catPicker()}
+        <button class="btn save" id="saveFx">${t('save')}</button>
+      </div>
+    </div>`;
+  bindCatPicker(out);
+  $('#saveFx').onclick = ()=>addExpense({src:'fx', krw, cur, foreign});
+}
+bindMoneyInput($('#fxIn'), calcFx);
+
+/* ===================== Tax refund ===================== */
+function refundOf(amount){
+  for(const tr of TAX_TABLE){
+    if(amount>=tr.min && amount<=tr.max){
+      const refund = tr.refund!==undefined ? tr.refund : Math.floor(amount*tr.rate/100)*100;
+      return {tier:tr, refund};
+    }
+  }
+  return null;
+}
+function renderTaxTable(hitIdx){
+  let h = `<tr><th>${t('thRange')}</th><th>${t('thRefund')}</th></tr>`;
+  TAX_TABLE.forEach((tr,i)=>{
+    const range = tr.max===Infinity ? `${fmt(tr.min)}+` : `${fmt(tr.min)} ~ ${fmt(tr.max)}`;
+    const ref = tr.refund!==undefined ? fmt(tr.refund) : '≈ 7%';
+    h += `<tr class="${i===hitIdx?'hit':''}"><td>${i+1}. ${range}</td><td>${ref}</td></tr>`;
+  });
+  $('#taxTable').innerHTML = h;
+}
+function calcTax(){
+  const amt = parseNum($('#taxIn').value);
+  const out = $('#taxOut');
+  if(!amt){ out.innerHTML=''; renderTaxTable(-1); return; }
+  if(amt < 15000){
+    out.innerHTML = `<div class="warn">${t('notEligible')}<br><span style="font-weight:500">${t('notEligibleMsg')(fmt(15000-amt))}</span></div>`;
+    renderTaxTable(-1); return;
+  }
+  const r = refundOf(amt);
+  const idx = TAX_TABLE.indexOf(r.tier);
+  const real = amt - r.refund;
+  const pct = (r.refund/amt*100).toFixed(1);
+  out.innerHTML = `
+    <div class="result">
+      <div class="tt">${t('taxEst')}</div>
+      <div style="margin:10px 0 6px"><span class="badge">− ₩ ${fmt(r.refund)}</span></div>
+      <div class="row"><span>${t('purchase')}</span><b>₩ ${fmt(amt)}</b></div>
+      <div class="row"><span>${t('refund')} <span class="badge-s">${pct}%</span></span><b style="color:var(--red)">− ₩ ${fmt(r.refund)}</b></div>
+      <div class="row"><span>${t('realCost')}</span><b style="font-size:18px;color:var(--blue-d)">₩ ${fmt(real)}</b></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+        <span class="chip" style="cursor:default">≈ $${(real/RATES.USD.krwPer).toFixed(2)}</span>
+        <span class="chip" style="cursor:default">≈ ${fmt(real/RATES.VND.krwPer)} ₫</span>
+        <span class="chip" style="cursor:default">≈ ${fmt(real/RATES.JPY.krwPer)} ¥</span>
+      </div>
+      <div class="savebox">
+        <label>${t('catLabel')}</label>
+        ${catPicker()}
+        <button class="btn save" id="saveTax">${t('saveReal')}</button>
+        <button class="btn ghost save" style="margin-top:8px" id="askRefund">${t('showAsk')}</button>
+      </div>
+    </div>`;
+  renderTaxTable(idx);
+  bindCatPicker(out);
+  $('#saveTax').onclick = ()=>addExpense({src:'tax', krw:real, purchase:amt, refund:r.refund});
+  $('#askRefund').onclick = ()=>openCard('refund');
+}
+bindMoneyInput($('#taxIn'), calcTax);
+
+/* ===================== Phrases & fullscreen card ===================== */
+const PCATS = [['shop','🛍️'],['food','🍽️'],['move','🚇'],['etc','❓']];
+const FLAGS = {en:'🇬🇧',vi:'🇻🇳',ja:'🇯🇵',zh:'🇨🇳'};
+let pcat = 'shop';
+let cardList = [], idx = 0;
+
+/* ---- Text-to-speech (browser built-in SpeechSynthesis, no external audio) ---- */
+const synth = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) ? window.speechSynthesis : null;
+let koVoice = null, voicesReady = false;
+function loadVoices(){
+  if(!synth) return;
+  const vs = synth.getVoices();
+  if(vs.length){
+    voicesReady = true;
+    koVoice = vs.find(v=>String(v.lang).replace('_','-').toLowerCase().startsWith('ko')) || null;
+  }
+}
+if(synth){
+  loadVoices();
+  try{ synth.onvoiceschanged = ()=>{ loadVoices(); updateHint(); }; }catch(e){}
+}
+let slowMode = store.get('ktec_slow')==='1';
+let autoPlay = store.get('ktec_auto')!=='0';   // default: auto-play ON
+
+function speak(text){
+  if(!synth) return;
+  try{
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR';
+    if(koVoice) u.voice = koVoice;
+    u.rate = slowMode ? 0.6 : 0.9;
+    u.pitch = 1;
+    synth.speak(u);
+  }catch(e){}
+}
+function stopSpeak(){ if(synth){ try{ synth.cancel(); }catch(e){} } }
+
+function updateHint(){
+  const h = $('#mHint'); if(!h) return;
+  if(!synth){ h.textContent = t('noTts'); h.style.display = ''; }
+  else if(voicesReady && !koVoice){ h.textContent = t('noKoVoice'); h.style.display = ''; }
+  else { h.textContent = ''; h.style.display = 'none'; }
+}
+
+/* ---- Phrase list by situation ---- */
+function renderPhrases(){
+  $('#pcats').innerHTML = PCATS.map(([k,ic])=>
+    `<button class="pc ${k===pcat?'active':''}" data-k="${k}"><span>${ic}</span>${t('pcats')[k]}</button>`).join('');
+  $$('#pcats .pc').forEach(b=>b.onclick=()=>{ pcat=b.dataset.k; renderPhrases(); });
+
+  const sub = lang==='ko' ? 'en' : lang; // subtitle: UI language (English for Korean UI)
+  $('#phraseList').innerHTML = PHRASES.filter(p=>p.cat===pcat).map((p,i)=>`
+    <div class="phr" data-key="${p.key}">
+      <span class="n">${i+1}</span>
+      <span><div class="k">${p.ko}</div><div class="s">${p[sub]}</div></span>
+      ${synth?`<button class="pl" data-key="${p.key}" aria-label="play">🔊</button>`:''}
+      <span class="z">⤢</span>
+    </div>`).join('');
+  $$('.phr').forEach(el=>el.onclick=()=>openCard(el.dataset.key));
+  $$('.phr .pl').forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    speak(PHRASES.find(p=>p.key===b.dataset.key).ko);
+  });
+}
+
+/* ---- Fullscreen card ---- */
+function renderCard(){
+  const p = cardList[idx];
+  $('#mKo').textContent = p.ko;
+  const primary = lang==='ko' ? 'en' : lang;
+  const order = [primary, ...['en','vi','ja','zh'].filter(l=>l!==primary)];
+  $('#mTr').innerHTML = order.map((l,i)=>`<div class="${i===0?'tr':'tr2'}">${FLAGS[l]} ${p[l]}</div>`).join('');
+  $('#mCnt').textContent = `${t('pcats')[p.cat]} · ${idx+1} / ${cardList.length}`;
+  $('#tgSlow').classList.toggle('on', slowMode);
+  $('#tgAuto').classList.toggle('on', autoPlay);
+  $('#mAudio').style.display = synth ? '' : 'none';
+  updateHint();
+}
+function openCard(key){
+  const p = PHRASES.find(x=>x.key===key); if(!p) return;
+  cardList = PHRASES.filter(x=>x.cat===p.cat);
+  idx = cardList.indexOf(p);
+  renderCard();
+  $('#modal').classList.add('show');
+  if(autoPlay) speak(p.ko);
+}
+function closeCard(){ $('#modal').classList.remove('show'); stopSpeak(); }
+function step(d){
+  idx = (idx+d+cardList.length)%cardList.length;
+  renderCard();
+  if(autoPlay) speak(cardList[idx].ko);
+}
+$('#mClose').onclick = closeCard;
+$('#mPrev').onclick = ()=>step(-1);
+$('#mNext').onclick = ()=>step(1);
+$('#mPlay').onclick = ()=>speak(cardList[idx].ko);
+$('#tgSlow').onclick = ()=>{
+  slowMode = !slowMode; store.set('ktec_slow', slowMode?'1':'0');
+  renderCard(); speak(cardList[idx].ko);
+};
+$('#tgAuto').onclick = ()=>{
+  autoPlay = !autoPlay; store.set('ktec_auto', autoPlay?'1':'0');
+  renderCard();
+};
+document.addEventListener('keydown',e=>{
+  if(!$('#modal').classList.contains('show')) return;
+  if(e.key==='Escape') closeCard();
+  if(e.key==='ArrowLeft') step(-1);
+  if(e.key==='ArrowRight') step(1);
+});
+
+/* ===================== Init ===================== */
+setLang(lang);
+</script>
+</body>
+</html>
